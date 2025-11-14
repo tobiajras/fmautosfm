@@ -53,12 +53,7 @@ interface SortableImageProps {
   onRemove: () => void;
 }
 
-const SortableImage = ({
-  image,
-  index,
-  onRemove,
-  onClick,
-}: SortableImageProps) => {
+const SortableImage = ({ image, index, onRemove }: SortableImageProps) => {
   const {
     attributes,
     listeners,
@@ -128,7 +123,6 @@ const SortableNewImage = ({
   src,
   onEdit,
   onRemove,
-  onClick,
 }: SortableNewImageProps) => {
   const {
     attributes,
