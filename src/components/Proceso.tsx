@@ -81,7 +81,7 @@ const Proceso = () => {
                   company.darkmode ? 'text-color-primary' : 'text-blue-700'
                 }`}
               >
-                "Lo pagas de a poco, lo tenes de una"
+                &ldquo;Lo pagas de a poco, lo tenes de una&ldquo;
               </p>
             </div>
           </motion.div>
