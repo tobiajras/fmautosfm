@@ -6,7 +6,6 @@ import { ImageUpload } from './ImageUpload';
 import { Auto } from '@/types/auto';
 import Cookies from 'js-cookie';
 import { ChevronDown } from 'lucide-react';
-import ImageCropModal from './image-crop-modal';
 import { API_BASE_URL, TENANT } from '@/app/constants/constants';
 
 interface FileWithOrientation extends File {
@@ -109,11 +108,6 @@ const AutoModal = ({
   const transmisionInputRef = useRef<HTMLInputElement>(null);
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
-  const [selectedImageForCrop, setSelectedImageForCrop] = useState<{
-    url: string;
-    index: number;
-    orientation?: number;
-  } | null>(null);
 
   // Opciones para los selectores
   const combustibleOptions = ['Nafta', 'Diesel', 'GNC', 'Eléctrico'];
@@ -479,23 +473,6 @@ const AutoModal = ({
     'mt-1 block w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-base shadow-sm placeholder-gray-400 focus:outline-none focus:border-color-primary-admin focus:ring-1 focus:ring-color-primary-admin transition-colors';
   const textareaStyles =
     'mt-1 block w-full px-4 py-2.5 bg-white border border-gray-300 rounded-lg text-base shadow-sm placeholder-gray-400 focus:outline-none focus:border-color-primary-admin focus:ring-1 focus:ring-color-primary-admin transition-colors';
-
-  const handleImageClick = (
-    url: string,
-    index: number,
-    orientation?: number
-  ) => {
-    setSelectedImageForCrop({ url, index, orientation });
-  };
-
-  const handleCroppedImage = (croppedImage: File, index: number) => {
-    // Actualizar el archivo en selectedFiles con la versión recortada
-    setSelectedFiles((prevFiles) => {
-      const newFiles = [...prevFiles];
-      newFiles[index] = croppedImage;
-      return newFiles;
-    });
-  };
 
   return (
     <Transition appear show={isOpen} as={Fragment}>
@@ -993,7 +970,6 @@ const AutoModal = ({
                         defaultImages={formData.imagenes}
                         maxFiles={20}
                         accept='image/*'
-                        onImageClick={handleImageClick}
                       />
                     </div>
 
@@ -1105,17 +1081,6 @@ const AutoModal = ({
           </div>
         </Dialog>
       </Transition>
-      {selectedImageForCrop && (
-        <ImageCropModal
-          isOpen={true}
-          onClose={() => setSelectedImageForCrop(null)}
-          imageUrl={selectedImageForCrop.url}
-          onCropComplete={(croppedImage) => {
-            handleCroppedImage(croppedImage, selectedImageForCrop.index);
-            setSelectedImageForCrop(null);
-          }}
-        />
-      )}
     </Transition>
   );
 };

@@ -37,7 +37,6 @@ interface ImageUploadProps {
   }>;
   maxFiles?: number;
   accept?: string;
-  onImageClick?: (url: string, index: number, orientation?: number) => void;
 }
 
 interface FileWithOrientation extends File {
@@ -52,7 +51,6 @@ interface SortableImageProps {
   };
   index: number;
   onRemove: () => void;
-  onClick?: () => void;
 }
 
 const SortableImage = ({
@@ -85,7 +83,6 @@ const SortableImage = ({
       className={`relative border rounded-md overflow-hidden ${
         isDragging ? 'shadow-lg border-red-400 opacity-80' : ''
       }`}
-      onClick={onClick}
     >
       <div
         className='absolute top-2 left-2 p-1.5 bg-white/80 rounded-full shadow-sm cursor-grab z-10 hover:bg-white'
@@ -124,7 +121,6 @@ interface SortableNewImageProps {
   index: number;
   onEdit: () => void;
   onRemove: () => void;
-  onClick?: () => void;
 }
 
 const SortableNewImage = ({
@@ -158,7 +154,6 @@ const SortableNewImage = ({
       className={`relative border rounded-md overflow-hidden ${
         isDragging ? 'shadow-lg border-red-400 opacity-80' : ''
       }`}
-      onClick={onClick}
     >
       <div
         className='absolute top-2 left-2 p-1.5 bg-white/80 rounded-full shadow-sm cursor-grab z-10 hover:bg-white'
@@ -281,7 +276,6 @@ export function ImageUpload({
   accept = 'image/*',
   defaultImages = [],
   onImagesUpdate,
-  onImageClick,
 }: ImageUploadProps) {
   const [previewImages, setPreviewImages] = useState<string[]>([]);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
@@ -579,7 +573,6 @@ export function ImageUpload({
                       image={image}
                       index={index}
                       onRemove={() => removeImage(index, true)}
-                      onClick={() => onImageClick?.(image.imageUrl, index)}
                     />
                   ))}
                 </div>
@@ -634,7 +627,6 @@ export function ImageUpload({
                     index={index}
                     onEdit={() => handleEditImage(index)}
                     onRemove={() => removeImage(index)}
-                    onClick={() => onImageClick?.(src, index)}
                   />
                 ))}
               </div>
