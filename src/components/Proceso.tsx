@@ -3,52 +3,59 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { company } from '@/app/constants/constants';
+import CarStrokeIcon from './icons/CarIcon';
 
 const beneficios = [
   {
-    titulo: 'Mejor precio garantizado',
+    titulo: '+10 años de Experiencia',
+    subtitulo: '',
     descripcion:
-      'Con nuestro modelo de negocios y trayectoria en el mercado nos ahorramos costos operativos para garantizarte un precio acorde.',
+      'Con más de una década en el mercado, nos respalda la experiencia y confianza de nuestros clientes.',
     icono: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
         className='w-full h-full'
-        fill='currentColor'
+        fill='none'
+        stroke='currentColor'
         viewBox='0 0 24 24'
       >
-        <path d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z' />
+        <path
+          strokeLinecap='round'
+          strokeLinejoin='round'
+          strokeWidth={2}
+          d='M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
+        />
       </svg>
     ),
   },
   {
-    titulo: 'Revisión y acomodación',
+    titulo: 'Financiación',
+    subtitulo: '',
     descripcion:
-      'Todos los vehículos pasan por una exhaustiva revisión de más de 70 puntos en nuestro taller, para garantizar un óptimo funcionamiento de los vehículos.',
+      'Ofrecemos opciones de financiación flexibles para que puedas conseguir tu próximo vehículo.',
     icono: (
       <svg
         xmlns='http://www.w3.org/2000/svg'
         className='w-full h-full'
-        fill='currentColor'
+        fill='none'
+        stroke='currentColor'
         viewBox='0 0 24 24'
       >
-        <path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' />
+        <path
+          strokeLinecap='round'
+          strokeLinejoin='round'
+          strokeWidth={1.5}
+          d='M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+        />
       </svg>
     ),
   },
   {
-    titulo: 'Documentación ágil',
+    titulo: 'Amplio stock',
+    subtitulo: 'Encuentra lo que buscas',
     descripcion:
-      'Te ofrecemos operaciones rápidas para que puedas disfrutar de tu nuevo vehículo sin preocupaciones extra.',
-    icono: (
-      <svg
-        xmlns='http://www.w3.org/2000/svg'
-        className='w-full h-full'
-        fill='currentColor'
-        viewBox='0 0 24 24'
-      >
-        <path d='M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z' />
-      </svg>
-    ),
+      'Contamos con una amplia variedad de vehículos para que encuentres lo que estás buscando.',
+    icono: <CarStrokeIcon className='w-full h-full' />,
   },
 ];
 
@@ -60,56 +67,67 @@ const Proceso = () => {
       <div className='max-w-7xl w-full flex flex-col px-4 md:px-8'>
         {/* Título */}
         <div className='text-center mb-8 md:mb-12'>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
+          {/* Frase característica destacada */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
             viewport={{ once: true, margin: '0px 0px -100px 0px' }}
-            className={`uppercase text-2xl md:text-3xl lg:text-4xl font-extrabold mb-4 ${
-              company.darkmode ? 'text-color-title-light' : 'text-blue-900'
-            }`}
+            className='inline-block mt-6 md:mt-8'
           >
-            ¿Por qué comprar en {company.name}?
-          </motion.h2>
+            <div className='relative px-6 md:px-8 py-3 md:py-4 bg-color-primary/10 border-2 border-color-primary/30 rounded-lg backdrop-blur-sm'>
+              <p
+                className={`text-xl md:text-2xl lg:text-3xl font-bold italic ${
+                  company.darkmode ? 'text-color-primary' : 'text-blue-700'
+                }`}
+              >
+                "Lo pagas de a poco, lo tenes de una"
+              </p>
+            </div>
+          </motion.div>
         </div>
 
         {/* Layout de tres columnas */}
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-12'>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-10'>
           {beneficios.map((b, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
+              transition={{ duration: 0.5, delay: i * 0.15 }}
               viewport={{ once: true, margin: '0px 0px -100px 0px' }}
-              className='flex flex-col items-center text-center'
+              className='group'
             >
-              {/* Icono */}
-              <div
-                className={`flex items-center justify-center w-16 h-16 md:w-20 md:h-20 mb-4 md:mb-6 ${
-                  company.darkmode ? 'text-color-primary' : 'text-blue-600'
-                }`}
-              >
-                {b.icono}
+              <div className='h-full flex flex-col items-center text-center p-6 md:p-8 rounded-xl bg-white/5 backdrop-blur-sm border border-neutral-700/50'>
+                {/* Icono */}
+                <div
+                  className={`flex items-center justify-center w-16 h-16 md:w-20 md:h-20 mb-4 md:mb-5 rounded-full p-2.5 bg-color-primary/10 border-2 border-color-primary/20 ${
+                    company.darkmode ? 'text-color-primary' : 'text-blue-600'
+                  }`}
+                >
+                  {b.icono}
+                </div>
+
+                {/* Título */}
+                <h3
+                  className={`text-xl md:text-2xl font-bold mb-2 ${
+                    company.darkmode
+                      ? 'text-color-title-light'
+                      : 'text-blue-900'
+                  }`}
+                >
+                  {b.titulo}
+                </h3>
+
+                {/* Descripción */}
+                <p
+                  className={`text-sm md:text-base leading-relaxed ${
+                    company.darkmode ? 'text-color-text-light' : 'text-gray-600'
+                  }`}
+                >
+                  {b.descripcion}
+                </p>
               </div>
-
-              {/* Título */}
-              <h3
-                className={`text-xl md:text-2xl font-bold mb-3 md:mb-4 ${
-                  company.darkmode ? 'text-color-title-light' : 'text-blue-900'
-                }`}
-              >
-                {b.titulo}
-              </h3>
-
-              {/* Descripción */}
-              <p
-                className={`text-sm md:text-base leading-relaxed max-w-sm ${
-                  company.darkmode ? 'text-color-text-light' : 'text-gray-600'
-                }`}
-              >
-                {b.descripcion}
-              </p>
             </motion.div>
           ))}
         </div>

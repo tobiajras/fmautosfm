@@ -87,7 +87,7 @@ const Header = () => {
                         : `text-color-text hover:text-color-title ${
                             isActive && 'text-color-title'
                           }`
-                    } font-medium transition-all duration-300`}
+                    } font-medium uppercase transition-all duration-300`}
                     href={nav.url}
                   >
                     {nav.title}
@@ -142,7 +142,7 @@ const Header = () => {
                         company.darkmode
                           ? 'text-color-text-light hover:text-color-title-light'
                           : 'text-color-text font-medium hover:text-color-title'
-                      } text-lg transition-colors block py-2`}
+                      } text-lg uppercase transition-colors block py-2`}
                       href={nav.url}
                       onClick={() => setIsMenuOpen(false)}
                     >

@@ -5,42 +5,40 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { company } from '@/app/constants/constants';
-import data from '@/data/data.json';
+import { company, API_BASE_URL, TENANT } from '@/app/constants/constants';
 import AutoScroll from 'embla-carousel-auto-scroll';
 
-interface Imagen {
-  thumbnailUrl: string;
-}
-
-interface Categoria {
-  id: string;
-  name: string;
-}
-
-interface Auto {
+interface ApiCar {
   id: string;
   brand: string;
   model: string;
-  mlTitle: string;
   year: number;
   color: string;
-  price: number;
+  price: string;
   currency: 'USD' | 'ARS';
   description: string;
+  categoryId: string;
+  mileage: number;
+  transmission: string;
+  fuel: string;
+  doors: number;
   position: number;
   featured: boolean;
   favorite: boolean;
   active: boolean;
-  categoryId: string;
-  mileage: number | null;
-  transmission: string;
-  fuel: string;
-  doors: number;
   createdAt: string;
   updatedAt: string;
-  images: Imagen[];
-  Category: Categoria;
+  Category: {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+  images: {
+    thumbnailUrl: string;
+    imageUrl: string;
+    order: number;
+  }[];
 }
 
 interface CarsHomeProps {
@@ -57,53 +55,31 @@ const CarsHome = ({ title }: CarsHomeProps) => {
     }),
   ]);
   const [clicked, setClicked] = useState(false);
-  const [vehiculos, setVehiculos] = useState<Auto[]>([]);
+  const [vehiculos, setVehiculos] = useState<ApiCar[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const loadVehiculos = () => {
+    const fetchVehiculos = async () => {
       setLoading(true);
       try {
-        // Obtener los primeros 6 vehículos activos
-        const vehiculosProcesados = data.cars
-          .filter((auto) => auto.active) // Solo vehículos activos
-          .slice(0, 10) // Máximo 6 vehículos
-          .map((auto) => ({
-            id: auto.id,
-            brand: auto.brand,
-            model: auto.mlTitle,
-            mlTitle: auto.mlTitle,
-            year: auto.year,
-            color: auto.color,
-            price: auto.price,
-            currency: auto.currency,
-            description: auto.description,
-            position: auto.position,
-            featured: auto.featured,
-            favorite: auto.favorite,
-            active: auto.active,
-            categoryId: auto.categoryId,
-            mileage: auto.mileage,
-            transmission: auto.transmission,
-            fuel: auto.fuel,
-            doors: auto.doors,
-            createdAt: auto.createdAt,
-            updatedAt: auto.updatedAt,
-            images: auto.images,
-            Category: auto.Category,
-          }));
-
-        setVehiculos(vehiculosProcesados as Auto[]);
+        const response = await fetch(
+          `${API_BASE_URL}/api/cars?tenant=${TENANT}&limit=10`
+        );
+        if (!response.ok) {
+          throw new Error('Error al cargar los vehículos');
+        }
+        const data = await response.json();
+        setVehiculos(data.cars || []);
       } catch (err) {
-        console.error('Error al cargar vehículos:', err);
+        console.error('Error al obtener vehículos:', err);
         setError('No se pudieron cargar los vehículos');
       } finally {
         setLoading(false);
       }
     };
 
-    loadVehiculos();
+    fetchVehiculos();
   }, []);
 
   if (loading) {
@@ -211,8 +187,11 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                           objectPosition: `center ${company.objectCover}`,
                         }}
                         src={
-                          auto.images[0]?.thumbnailUrl ||
-                          '/assets/placeholder.webp'
+                          auto.images &&
+                          auto.images.length > 0 &&
+                          auto.images[0]?.thumbnailUrl
+                            ? auto.images[0].thumbnailUrl
+                            : '/assets/placeholder.webp'
                         }
                         alt={`${auto.model}`}
                       />
@@ -266,7 +245,7 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                             : 'group-hover:text-color-title-light'
                         } text-color-title-light text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
                       >
-                        {auto.mlTitle}
+                        {auto.model}
                       </h3>
 
                       <div
@@ -274,8 +253,14 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                           company.price ? '' : 'hidden'
                         } text-color-title-light text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
                       >
-                        {auto.currency === 'ARS' ? '$' : 'US$'}
-                        {auto.price.toLocaleString('es-ES')}
+                        {auto.price && parseFloat(auto.price) > 0 ? (
+                          <>
+                            {auto.currency === 'ARS' ? '$' : 'US$'}
+                            {parseFloat(auto.price).toLocaleString('es-ES')}
+                          </>
+                        ) : (
+                          'Consultar precio'
+                        )}
                       </div>
 
                       {/* Diseño minimalista con separadores tipo | */}
@@ -294,25 +279,23 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                       </div>
 
                       {/* Precio o etiqueta destacada */}
-                      {auto.mileage !== null && auto.mileage !== undefined ? (
-                        <div className='flex justify-between items-center text-color-text-light mt-0.5'>
-                          {auto.mileage === 0 ? (
-                            <span className='text-sm font-semibold uppercase tracking-wider text-color-primary'>
-                              Nuevo{' '}
-                              <span className='text-color-primary'>•</span>{' '}
-                              {auto.mileage.toLocaleString('es-ES')} km
-                            </span>
-                          ) : (
-                            <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
-                              Usado{' '}
-                              <span className='text-color-primary'>•</span>{' '}
-                              {auto.mileage.toLocaleString('es-ES')} km
-                            </span>
-                          )}
-                        </div>
-                      ) : (
-                        ''
-                      )}
+                      <div className='flex justify-between items-center text-color-text-light mt-0.5'>
+                        {auto.mileage === 0 ? (
+                          <span className='text-sm font-semibold uppercase tracking-wider text-color-primary'>
+                            Nuevo <span className='text-color-primary'>•</span>{' '}
+                            {auto.mileage.toLocaleString('es-ES')} km
+                          </span>
+                        ) : auto.mileage && auto.mileage > 0 ? (
+                          <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
+                            Usado <span className='text-color-primary'>•</span>{' '}
+                            {auto.mileage.toLocaleString('es-ES')} km
+                          </span>
+                        ) : (
+                          <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
+                            {auto.mileage === 0 ? 'Nuevo' : 'Usado'}
+                          </span>
+                        )}
+                      </div>
 
                       <div className='md:mt-1'>
                         <span

@@ -38,7 +38,7 @@ const ContactoPage = () => {
               transition={{ duration: 0.6 }}
               className='uppercase lg:text-nowrap text-2xl md:text-3xl lg:text-4xl font-semibold text-color-primary-light mb-3 md:mb-4 lg:mb-6'
             >
-              Sobre Nosotros
+              Contacto
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 30 }}

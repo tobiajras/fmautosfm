@@ -28,7 +28,7 @@ const HeroHome = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
-                  className='tracking-[0.06em] uppercase text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl xl:leading-[1.1] bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent'
+                  className='tracking-[0.06em] uppercase text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl xl:leading-[1.1] text-color-title-light'
                 >
                   Tu Agencia de Confianza
                 </motion.h2>
@@ -38,7 +38,7 @@ const HeroHome = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className='tracking-[0.06em] uppercase text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl xl:leading-[1.1] bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent'
+                  className='tracking-[0.06em] uppercase text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl xl:leading-[1.1] text-color-title-light'
                 >
                   Usados y 0km
                 </motion.h2>

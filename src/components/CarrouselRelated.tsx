@@ -5,42 +5,40 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { company } from '@/app/constants/constants';
-import data from '@/data/data.json';
+import { company, API_BASE_URL, TENANT } from '@/app/constants/constants';
 import AutoScroll from 'embla-carousel-auto-scroll';
 
-interface Imagen {
-  thumbnailUrl: string;
-}
-
-interface Categoria {
-  id: string;
-  name: string;
-}
-
-interface Auto {
+interface ApiCar {
   id: string;
   brand: string;
   model: string;
-  mlTitle: string;
   year: number;
   color: string;
-  price: number;
+  price: string;
   currency: 'USD' | 'ARS';
   description: string;
+  categoryId: string;
+  mileage: number;
+  transmission: string;
+  fuel: string;
+  doors: number;
   position: number;
   featured: boolean;
   favorite: boolean;
   active: boolean;
-  categoryId: string;
-  mileage: number | null;
-  transmission: string;
-  fuel: string;
-  doors: number;
   createdAt: string;
   updatedAt: string;
-  images: Imagen[];
-  Category: Categoria;
+  Category: {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+  images: {
+    thumbnailUrl: string;
+    imageUrl: string;
+    order: number;
+  }[];
 }
 
 interface CarrouselRelatedProps {
@@ -59,51 +57,35 @@ const CarrouselRelated = ({ title, currentCarId }: CarrouselRelatedProps) => {
     }),
   ]);
   const [clicked, setClicked] = useState(false);
-  const [relatedCars, setRelatedCars] = useState<Auto[]>([]);
+  const [relatedCars, setRelatedCars] = useState<ApiCar[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const obtenerRelacionados = () => {
+    const obtenerRelacionados = async () => {
       setCargando(true);
       try {
-        // Encontrar el auto actual y su categoría
-        const autoActual = data.cars.find((auto) => auto.id === currentCarId);
-        if (!autoActual) {
-          throw new Error('Auto no encontrado');
+        const response = await fetch(
+          `${API_BASE_URL}/api/cars/${currentCarId}/recommended?tenant=${TENANT}`
+        );
+
+        if (!response.ok) {
+          throw new Error(`Error ${response.status}: ${response.statusText}`);
         }
 
-        // Función para mezclar array aleatoriamente (Fisher-Yates shuffle)
-        const shuffleArray = <T,>(array: T[]): T[] => {
-          const shuffled = [...array];
-          for (let i = shuffled.length - 1; i > 0; i--) {
-            const j = Math.floor(Math.random() * (i + 1));
-            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-          }
-          return shuffled;
-        };
-
-        // Obtener todos los autos excepto el actual
-        const autosDisponibles = data.cars.filter(
-          (auto) => auto.id !== currentCarId && auto.active
-        );
-
-        // Mezclar aleatoriamente y tomar máximo 10
-        const autosAleatorios = shuffleArray(autosDisponibles).slice(0, 10);
-
-        setRelatedCars(autosAleatorios as Auto[]);
+        const data = await response.json();
+        setRelatedCars(data || []);
       } catch (err) {
-        console.error(
-          'Error al cargar vehículos relacionados del catálogo:',
-          err
-        );
+        console.error('Error al obtener vehículos relacionados:', err);
         setError('No se pudieron cargar los vehículos relacionados');
       } finally {
         setCargando(false);
       }
     };
 
-    obtenerRelacionados();
+    if (currentCarId) {
+      obtenerRelacionados();
+    }
   }, [currentCarId]);
 
   if (cargando) {
@@ -210,8 +192,11 @@ const CarrouselRelated = ({ title, currentCarId }: CarrouselRelatedProps) => {
                           objectPosition: `center ${company.objectCover}`,
                         }}
                         src={
-                          auto.images[0]?.thumbnailUrl ||
-                          '/assets/placeholder.webp'
+                          auto.images &&
+                          auto.images.length > 0 &&
+                          auto.images[0]?.thumbnailUrl
+                            ? auto.images[0].thumbnailUrl
+                            : '/assets/placeholder.webp'
                         }
                         alt={`${auto.model}`}
                       />
@@ -265,7 +250,7 @@ const CarrouselRelated = ({ title, currentCarId }: CarrouselRelatedProps) => {
                             : 'group-hover:text-color-title-light'
                         } text-color-title-light text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
                       >
-                        {auto.mlTitle}
+                        {auto.model}
                       </h3>
 
                       <div
@@ -273,8 +258,14 @@ const CarrouselRelated = ({ title, currentCarId }: CarrouselRelatedProps) => {
                           company.price ? '' : 'hidden'
                         } text-color-title-light text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
                       >
-                        {auto.currency === 'ARS' ? '$' : 'US$'}
-                        {auto.price.toLocaleString('es-ES')}
+                        {auto.price && parseFloat(auto.price) > 0 ? (
+                          <>
+                            {auto.currency === 'ARS' ? '$' : 'US$'}
+                            {parseFloat(auto.price).toLocaleString('es-ES')}
+                          </>
+                        ) : (
+                          'Consultar precio'
+                        )}
                       </div>
 
                       {/* Diseño minimalista con separadores tipo | */}
@@ -293,25 +284,23 @@ const CarrouselRelated = ({ title, currentCarId }: CarrouselRelatedProps) => {
                       </div>
 
                       {/* Precio o etiqueta destacada */}
-                      {auto.mileage !== null && auto.mileage !== undefined ? (
-                        <div className='flex justify-between items-center text-color-text-light mt-0.5'>
-                          {auto.mileage === 0 ? (
-                            <span className='text-sm font-semibold uppercase tracking-wider text-color-primary'>
-                              Nuevo{' '}
-                              <span className='text-color-primary'>•</span>{' '}
-                              {auto.mileage.toLocaleString('es-ES')} km
-                            </span>
-                          ) : (
-                            <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
-                              Usado{' '}
-                              <span className='text-color-primary'>•</span>{' '}
-                              {auto.mileage.toLocaleString('es-ES')} km
-                            </span>
-                          )}
-                        </div>
-                      ) : (
-                        ''
-                      )}
+                      <div className='flex justify-between items-center text-color-text-light mt-0.5'>
+                        {auto.mileage === 0 ? (
+                          <span className='text-sm font-semibold uppercase tracking-wider text-color-primary'>
+                            Nuevo <span className='text-color-primary'>•</span>{' '}
+                            {auto.mileage.toLocaleString('es-ES')} km
+                          </span>
+                        ) : auto.mileage && auto.mileage > 0 ? (
+                          <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
+                            Usado <span className='text-color-primary'>•</span>{' '}
+                            {auto.mileage.toLocaleString('es-ES')} km
+                          </span>
+                        ) : (
+                          <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
+                            {auto.mileage === 0 ? 'Nuevo' : 'Usado'}
+                          </span>
+                        )}
+                      </div>
 
                       <div className='md:mt-1'>
                         <span

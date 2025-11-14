@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ArrowIcon from '@/components/icons/ArrowIcon';
 import WhatsappIcon from '@/components/icons/WhatsappIcon';
-import { company } from '@/app/constants/constants';
+import { company, API_BASE_URL, TENANT } from '@/app/constants/constants';
 import ImageGalleryModal from '@/components/ImageGalleryModal';
 import useEmblaCarousel from 'embla-carousel-react';
 import DropDownIcon from '@/components/icons/DropDownIcon';
@@ -15,34 +15,19 @@ import { motion } from 'framer-motion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ShareMenu from '@/components/ShareMenu';
-import data from '@/data/data.json';
-
-interface Imagen {
-  thumbnailUrl: string;
-  imageUrl: string;
-}
-
-interface Categoria {
-  id: string;
-  name: string;
-}
 
 interface ApiCar {
   id: string;
   brand: string;
   model: string;
-  mlTitle: string;
   year: number;
   color: string;
-  price: {
-    valor: number;
-    moneda: string;
-  };
+  price: string;
+  currency: 'USD' | 'ARS';
   description: string;
   categoryId: string;
-  mileage: number | null;
-  motor: string | null;
-  transmission: string | null;
+  mileage: number;
+  transmission: string;
   fuel: string;
   doors: number;
   position: number;
@@ -51,8 +36,17 @@ interface ApiCar {
   active: boolean;
   createdAt: string;
   updatedAt: string;
-  Category: Categoria;
-  Images: Imagen[];
+  Category: {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+  };
+  images: {
+    thumbnailUrl: string;
+    imageUrl: string;
+    order: number;
+  }[];
 }
 
 export default function AutoDetailPage() {
@@ -68,7 +62,7 @@ export default function AutoDetailPage() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [showModal, setShowModal] = useState(false);
   const [modalStartIndex, setModalStartIndex] = useState(0);
-  const [orderedImages, setOrderedImages] = useState<Imagen[]>([]);
+  const [orderedImages, setOrderedImages] = useState<ApiCar['images']>([]);
 
   const scrollPrev = useCallback(() => {
     if (embla) {
@@ -107,54 +101,19 @@ export default function AutoDetailPage() {
   }, [embla]);
 
   useEffect(() => {
-    const fetchCar = () => {
+    const fetchCar = async () => {
       try {
-        const carData = data.cars.find((car) => car.id === id);
-
-        if (!carData) {
-          throw new Error('Vehículo no encontrado');
+        const response = await fetch(
+          `${API_BASE_URL}/api/cars/${id}?tenant=${TENANT}`
+        );
+        if (!response.ok) {
+          throw new Error('Error al cargar el vehículo');
         }
-
-        // Transformar los datos al formato esperado por el diseño original
-        const auto = {
-          id: carData.id,
-          brand: carData.brand,
-          model: carData.mlTitle,
-          mlTitle: carData.mlTitle,
-          year: carData.year,
-          color: carData.color,
-          price: {
-            valor: carData.price,
-            moneda: carData.currency,
-          },
-          description: carData.description,
-          categoryId: carData.categoryId,
-          mileage: carData.mileage,
-          motor: carData.mlEngine,
-          transmission: carData.transmission,
-          fuel: carData.fuel,
-          doors: carData.doors,
-          position: carData.position,
-          featured: carData.featured,
-          favorite: carData.favorite,
-          active: carData.active,
-          createdAt: carData.createdAt,
-          updatedAt: carData.updatedAt,
-          Category: {
-            id: carData.Category.id,
-            name: carData.Category.name,
-          },
-          Images: carData.images.map((img: Imagen, index: number) => ({
-            thumbnailUrl: img.thumbnailUrl,
-            imageUrl: img.imageUrl, // Usar thumbnailUrl como imageUrl ya que no hay imageUrl en data.json
-            order: index,
-          })),
-        };
-
+        const data = await response.json();
         // Ordenar las imágenes por el campo order
-        const sortedImages = [...auto.Images].sort((a, b) => a.order - b.order);
+        const sortedImages = [...data.images].sort((a, b) => a.order - b.order);
         setOrderedImages(sortedImages);
-        setCar({ ...auto, Images: sortedImages } as ApiCar);
+        setCar({ ...data, images: sortedImages });
       } catch (error) {
         setError(
           error instanceof Error ? error.message : 'Error al cargar el vehículo'
@@ -273,7 +232,7 @@ export default function AutoDetailPage() {
               {/* Imagen principal */}
               <div className='relative mb-3'>
                 {/* Botones de navegación para la imagen principal */}
-                {car.Images.length > 1 && (
+                {car.images.length > 1 && (
                   <>
                     <button
                       onClick={scrollPrev}
@@ -293,9 +252,9 @@ export default function AutoDetailPage() {
                 )}
 
                 {/* Indicador de posición */}
-                {car.Images.length > 1 && (
-                  <div className='absolute bottom-4 right-4 bg-color-bg-secondary text-color-title-light px-3 py-2 rounded-full text-sm font-medium shadow-lg z-10'>
-                    {selectedIndex + 1}/{car.Images.length}
+                {car.images.length > 1 && (
+                  <div className='absolute bottom-4 right-4 bg-color-bg-secondary text-color-title-light px-3 py-2 rounded-full text-base font-medium shadow-lg z-10'>
+                    {selectedIndex + 1}/{car.images.length}
                   </div>
                 )}
 
@@ -315,7 +274,7 @@ export default function AutoDetailPage() {
                             setModalStartIndex(index);
                             setShowModal(true);
                           }}
-                          className='relative w-full h-full overflow-hidden group bg-color-bg-secondary cursor-zoom-in border border-neutral-600'
+                          className='relative w-full h-full overflow-hidden group bg-color-bg-secondary cursor-zoom-in'
                         >
                           <motion.div
                             initial={{ opacity: 0 }}
@@ -354,12 +313,12 @@ export default function AutoDetailPage() {
               </div>
 
               {/* Miniaturas - grid de 3 columnas, ocultas en mobile */}
-              {car.Images.length > 1 && (
+              {car.images.length > 1 && (
                 <div className='hidden md:grid grid-cols-3 gap-3'>
                   {orderedImages.slice(1, 4).map((image, index) => {
                     const actualIndex = index + 1; // Índice real en el array (1, 2, 3)
                     const isLastThumbnail = index === 2;
-                    const hasMoreImages = car.Images.length > 4;
+                    const hasMoreImages = car.images.length > 4;
                     const shouldShowBlur = isLastThumbnail && hasMoreImages;
 
                     return (
@@ -376,7 +335,7 @@ export default function AutoDetailPage() {
                             setShowModal(true);
                           }
                         }}
-                        className={`relative aspect-[4/3] rounded-lg overflow-hidden outline-none transition-all bg-color-bg-secondary cursor-zoom-in group border border-neutral-600 ${
+                        className={`relative aspect-[4/3] rounded-lg overflow-hidden outline-none transition-all bg-color-bg-secondary cursor-zoom-in group ${
                           selectedIndex === actualIndex ? '' : ''
                         }`}
                       >
@@ -402,14 +361,14 @@ export default function AutoDetailPage() {
                         </motion.div>
 
                         {/* Overlay de sombra al hacer hover */}
-                        <div className='absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
+                        <div className='absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
 
                         {/* Overlay con contador en la última miniatura si hay más imágenes */}
                         {shouldShowBlur && (
                           <div className='absolute inset-0 bg-black/40 flex items-center justify-center'>
                             <div className='text-center text-white'>
                               <div className='text-3xl font-bold'>
-                                +{car.Images.length - 4}
+                                +{car.images.length - 4}
                               </div>
                             </div>
                           </div>
@@ -448,7 +407,7 @@ export default function AutoDetailPage() {
                     <h1 className='text-xl md:text-2xl font-semibold text-color-title-light line-clamp-3'>
                       {car.model}
                     </h1>
-                    <div className='flex flex-wrap items-center gap-2 text-sm text-color-text-light mt-2'>
+                    <div className='flex flex-wrap items-center gap-2 text-base text-color-text-light mt-2'>
                       <span className='font-medium text-color-text-light'>
                         {car.brand}
                       </span>
@@ -465,23 +424,23 @@ export default function AutoDetailPage() {
                   </div>
 
                   {/* Precio */}
-                  {car.price && car.price.valor > 0 ? (
+                  {car.price && parseFloat(car.price) > 0 ? (
                     <div
                       className={`${
                         company.price ? '' : 'hidden'
                       } text-2xl font-bold text-color-primary mb-2 md:mb-4`}
                     >
-                      {car.price.moneda === 'ARS' ? '$' : 'US$'}
-                      {car.price.valor.toLocaleString('es-ES')}
+                      {car.currency === 'ARS' ? '$' : 'US$'}
+                      {parseFloat(car.price).toLocaleString('es-ES')}
                     </div>
                   ) : (
                     ''
                   )}
 
                   <div className='grid grid-cols-2 md:grid-cols-3 gap-4 text-color-text-light mb-6'>
-                    {car.mileage !== null && car.mileage !== undefined ? (
+                    {car.mileage !== null && (
                       <div>
-                        <p className='text-color-text-light text-sm font-medium'>
+                        <p className='text-color-text-light text-base font-medium'>
                           Kilometraje
                         </p>
                         <p
@@ -494,53 +453,49 @@ export default function AutoDetailPage() {
                           {car.mileage.toLocaleString('es-AR')} km
                         </p>
                       </div>
-                    ) : (
-                      ''
                     )}
 
-                    {car.motor ? (
+                    {car.color && (
                       <div className='flex flex-col gap-1'>
-                        <p className='text-color-text-light text-sm font-medium'>
+                        <p className='text-color-text-light text-base font-medium'>
                           Motor
                         </p>
                         <p className='text-color-title-light font-medium'>
-                          {car.motor}
+                          {car.color}
                         </p>
                       </div>
-                    ) : (
-                      ''
                     )}
                     <div className='flex flex-col gap-1'>
-                      <p className='text-color-text-light text-sm font-medium'>
+                      <p className='text-color-text-light text-base font-medium'>
                         Año
                       </p>
                       <p className='text-color-title-light font-medium'>
                         {car.year}
                       </p>
                     </div>
-                    {car.transmission ? (
+                    {car.transmission && (
                       <div>
-                        <p className='text-color-text-light text-sm font-medium'>
+                        <p className='text-color-text-light text-base font-medium'>
                           Transmisión
                         </p>
                         <p className='text-color-title-light font-medium'>
                           {car.transmission}
                         </p>
                       </div>
-                    ) : (
-                      ''
                     )}
-                    <div>
-                      <p className='text-color-text-light text-sm font-medium'>
-                        Combustible
-                      </p>
-                      <p className='text-color-title-light font-medium'>
-                        {car.fuel}
-                      </p>
-                    </div>
+                    {car.fuel && (
+                      <div>
+                        <p className='text-color-text-light text-base font-medium'>
+                          Combustible
+                        </p>
+                        <p className='text-color-title-light font-medium'>
+                          {car.fuel}
+                        </p>
+                      </div>
+                    )}
                     {car.doors ? (
                       <div>
-                        <p className='text-color-text-light text-sm font-medium'>
+                        <p className='text-color-text-light text-base font-medium'>
                           Puertas
                         </p>
                         <p className='text-color-title-light font-medium'>
@@ -559,14 +514,18 @@ export default function AutoDetailPage() {
                         href={`https://api.whatsapp.com/send?phone=549${company.whatsapp[0]}&text=Hola! Quería consultar por ${car.model}`}
                         target='_blank'
                         rel='noopener noreferrer'
-                        className='w-full h-12 bg-neutral-700 hover:bg-neutral-600 text-color-title-light flex gap-2 font-medium rounded text-center transition-all duration-300 ease-in-out justify-center items-center relative overflow-hidden group'
+                        className={`w-full h-12 bg-color-primary hover:bg-color-primary-dark flex gap-2 font-medium rounded text-center transition-colors justify-center items-center ${
+                          company.dark
+                            ? 'text-color-title-light'
+                            : 'text-color-title font-semibold'
+                        }`}
                       >
                         <span className='relative z-10 flex gap-2 items-center'>
                           <WhatsappIcon className='w-6 h-6' />
                           <span>Consultar</span>
                         </span>
                       </Link>
-                      <div className='w-full h-12 backdrop-blur bg-black/90 text-white font-medium ring-[1.5px] ring-color-primary-dark hover:bg-white/20 rounded-lg transition-all duration-300 ease-in-out'>
+                      <div className='w-full h-12'>
                         <ShareMenu
                           url={
                             typeof window !== 'undefined'

@@ -56,8 +56,9 @@ const Gallery = () => {
             viewport={{ once: true, margin: '0px 0px -100px 0px' }}
             className='text-color-text-light max-w-2xl mx-auto md:text-lg font-medium'
           >
-            Cada vehículo seleccionado con el cuidado y la calidad que nos
-            caracteriza.
+            Comprometidos con la calidad y la transparencia. Nuestro equipo
+            trabaja día a día para brindar un servicio personalizado y de
+            calidad a cada uno de nuestros clientes.
           </motion.p>
         </div>
         <motion.article
