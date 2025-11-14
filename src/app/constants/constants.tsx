@@ -25,8 +25,8 @@ export const company = {
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
 
-export const API_BASE_URL = 'https://only-motors.agenciagrvity.com';
-export const TENANT = 'car-ant';
+export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
+export const TENANT = 'picars';
 
 export const metadataCompany = {
   metadataBase: 'https://picarsautomotores.vercel.app/',
