@@ -109,6 +109,12 @@ const AutoModal = ({
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
 
+  // Función para capitalizar la primera letra
+  const capitalizeFirst = (str: string) => {
+    if (!str) return str;
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  };
+
   // Opciones para los selectores
   const combustibleOptions = ['Nafta', 'Diesel', 'GNC', 'Eléctrico'];
   const puertasOptions = ['2', '3', '4', '5'];
@@ -644,7 +650,7 @@ const AutoModal = ({
                           <div className='flex items-center relative'>
                             <input
                               type='text'
-                              value={formData.categoria}
+                              value={capitalizeFirst(formData.categoria)}
                               onChange={(e) =>
                                 setFormData((prev) => ({
                                   ...prev,
@@ -681,7 +687,7 @@ const AutoModal = ({
                                     setShowCategoryDropdown(false);
                                   }}
                                 >
-                                  {category.name}
+                                  {capitalizeFirst(category.name)}
                                 </div>
                               ))}
                             </div>
