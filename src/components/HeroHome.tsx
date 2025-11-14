@@ -28,9 +28,9 @@ const HeroHome = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
-                  className='tracking-[0.06em] text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent'
+                  className='tracking-[0.06em] uppercase text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl xl:leading-[1.1] bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent'
                 >
-                  Concesionaria Multimarca
+                  Tu Agencia de Confianza
                 </motion.h2>
               </div>
               <div className='md:gap-3 text-nowrap lg:mb-1'>
@@ -38,7 +38,7 @@ const HeroHome = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
-                  className='tracking-[0.06em] text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent'
+                  className='tracking-[0.06em] uppercase text-[28px] sm:text-4xl md:text-4xl lg:text-5xl xl:text-7xl xl:leading-[1.1] bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent'
                 >
                   Usados y 0km
                 </motion.h2>
@@ -50,8 +50,8 @@ const HeroHome = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className='text-lg lg:text-xl xl:text-2xl text-center text-color-text-light mx-4 max-w-md sm:max-w-md lg:max-w-lg xl:max-w-2xl'
             >
-              Vehículos seleccionados, precios competitivos y atención
-              profesional. ¡Esperamos tu consulta!
+              +10 años de experiencia en el mercado automotriz nos respaldan,
+              atencion personalizada. ¡Esperamos tu consulta!
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 30 }}

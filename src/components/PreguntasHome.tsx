@@ -29,7 +29,7 @@ const PreguntasHome = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true, margin: '0px 0px -100px 0px' }}
-            className='font-anton tracking-[0.06em] text-2xl sm:text-3xl md:text-4xl lg:text-5xl bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent mb-4'
+            className='uppercase lg:text-nowrap font-anton tracking-[0.06em] text-2xl sm:text-3xl md:text-4xl lg:text-5xl bg-gradient-to-r from-white to-neutral-300 bg-clip-text text-transparent mb-4'
           >
             Preguntas Frecuentes
           </motion.h2>

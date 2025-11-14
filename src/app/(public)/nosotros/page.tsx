@@ -31,7 +31,7 @@ const NosotrosPage = () => {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className='text-2xl md:text-3xl lg:text-4xl font-semibold text-color-primary-light mb-3 md:mb-4 lg:mb-6'
+            className='uppercase lg:text-nowrap text-2xl md:text-3xl lg:text-4xl font-semibold text-color-primary-light mb-3 md:mb-4 lg:mb-6'
           >
             Sobre Nosotros
           </motion.h1>
@@ -76,7 +76,7 @@ const NosotrosPage = () => {
               viewport={{ once: true }}
               className='max-w-lg flex flex-col items-center lg:items-start justify-center text-center lg:text-left'
             >
-              <h2 className='text-3xl md:text-4xl font-bold text-color-title-light mb-6'>
+              <h2 className='uppercase lg:text-nowrap text-3xl md:text-4xl font-bold text-color-title-light mb-6'>
                 {company.name}
               </h2>
               <div className='space-y-4 text-color-text-light text-lg leading-relaxed'>
@@ -109,7 +109,7 @@ const NosotrosPage = () => {
             viewport={{ once: true }}
             className='text-center mb-5 md:mb-8'
           >
-            <h2 className='text-2xl md:text-3xl lg:text-4xl font-bold text-color-title-light mb-2 md:mb-3'>
+            <h2 className='uppercase lg:text-nowrap text-2xl md:text-3xl lg:text-4xl font-bold text-color-title-light mb-2 md:mb-3'>
               Valores que nos definen
             </h2>
             <p className='text-color-text-light text-lg md:text-xl max-w-3xl mx-auto leading-relaxed'>

@@ -65,7 +65,7 @@ const Proceso = () => {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
             viewport={{ once: true, margin: '0px 0px -100px 0px' }}
-            className={`text-2xl md:text-3xl lg:text-4xl font-extrabold mb-4 ${
+            className={`uppercase text-2xl md:text-3xl lg:text-4xl font-extrabold mb-4 ${
               company.darkmode ? 'text-color-title-light' : 'text-blue-900'
             }`}
           >
