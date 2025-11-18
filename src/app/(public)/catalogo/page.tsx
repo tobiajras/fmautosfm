@@ -76,7 +76,6 @@ const CatalogoPage = () => {
   );
   const marcaFilter = searchParams.get('marca') || '';
   const categoriaFilter = searchParams.get('categoria') || '';
-  const precioFilter = searchParams.get('precio') || '';
   const currentPage = Number(searchParams.get('page')) || 1;
   const searchFilter = searchParams.get('search') || '';
 
@@ -125,7 +124,6 @@ const CatalogoPage = () => {
       search?: string;
       marca?: string;
       categoria?: string;
-      precio?: string;
     }
   ) => {
     setLoading(true);
@@ -142,10 +140,6 @@ const CatalogoPage = () => {
 
       if (filters?.categoria) {
         url += `&category=${encodeURIComponent(filters.categoria)}`;
-      }
-
-      if (filters?.precio) {
-        url += `&sort=price&order=${filters.precio}`;
       }
 
       const response = await fetch(url);
@@ -175,9 +169,8 @@ const CatalogoPage = () => {
       search: searchFilter,
       marca: marcaFilter,
       categoria: categoriaFilter,
-      precio: precioFilter,
     });
-  }, [currentPage, searchFilter, marcaFilter, categoriaFilter, precioFilter]);
+  }, [currentPage, searchFilter, marcaFilter, categoriaFilter]);
 
   // Restaurar la página guardada al recargar
   useEffect(() => {
@@ -362,47 +355,16 @@ const CatalogoPage = () => {
                       >
                         Categoría
                       </SelectItem>
-                          {categorias.map((categoria) => (
-                            <SelectItem
-                              key={categoria.id}
-                              value={categoria.name}
-                              className='hover:text-color-primary hover:bg-neutral-700'
-                            >
-                              {categoria.name.charAt(0).toUpperCase() +
-                                categoria.name.slice(1)}
-                            </SelectItem>
-                          ))}
-                    </SelectContent>
-                  </Select>
-
-                  <Select
-                    value={precioFilter || 'all'}
-                    onValueChange={(value) => {
-                      updateFilters('precio', value === 'all' ? '' : value);
-                    }}
-                  >
-                    <SelectTrigger className='h-10 flex-1 px-3 py-2 border border-neutral-700 rounded-md bg-neutral-800/80 text-white text-base outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
-                      <SelectValue placeholder='Precio' />
-                    </SelectTrigger>
-                    <SelectContent className='bg-neutral-800 border border-neutral-700 text-white rounded-lg shadow-lg max-h-60 overflow-y-auto'>
-                      <SelectItem
-                        value='all'
-                        className='text-neutral-400 hover:text-white hover:bg-neutral-700'
-                      >
-                        Precio
-                      </SelectItem>
-                      <SelectItem
-                        value='asc'
-                        className='hover:text-color-primary hover:bg-neutral-700'
-                      >
-                        Menor a Mayor
-                      </SelectItem>
-                      <SelectItem
-                        value='desc'
-                        className='hover:text-color-primary hover:bg-neutral-700'
-                      >
-                        Mayor a Menor
-                      </SelectItem>
+                      {categorias.map((categoria) => (
+                        <SelectItem
+                          key={categoria.id}
+                          value={categoria.name}
+                          className='hover:text-color-primary hover:bg-neutral-700'
+                        >
+                          {categoria.name.charAt(0).toUpperCase() +
+                            categoria.name.slice(1)}
+                        </SelectItem>
+                      ))}
                     </SelectContent>
                   </Select>
                 </div>
@@ -521,61 +483,11 @@ const CatalogoPage = () => {
                       </Select>
                     </div>
                   </div>
-
-                  {/* Filtro de Precio */}
-                  <div>
-                    <label className='block text-xs text-white/70 uppercase tracking-wider mb-1.5'>
-                      Precio
-                    </label>
-                    <div className='relative'>
-                      <Select
-                        value={precioFilter || 'all'}
-                        onValueChange={(value) => {
-                          updateFilters('precio', value === 'all' ? '' : value);
-                        }}
-                      >
-                        <SelectTrigger className='h-full w-full sm:w-44 px-4 py-3 pr-10 border border-neutral-700 rounded-md bg-neutral-800/80 text-white outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
-                          <SelectValue placeholder='Ordenar por precio' />
-                        </SelectTrigger>
-                        <SelectContent className='bg-neutral-800 border border-neutral-700 text-white rounded-lg shadow-lg'>
-                          <SelectItem
-                            value='all'
-                            className='text-neutral-400 hover:text-white hover:bg-neutral-700'
-                          >
-                            Ordenar por precio
-                          </SelectItem>
-                          <SelectItem
-                            value='asc'
-                            className={`${
-                              company.dark
-                                ? 'hover:text-color-primary-light'
-                                : 'hover:text-color-primary'
-                            } hover:bg-neutral-700`}
-                          >
-                            Menor a Mayor
-                          </SelectItem>
-                          <SelectItem
-                            value='desc'
-                            className={`${
-                              company.dark
-                                ? 'hover:text-color-primary-light'
-                                : 'hover:text-color-primary'
-                            } hover:bg-neutral-700`}
-                          >
-                            Mayor a Menor
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
                 </div>
               </div>
 
               {/* Filtros activos */}
-              {(searchFilter ||
-                marcaFilter ||
-                categoriaFilter ||
-                precioFilter) && (
+              {(searchFilter || marcaFilter || categoriaFilter) && (
                 <div className='mt-4 flex flex-wrap gap-2'>
                   {searchFilter && (
                     <div className='flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-800/80 border border-neutral-700 text-white'>
@@ -610,26 +522,7 @@ const CatalogoPage = () => {
                       </button>
                     </div>
                   )}
-                  {precioFilter && (
-                    <div className='flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-800/80 border border-neutral-700 text-white'>
-                      <span>
-                        Precio:{' '}
-                        {precioFilter === 'asc'
-                          ? 'Menor a Mayor'
-                          : 'Mayor a Menor'}
-                      </span>
-                      <button
-                        onClick={() => updateFilters('precio', '')}
-                        className='text-neutral-400 hover:text-white transition-colors'
-                      >
-                        <CloseIcon className='w-4 h-4 stroke-[2]' />
-                      </button>
-                    </div>
-                  )}
-                  {(searchFilter ||
-                    marcaFilter ||
-                    categoriaFilter ||
-                    precioFilter) && (
+                  {(searchFilter || marcaFilter || categoriaFilter) && (
                     <button
                       onClick={() => {
                         setSearchValue('');
@@ -802,12 +695,18 @@ const CatalogoPage = () => {
                               <div className='flex justify-between items-center text-color-text-light mt-0.5'>
                                 {car.mileage === 0 ? (
                                   <span className='text-base font-semibold uppercase tracking-wider text-color-primary'>
-                                    Nuevo <span className='text-color-primary'>•</span>{' '}
+                                    Nuevo{' '}
+                                    <span className='text-color-primary'>
+                                      •
+                                    </span>{' '}
                                     {car.mileage.toLocaleString('es-ES')} km
                                   </span>
                                 ) : car.mileage && car.mileage > 0 ? (
                                   <span className='text-base text-color-text-light font-medium uppercase tracking-wider'>
-                                    Usado <span className='text-color-primary'>•</span>{' '}
+                                    Usado{' '}
+                                    <span className='text-color-primary'>
+                                      •
+                                    </span>{' '}
                                     {car.mileage.toLocaleString('es-ES')} km
                                   </span>
                                 ) : (
