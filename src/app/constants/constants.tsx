@@ -29,7 +29,7 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://picarsautomotores.vercel.app/',
+  metadataBase: 'https://picarsautomotores.com.ar/',
   title: 'Picars Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
