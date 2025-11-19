@@ -40,33 +40,33 @@ export const metadataCompany = {
 export const preguntas = [
   {
     id: 'preg-1',
-    question: '¿Qué opciones de pago ofrecen?',
+    question: '¿Aceptan mi vehículo usado como parte de pago?',
     answer:
-      'Ofrecemos diferentes opciones de pago para adaptarnos a tus necesidades. Consultanos sobre las alternativas disponibles y te asesoramos para encontrar la mejor opción para ti.',
+      'Sí, aceptamos tu vehículo usado como parte de pago. Realizamos una evaluación profesional para determinar su valor y te ofrecemos las mejores condiciones para el canje. Contactanos para coordinar una inspección.',
   },
   {
     id: 'preg-2',
-    question: '¿Cómo verifican el estado de los vehículos?',
+    question: '¿Qué documentación necesito para comprar un vehículo?',
     answer:
-      'Todos nuestros vehículos son revisados antes de ser ofrecidos. Realizamos las verificaciones necesarias para asegurar que estén en las mejores condiciones para nuestros clientes.',
+      'Para comprar un vehículo necesitás DNI, comprobante de ingresos y si optás por financiamiento, documentación adicional según el plan elegido. Nuestro equipo te asesora sobre todos los requisitos necesarios.',
   },
   {
     id: 'preg-3',
-    question: '¿Incluyen algún tipo de garantía?',
+    question: '¿Se encargan de los trámites de transferencia?',
     answer:
-      'Sí, nuestros vehículos incluyen garantía según corresponda. Te informamos sobre los términos y condiciones al momento de la compra para tu tranquilidad.',
+      'Sí, nos encargamos de gestionar todos los trámites de transferencia del vehículo. Te acompañamos en todo el proceso y te informamos sobre el estado de la documentación para que estés tranquilo durante la compra.',
   },
   {
     id: 'preg-4',
-    question: '¿Puedo ver el vehículo antes de decidir?',
+    question: '¿Ofrecen planes de financiamiento?',
     answer:
-      'Por supuesto, te invitamos a conocer nuestros vehículos personalmente. Coordina una visita con nuestro equipo y te mostramos todo lo que necesites saber.',
+      'Sí, trabajamos con diferentes entidades financieras y ofrecemos planes de financiamiento adaptados a tus posibilidades. Podés consultar las opciones disponibles y elegir el plan que mejor se ajuste a tu situación económica.',
   },
   {
     id: 'preg-5',
-    question: '¿Brindan asesoramiento después de la compra?',
+    question: '¿Realizan inspección técnica de los vehículos usados?',
     answer:
-      'Sí, nuestro compromiso continúa después de la compra. Estamos disponibles para resolver tus dudas y brindarte el apoyo que necesites con tu vehículo.',
+      'Todos nuestros vehículos usados pasan por una inspección técnica completa que incluye revisión mecánica, de carrocería y documentación. Te proporcionamos un informe detallado del estado del vehículo antes de la compra.',
   },
 ];
 
