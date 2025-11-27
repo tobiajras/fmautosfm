@@ -116,7 +116,7 @@ const AutoModal = ({
   };
 
   // Opciones para los selectores
-  const combustibleOptions = ['Nafta', 'Diesel', 'GNC', 'Eléctrico'];
+  const combustibleOptions = ['Nafta', 'Diesel', 'GNC', 'Eléctrico', 'Híbrido'];
   const puertasOptions = ['2', '3', '4', '5'];
   const transmisionOptions = ['Manual', 'Automática', 'CVT'];
 

@@ -325,6 +325,7 @@ const CreateAutoModal = ({
                         <option value='Diésel'>Diésel</option>
                         <option value='GNC'>GNC</option>
                         <option value='Eléctrico'>Eléctrico</option>
+                        <option value='Híbrido'>Híbrido</option>
                       </select>
                     </div>
 
