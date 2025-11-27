@@ -8,7 +8,6 @@ const SupervielleLogo = ({ className }: { className?: string }) => {
       x='0px'
       y='0px'
       viewBox='0 0 400 159.79'
-      style={{ enableBackground: 'new 0 0 400 159.79' }}
       xmlSpace='preserve'
       className={className}
     >
@@ -106,4 +105,3 @@ const SupervielleLogo = ({ className }: { className?: string }) => {
 };
 
 export default SupervielleLogo;
-
