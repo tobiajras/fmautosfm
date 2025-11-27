@@ -76,6 +76,7 @@ const CatalogoPage = () => {
   );
   const marcaFilter = searchParams.get('marca') || '';
   const categoriaFilter = searchParams.get('categoria') || '';
+  const conditionFilter = searchParams.get('condition') || '';
   const currentPage = Number(searchParams.get('page')) || 1;
   const searchFilter = searchParams.get('search') || '';
 
@@ -124,6 +125,7 @@ const CatalogoPage = () => {
       search?: string;
       marca?: string;
       categoria?: string;
+      condition?: string;
     }
   ) => {
     setLoading(true);
@@ -140,6 +142,10 @@ const CatalogoPage = () => {
 
       if (filters?.categoria) {
         url += `&category=${encodeURIComponent(filters.categoria)}`;
+      }
+
+      if (filters?.condition) {
+        url += `&condition=${encodeURIComponent(filters.condition)}`;
       }
 
       const response = await fetch(url);
@@ -169,8 +175,15 @@ const CatalogoPage = () => {
       search: searchFilter,
       marca: marcaFilter,
       categoria: categoriaFilter,
+      condition: conditionFilter,
     });
-  }, [currentPage, searchFilter, marcaFilter, categoriaFilter]);
+  }, [
+    currentPage,
+    searchFilter,
+    marcaFilter,
+    categoriaFilter,
+    conditionFilter,
+  ]);
 
   // Restaurar la página guardada al recargar
   useEffect(() => {
@@ -284,7 +297,7 @@ const CatalogoPage = () => {
               </div>
 
               {/* Vista móvil - Buscador y filtros en acordeón */}
-              <div className='sm:hidden space-y-4'>
+              <div className='lg:hidden space-y-4'>
                 {/* Buscador móvil */}
                 <form onSubmit={handleSubmit} className='relative'>
                   <input
@@ -367,11 +380,42 @@ const CatalogoPage = () => {
                       ))}
                     </SelectContent>
                   </Select>
+
+                  <Select
+                    value={conditionFilter || 'all'}
+                    onValueChange={(value) => {
+                      updateFilters('condition', value === 'all' ? '' : value);
+                    }}
+                  >
+                    <SelectTrigger className='h-10 flex-1 px-3 py-2 border border-neutral-700 rounded-md bg-neutral-800/80 text-white text-sm outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
+                      <SelectValue placeholder='Condición' />
+                    </SelectTrigger>
+                    <SelectContent className='bg-neutral-800 border border-neutral-700 text-white rounded-lg shadow-lg max-h-60 overflow-y-auto'>
+                      <SelectItem
+                        value='all'
+                        className='text-neutral-400 hover:text-white hover:bg-neutral-700'
+                      >
+                        Todos
+                      </SelectItem>
+                      <SelectItem
+                        value='nuevo'
+                        className='hover:text-color-primary hover:bg-neutral-700'
+                      >
+                        Nuevos
+                      </SelectItem>
+                      <SelectItem
+                        value='usado'
+                        className='hover:text-color-primary hover:bg-neutral-700'
+                      >
+                        Usados
+                      </SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
 
               {/* Vista desktop - Filtros completos */}
-              <div className='hidden sm:flex sm:flex-row gap-4 sm:gap-6'>
+              <div className='hidden lg:flex lg:flex-row gap-4 sm:gap-6'>
                 {/* Buscador mejorado */}
                 <div className='relative flex-grow'>
                   <label className='block text-xs text-white/70 uppercase tracking-wider mb-1.5'>
@@ -483,17 +527,84 @@ const CatalogoPage = () => {
                       </Select>
                     </div>
                   </div>
+
+                  {/* Filtro de Condición */}
+                  <div>
+                    <label className='block text-xs text-white/70 uppercase tracking-wider mb-1.5'>
+                      Condición
+                    </label>
+                    <div className='relative'>
+                      <Select
+                        value={conditionFilter || 'all'}
+                        onValueChange={(value) => {
+                          updateFilters(
+                            'condition',
+                            value === 'all' ? '' : value
+                          );
+                        }}
+                      >
+                        <SelectTrigger className='h-full w-full sm:w-44 px-4 py-3 pr-10 border border-neutral-700 rounded-md bg-neutral-800/80 text-white outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
+                          <SelectValue placeholder='Todos' />
+                        </SelectTrigger>
+                        <SelectContent className='bg-neutral-800 border border-neutral-700 text-white rounded-lg shadow-lg'>
+                          <SelectItem
+                            value='all'
+                            className='text-neutral-400 hover:text-white hover:bg-neutral-700'
+                          >
+                            Todos
+                          </SelectItem>
+                          <SelectItem
+                            value='nuevo'
+                            className={`${
+                              company.dark
+                                ? 'hover:text-color-primary-light'
+                                : 'hover:text-color-primary'
+                            } hover:bg-neutral-700`}
+                          >
+                            Nuevos
+                          </SelectItem>
+                          <SelectItem
+                            value='usado'
+                            className={`${
+                              company.dark
+                                ? 'hover:text-color-primary-light'
+                                : 'hover:text-color-primary'
+                            } hover:bg-neutral-700`}
+                          >
+                            Usados
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
                 </div>
               </div>
 
               {/* Filtros activos */}
-              {(searchFilter || marcaFilter || categoriaFilter) && (
+              {(searchFilter ||
+                marcaFilter ||
+                categoriaFilter ||
+                conditionFilter) && (
                 <div className='mt-4 flex flex-wrap gap-2'>
                   {searchFilter && (
                     <div className='flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-800/80 border border-neutral-700 text-white'>
                       <span>Búsqueda: {searchFilter}</span>
                       <button
                         onClick={() => updateFilters('search', '')}
+                        className='text-neutral-400 hover:text-white transition-colors'
+                      >
+                        <CloseIcon className='w-4 h-4 stroke-[2]' />
+                      </button>
+                    </div>
+                  )}
+                  {conditionFilter && (
+                    <div className='flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-800/80 border border-neutral-700 text-white'>
+                      <span>
+                        Condición:{' '}
+                        {conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'}
+                      </span>
+                      <button
+                        onClick={() => updateFilters('condition', '')}
                         className='text-neutral-400 hover:text-white transition-colors'
                       >
                         <CloseIcon className='w-4 h-4 stroke-[2]' />
@@ -522,7 +633,10 @@ const CatalogoPage = () => {
                       </button>
                     </div>
                   )}
-                  {(searchFilter || marcaFilter || categoriaFilter) && (
+                  {(searchFilter ||
+                    marcaFilter ||
+                    categoriaFilter ||
+                    conditionFilter) && (
                     <button
                       onClick={() => {
                         setSearchValue('');
@@ -549,7 +663,7 @@ const CatalogoPage = () => {
             <>
               <AnimatePresence mode='wait'>
                 <motion.div
-                  key={`${currentPage}-${marcaFilter}-${categoriaFilter}-${searchFilter}`}
+                  key={`${currentPage}-${marcaFilter}-${categoriaFilter}-${searchFilter}-${conditionFilter}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -815,6 +929,12 @@ const CatalogoPage = () => {
                     <span className='text-color-title-light font-semibold'>
                       {categoriaFilter}
                     </span>
+                    {conditionFilter && (
+                      <>
+                        {' '}
+                        ({conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'})
+                      </>
+                    )}
                     .
                   </>
                 ) : marcaFilter ? (
@@ -823,6 +943,12 @@ const CatalogoPage = () => {
                     <span className='text-color-title-light font-semibold'>
                       {marcaFilter}
                     </span>
+                    {conditionFilter && (
+                      <>
+                        {' '}
+                        ({conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'})
+                      </>
+                    )}
                     .
                   </>
                 ) : categoriaFilter ? (
@@ -831,7 +957,21 @@ const CatalogoPage = () => {
                     <span className='text-color-title-light font-semibold'>
                       {categoriaFilter}
                     </span>
+                    {conditionFilter && (
+                      <>
+                        {' '}
+                        ({conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'})
+                      </>
+                    )}
                     .
+                  </>
+                ) : conditionFilter ? (
+                  <>
+                    No hay vehículos{' '}
+                    <span className='text-color-title-light font-semibold'>
+                      {conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'}
+                    </span>{' '}
+                    disponibles.
                   </>
                 ) : (
                   'No hay vehículos disponibles.'
@@ -846,6 +986,7 @@ const CatalogoPage = () => {
                   updateFilters('search', '');
                   updateFilters('marca', '');
                   updateFilters('categoria', '');
+                  updateFilters('condition', '');
                   router.push('/catalogo');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}

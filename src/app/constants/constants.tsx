@@ -12,13 +12,14 @@ export const company = {
   email: 'picars@live.com.ar',
   instagram: 'picarsautomotores',
   facebook: 'https://www.facebook.com/picarsautomotores',
+  tiktok: 'picarsautomotores',
   whatsapp: ['1133535512'],
   googlemapsLink: 'https://maps.app.goo.gl/hMfNyc4PEgy4nQ5A8',
   googlemaps:
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.919632459554!2d-58.38999429288253!3d-34.88336437722678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcd543eb231279%3A0x57cd3b667149dcab!2sPicars%20Automotores!5e0!3m2!1sen!2sar!4v1757720744592!5m2!1sen!2sar',
   openDays: [
-    'Lunes a Viernes 10:00 a 18:00hs',
-    'Viernes 10:00 a 15:00hs',
+    'Lunes a Viernes 09:00 a 18:00hs',
+    'Viernes 09:00 a 15:00hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -80,14 +81,36 @@ export const navigation = [
     id: '1',
     title: 'Catálogo',
     url: '/catalogo',
+    subpages: [
+      {
+        id: '1-1',
+        title: 'Usados',
+        url: '/catalogo?condition=usado',
+      },
+      {
+        id: '1-2',
+        title: '0km',
+        url: '/catalogo?condition=nuevo',
+      },
+      {
+        id: '1-3',
+        title: 'Plan de Ahorro',
+        url: '/catalogo/plan-de-ahorro',
+      },
+    ],
   },
   {
     id: '2',
+    title: 'Financiación',
+    url: '/financiacion',
+  },
+  {
+    id: '3',
     title: 'Nosotros',
     url: '/nosotros',
   },
   {
-    id: '3',
+    id: '4',
     title: 'Contacto',
     url: '/contacto',
     button: true,
