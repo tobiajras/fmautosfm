@@ -216,7 +216,6 @@ const SortableAutoCard = ({
                 <h3 className='text-lg lg:text-xl font-semibold text-gray-900'>
                   {auto.modelo}
                 </h3>
-                <p className='text-gray-600 lg:text-lg'>{auto.año}</p>
                 {auto.precio && auto.precio > 0 ? (
                   <p className='text-xl lg:text-2xl font-bold text-color-primary-admin mt-1'>
                     {auto.currency === 'ARS' ? '$' : 'US$'}
@@ -228,8 +227,8 @@ const SortableAutoCard = ({
                   ''
                 )}
                 <p className='text-base lg:text-base text-gray-500 mt-2'>
-                  {auto.kilometraje.toLocaleString('es-AR')} km •{' '}
-                  {auto.combustible}
+                  {auto.año} • {auto.combustible} •{' '}
+                  {auto.kilometraje.toLocaleString('es-AR')} km
                 </p>
               </div>
               <div className='flex gap-2'>
@@ -1774,9 +1773,6 @@ export default function DashboardPage() {
                             <h3 className='text-lg lg:text-xl font-semibold text-gray-900'>
                               {auto.marca} {auto.modelo}
                             </h3>
-                            <p className='text-gray-600 lg:text-lg'>
-                              {auto.año}
-                            </p>
                             {auto.precio && auto.precio > 0 ? (
                               <p className='text-xl lg:text-2xl font-bold text-color-primary-admin mt-1'>
                                 {auto.currency === 'ARS' ? '$' : 'US$'}
@@ -1788,8 +1784,8 @@ export default function DashboardPage() {
                               ''
                             )}
                             <p className='text-base lg:text-base text-gray-500 mt-2'>
-                              {auto.kilometraje.toLocaleString('es-AR')} km •{' '}
-                              {auto.combustible}
+                              {auto.año} • {auto.combustible} •{' '}
+                              {auto.kilometraje.toLocaleString('es-AR')} km
                             </p>
                           </div>
                           <div className='flex gap-2'>
