@@ -117,7 +117,7 @@ const AutoModal = ({
 
   // Opciones para los selectores
   const combustibleOptions = ['Nafta', 'Diesel', 'GNC', 'Eléctrico', 'Híbrido'];
-  const puertasOptions = ['2', '3', '4', '5'];
+  const puertasOptions = ['2', '3', '4', '5', '6', '7'];
   const transmisionOptions = ['Manual', 'Automática', 'CVT'];
 
   // Cargar categorías del API
@@ -786,11 +786,11 @@ const AutoModal = ({
                                   e.target.value === ''
                                     ? 0
                                     : parseInt(e.target.value);
-                                // Solo permitir valores válidos (2,3,4,5) o 0
+                                // Solo permitir valores válidos (2,3,4,5,6,7) o 0
                                 if (
                                   isNaN(value) ||
                                   value === 0 ||
-                                  [2, 3, 4, 5].includes(value)
+                                  [2, 3, 4, 5, 6, 7].includes(value)
                                 ) {
                                   setFormData((prev) => ({
                                     ...prev,

@@ -351,6 +351,8 @@ const CreateAutoModal = ({
                         <option value='3'>3 puertas</option>
                         <option value='4'>4 puertas</option>
                         <option value='5'>5 puertas</option>
+                        <option value='6'>6 puertas</option>
+                        <option value='7'>7 puertas</option>
                       </select>
                     </div>
 
