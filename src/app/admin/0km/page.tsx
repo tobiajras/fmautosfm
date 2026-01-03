@@ -277,7 +277,11 @@ const BrandsView = ({
   // Sincronizar brands con localBrands
   // Solo actualizar si no hay un orden modificado pendiente
   useEffect(() => {
-    if (!ordenModificado && !guardandoOrden && !esperandoActualizacionRef.current) {
+    if (
+      !ordenModificado &&
+      !guardandoOrden &&
+      !esperandoActualizacionRef.current
+    ) {
       // Ordenar las marcas por posición (descendente) antes de actualizar
       // Esto asegura que el orden se mantenga incluso después de recargar
       const sortedBrands = [...brands].sort((a, b) => b.position - a.position);
@@ -287,12 +291,13 @@ const BrandsView = ({
       // Cuando estamos esperando una actualización y llegaron nuevos datos,
       // actualizar con los datos del servidor (ya ordenados por posición)
       const sortedBrands = [...brands].sort((a, b) => b.position - a.position);
-      const newIds = sortedBrands.map(b => b.id);
-      
+      const newIds = sortedBrands.map((b) => b.id);
+
       // Verificar si el orden de IDs coincide con el orden esperado que guardamos
-      const ordenCoincide = ordenEsperadoRef.current.length === newIds.length && 
+      const ordenCoincide =
+        ordenEsperadoRef.current.length === newIds.length &&
         ordenEsperadoRef.current.every((id, index) => id === newIds[index]);
-      
+
       if (ordenCoincide) {
         // El orden es correcto, actualizar con los datos nuevos
         setLocalBrands(sortedBrands);
@@ -370,8 +375,8 @@ const BrandsView = ({
       }
 
       // Guardar el orden esperado antes de actualizar
-      ordenEsperadoRef.current = localBrands.map(b => b.id);
-      
+      ordenEsperadoRef.current = localBrands.map((b) => b.id);
+
       // Actualizar las posiciones en localBrands inmediatamente (optimistic update)
       setLocalBrands((prevBrands) =>
         prevBrands.map((brand) => {
@@ -561,8 +566,7 @@ const SortableVersionCard = ({
               <Image
                 priority
                 src={
-                  version.images[0].thumbnailUrl ||
-                  version.images[0].imageUrl
+                  version.images[0].thumbnailUrl || version.images[0].imageUrl
                 }
                 alt={`${modelName} ${version.name}`}
                 width={400}
@@ -883,7 +887,11 @@ const ModelsView = ({
   // Actualizar modelos locales cuando cambian los modelos prop
   // Solo actualizar si no hay un orden modificado pendiente
   useEffect(() => {
-    if (!ordenModificado && !guardandoOrden && !esperandoActualizacionRef.current) {
+    if (
+      !ordenModificado &&
+      !guardandoOrden &&
+      !esperandoActualizacionRef.current
+    ) {
       // Ordenar los modelos por posición (descendente) antes de actualizar
       // Esto asegura que el orden se mantenga incluso después de recargar
       const sortedModels = [...models].sort((a, b) => b.position - a.position);
@@ -893,12 +901,13 @@ const ModelsView = ({
       // Cuando estamos esperando una actualización y llegaron nuevos datos,
       // actualizar con los datos del servidor (ya ordenados por posición)
       const sortedModels = [...models].sort((a, b) => b.position - a.position);
-      const newIds = sortedModels.map(m => m.id);
-      
+      const newIds = sortedModels.map((m) => m.id);
+
       // Verificar si el orden de IDs coincide con el orden esperado que guardamos
-      const ordenCoincide = ordenEsperadoRef.current.length === newIds.length && 
+      const ordenCoincide =
+        ordenEsperadoRef.current.length === newIds.length &&
         ordenEsperadoRef.current.every((id, index) => id === newIds[index]);
-      
+
       if (ordenCoincide) {
         // El orden es correcto, actualizar con los datos nuevos
         setLocalModels(sortedModels);
@@ -976,8 +985,8 @@ const ModelsView = ({
       }
 
       // Guardar el orden esperado antes de actualizar
-      ordenEsperadoRef.current = localModels.map(m => m.id);
-      
+      ordenEsperadoRef.current = localModels.map((m) => m.id);
+
       // Actualizar las posiciones en localModels inmediatamente (optimistic update)
       setLocalModels((prevModels) =>
         prevModels.map((model) => {
@@ -1186,23 +1195,35 @@ const VersionsView = ({
       return;
     }
 
-    if (!ordenModificado && !guardandoOrden && !esperandoActualizacionRef.current) {
+    if (
+      !ordenModificado &&
+      !guardandoOrden &&
+      !esperandoActualizacionRef.current
+    ) {
       // Ordenar las versiones por posición (descendente) antes de actualizar
       // Esto asegura que el orden se mantenga incluso después de recargar
-      const sortedVersions = [...filteredVersions].sort((a, b) => b.position - a.position);
-      
+      const sortedVersions = [...filteredVersions].sort(
+        (a, b) => b.position - a.position
+      );
+
       // Actualizar siempre para reflejar cambios en el contenido (nombre, descripción, etc.)
       setLocalVersions(sortedVersions);
-    } else if (esperandoActualizacionRef.current && filteredVersions.length > 0) {
+    } else if (
+      esperandoActualizacionRef.current &&
+      filteredVersions.length > 0
+    ) {
       // Cuando estamos esperando una actualización y llegaron nuevos datos,
       // actualizar con los datos del servidor (ya ordenados por posición)
-      const sortedVersions = [...filteredVersions].sort((a, b) => b.position - a.position);
-      const newIds = sortedVersions.map(v => v.id);
-      
+      const sortedVersions = [...filteredVersions].sort(
+        (a, b) => b.position - a.position
+      );
+      const newIds = sortedVersions.map((v) => v.id);
+
       // Verificar si el orden de IDs coincide con el orden esperado que guardamos
-      const ordenCoincide = ordenEsperadoRef.current.length === newIds.length && 
+      const ordenCoincide =
+        ordenEsperadoRef.current.length === newIds.length &&
         ordenEsperadoRef.current.every((id, index) => id === newIds[index]);
-      
+
       if (ordenCoincide) {
         // El orden es correcto, actualizar con los datos nuevos
         setLocalVersions(sortedVersions);
@@ -1281,8 +1302,8 @@ const VersionsView = ({
       }
 
       // Guardar el orden esperado antes de actualizar
-      ordenEsperadoRef.current = localVersions.map(v => v.id);
-      
+      ordenEsperadoRef.current = localVersions.map((v) => v.id);
+
       // Actualizar las posiciones en localVersions inmediatamente (optimistic update)
       setLocalVersions((prevVersions) =>
         prevVersions.map((version) => {
@@ -1532,7 +1553,6 @@ const findModelBySlug = (models: Model[], slug: string): Model | undefined => {
   return models.find((model) => normalizeToSlug(model.name) === slug);
 };
 
-
 export default function ZeroKmPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -1701,15 +1721,21 @@ export default function ZeroKmPage() {
         setVersions([]);
       }
     }
-    
+
     isInitialLoadRef.current = false;
   }, [brandParam, brands, selectedBrand, modelParam]);
 
   // Efecto para cargar el modelo cuando cambia modelParam
   useEffect(() => {
     const modelParamChanged = modelParam !== lastModelParamRef.current;
-    
-    if (!modelParam && brandParam && selectedBrand?.id && modelParamChanged && lastModelParamRef.current !== null) {
+
+    if (
+      !modelParam &&
+      brandParam &&
+      selectedBrand?.id &&
+      modelParamChanged &&
+      lastModelParamRef.current !== null
+    ) {
       // Cuando se sale de la vista de versiones (modelParam se elimina pero brandParam existe)
       lastModelParamRef.current = null;
       setSelectedModel(null);
@@ -1725,7 +1751,11 @@ export default function ZeroKmPage() {
   // Efecto separado para cargar el modelo cuando los modelos están disponibles
   useEffect(() => {
     // Solo procesar si hay modelParam y modelos disponibles, pero no se ha seleccionado el modelo aún
-    if (modelParam && models.length > 0 && lastModelParamRef.current === modelParam) {
+    if (
+      modelParam &&
+      models.length > 0 &&
+      lastModelParamRef.current === modelParam
+    ) {
       const model = findModelBySlug(models, modelParam);
       if (model && model.id !== selectedModel?.id) {
         // Limpiar versiones anteriores inmediatamente para evitar el flash
@@ -2187,12 +2217,12 @@ export default function ZeroKmPage() {
       });
       setVersionModalOpen(false);
       setEditingVersion(null);
-      
+
       // Recargar versiones si estamos en la vista de versiones
       if (selectedModel?.id) {
         await fetchVersions(selectedModel.id);
       }
-      
+
       // Recargar modelos si estamos en la vista de modelos para actualizar el contador de versiones
       if (selectedBrand?.id && (view === 'models' || !selectedModel)) {
         await fetchModels(selectedBrand.id);
@@ -2266,7 +2296,6 @@ export default function ZeroKmPage() {
 
       {view === 'versions' && selectedBrand && selectedModel && (
         <VersionsView
-          brand={selectedBrand}
           model={selectedModel}
           versions={versions}
           loading={loading}
