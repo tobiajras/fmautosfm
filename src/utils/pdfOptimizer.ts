@@ -1,19 +1,57 @@
 import { PDFDocument } from 'pdf-lib';
 import imageCompression from 'browser-image-compression';
 
+// Tipos para pdf.js
+interface PdfJsLib {
+  getDocument: (options: { data: ArrayBuffer; verbosity: number }) => {
+    promise: Promise<PdfJsDocument>;
+  };
+  GlobalWorkerOptions: {
+    workerSrc: string;
+  };
+  OPS: {
+    paintImageXObject: number;
+    paintJpegXObject: number;
+  };
+}
+
+interface PdfJsDocument {
+  numPages: number;
+  getPage: (pageNumber: number) => Promise<PdfJsPage>;
+}
+
+interface PdfJsPage {
+  getViewport: (options: { scale: number }) => {
+    width: number;
+    height: number;
+  };
+  render: (options: {
+    canvasContext: CanvasRenderingContext2D;
+    viewport: { width: number; height: number };
+  }) => { promise: Promise<void> };
+  getOperatorList: () => Promise<{
+    fnArray: number[];
+  }>;
+}
+
+interface WindowWithPdfJs extends Window {
+  pdfjsLib?: PdfJsLib;
+}
+
 // Usar pdf.js desde CDN para evitar problemas con webpack/Next.js
-async function getPdfJs(): Promise<any> {
+async function getPdfJs(): Promise<PdfJsLib | null> {
   if (typeof window === 'undefined') {
     return null;
   }
   
   try {
+    const win = window as WindowWithPdfJs;
     // Cargar pdf.js desde CDN usando script tag
-    if (!(window as any).pdfjsLib) {
+    if (!win.pdfjsLib) {
       await new Promise<void>((resolve, reject) => {
         // Verificar si ya está cargado (por si se carga dos veces)
         const checkInterval = setInterval(() => {
-          if ((window as any).pdfjsLib) {
+          if (win.pdfjsLib) {
             clearInterval(checkInterval);
             resolve();
           }
@@ -28,8 +66,8 @@ async function getPdfJs(): Promise<any> {
           // Esperar un momento para que se inicialice
           setTimeout(() => {
             // Configurar el worker
-            if ((window as any).pdfjsLib?.GlobalWorkerOptions) {
-              (window as any).pdfjsLib.GlobalWorkerOptions.workerSrc = 
+            if (win.pdfjsLib?.GlobalWorkerOptions) {
+              win.pdfjsLib.GlobalWorkerOptions.workerSrc = 
                 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
             }
             resolve();
@@ -43,13 +81,13 @@ async function getPdfJs(): Promise<any> {
       });
     } else {
       // Ya está cargado, solo configurar el worker si es necesario
-      if ((window as any).pdfjsLib?.GlobalWorkerOptions && !(window as any).pdfjsLib.GlobalWorkerOptions.workerSrc) {
-        (window as any).pdfjsLib.GlobalWorkerOptions.workerSrc = 
+      if (win.pdfjsLib?.GlobalWorkerOptions && !win.pdfjsLib.GlobalWorkerOptions.workerSrc) {
+        win.pdfjsLib.GlobalWorkerOptions.workerSrc = 
           'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
       }
     }
     
-    return (window as any).pdfjsLib;
+    return win.pdfjsLib || null;
   } catch (error) {
     return null;
   }
@@ -60,8 +98,7 @@ async function getPdfJs(): Promise<any> {
  * Extrae y comprime solo las imágenes, manteniendo el texto intacto
  */
 export async function optimizePdfAggressive(
-  file: File,
-  quality: number = 0.65
+  file: File
 ): Promise<File> {
   // Verificar que estamos en el navegador
   if (typeof window === 'undefined' || typeof document === 'undefined') {
@@ -83,21 +120,17 @@ export async function optimizePdfAggressive(
     // Calcular parámetros de compresión según tamaño
     // Para PDFs grandes, usamos compresión más agresiva pero con mejor calidad de texto
     const sizeMB = file.size / (1024 * 1024);
-    let imageQuality = 0.7;
     let maxImageSize = 0.3;
     let maxImageDimension = 1800;
 
     if (sizeMB > 10) {
       // PDFs muy grandes: compresión agresiva pero manteniendo calidad de texto
-      imageQuality = 0.65;
       maxImageSize = 0.2;
       maxImageDimension = 1600;
     } else if (sizeMB > 5) {
-      imageQuality = 0.7;
       maxImageSize = 0.25;
       maxImageDimension = 1700;
     } else if (sizeMB > 2) {
-      imageQuality = 0.75;
       maxImageSize = 0.3;
       maxImageDimension = 1800;
     }
@@ -267,15 +300,16 @@ export async function optimizePdfAggressive(
 /**
  * Detecta si una página tiene muchas imágenes
  */
-async function detectManyImages(page: any): Promise<boolean> {
+async function detectManyImages(page: PdfJsPage): Promise<boolean> {
   try {
+    const win = window as WindowWithPdfJs;
     const ops = await page.getOperatorList();
     let imageCount = 0;
     
     for (let i = 0; i < ops.fnArray.length; i++) {
       const op = ops.fnArray[i];
-      if (op === (window as any).pdfjsLib?.OPS?.paintImageXObject || 
-          op === (window as any).pdfjsLib?.OPS?.paintJpegXObject) {
+      if (op === win.pdfjsLib?.OPS?.paintImageXObject || 
+          op === win.pdfjsLib?.OPS?.paintJpegXObject) {
         imageCount++;
       }
     }

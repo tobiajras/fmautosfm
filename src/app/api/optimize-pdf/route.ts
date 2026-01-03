@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
     
     // Usar API gratuita de compresión
     // PDF24 ofrece compresión gratuita sin API key
-    const FormData = require('form-data');
+    const FormData = (await import('form-data')).default;
     const formDataAPI = new FormData();
     formDataAPI.append('files', Buffer.from(arrayBuffer), {
       filename: file.name,

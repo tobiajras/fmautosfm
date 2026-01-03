@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { company, API_BASE_URL, TENANT } from '@/app/constants/constants';
+import { company, API_BASE_URL } from '@/app/constants/constants';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import { get0kmHeaders } from '@/app/admin/0km/utils/api';
 
