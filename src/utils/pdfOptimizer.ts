@@ -227,6 +227,10 @@ export async function optimizePdfAggressive(
       // Configuraciones adicionales para mejor calidad de texto
       context.textBaseline = 'alphabetic';
       
+      // Rellenar el canvas con fondo blanco antes de renderizar (importante para PDFs con imágenes)
+      context.fillStyle = '#FFFFFF';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      
       await pdfJsPage.render({ canvasContext: context, viewport: renderViewport }).promise;
       
       // Convertir a JPEG con alta calidad
