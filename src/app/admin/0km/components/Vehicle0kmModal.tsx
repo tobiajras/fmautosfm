@@ -379,12 +379,7 @@ const Vehicle0kmModal = ({
                   {initialData ? 'Editar Vehículo 0km' : 'Agregar Vehículo 0km'}
                 </Dialog.Title>
 
-                {loading ? (
-                  <div className='flex justify-center py-8'>
-                    <div className='animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-color-primary-admin'></div>
-                  </div>
-                ) : (
-                  <form onSubmit={handleSubmit} className='space-y-4'>
+                <form onSubmit={handleSubmit} className='space-y-4'>
                     <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
                       {/* Modelo */}
                       <div>
@@ -909,7 +904,6 @@ const Vehicle0kmModal = ({
                       </button>
                     </div>
                   </form>
-                )}
               </Dialog.Panel>
             </Transition.Child>
           </div>
