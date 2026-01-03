@@ -300,7 +300,7 @@ const Vehicle0kmModal = ({
 
       const submitData = {
         ...formData,
-        year: parseInt(formData.year),
+        year: formData.year,
         images: selectedFiles.length > 0 ? selectedFiles : undefined,
         imagesToDelete:
           imagesToDelete.length > 0 ? imagesToDelete : undefined,
