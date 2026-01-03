@@ -225,7 +225,6 @@ export async function optimizePdfAggressive(
       context.imageSmoothingQuality = 'high';
       
       // Configuraciones adicionales para mejor calidad de texto
-      context.textRenderingOptimization = 'optimizeQuality';
       context.textBaseline = 'alphabetic';
       
       await pdfJsPage.render({ canvasContext: context, viewport: renderViewport }).promise;
