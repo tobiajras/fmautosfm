@@ -58,7 +58,6 @@ const VersionModal = ({
   modelName,
 }: VersionModalProps) => {
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 11 }, (_, i) => currentYear - i);
 
   const [formData, setFormData] = useState({
     name: '',

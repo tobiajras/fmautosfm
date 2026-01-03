@@ -19,6 +19,13 @@ interface Model {
     order: number;
   }>;
   active?: boolean;
+  versionName?: string;
+  listPrice?: number;
+  promotionalPrice?: number;
+  currency?: string;
+  minDownPayment?: number;
+  installmentsCount?: number;
+  installmentAmount?: number;
 }
 
 interface ModelModalProps {
@@ -53,7 +60,6 @@ export default function ModelModal({
   brandId,
 }: ModelModalProps) {
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 11 }, (_, i) => currentYear - i);
 
   const [formData, setFormData] = useState<{
     name: string;
@@ -99,19 +105,16 @@ export default function ModelModal({
         name: initialData.name || '',
         description: initialData.description || '',
         year: currentYear.toString(),
-        versionName: (initialData as any).versionName || '',
-        listPrice: (initialData as any).listPrice?.toString() || '',
-        promotionalPrice:
-          (initialData as any).promotionalPrice?.toString() || '',
-        currency: (initialData as any).currency || 'ARS',
-        minDownPayment: (initialData as any).minDownPayment?.toString() || '',
-        installmentsCount:
-          (initialData as any).installmentsCount?.toString() || '',
-        installmentAmount:
-          (initialData as any).installmentAmount?.toString() || '',
+        versionName: initialData.versionName || '',
+        listPrice: initialData.listPrice?.toString() || '',
+        promotionalPrice: initialData.promotionalPrice?.toString() || '',
+        currency: initialData.currency || 'ARS',
+        minDownPayment: initialData.minDownPayment?.toString() || '',
+        installmentsCount: initialData.installmentsCount?.toString() || '',
+        installmentAmount: initialData.installmentAmount?.toString() || '',
       });
       setExistingImages(initialData.images || []);
-      setPdfPreview((initialData as any).technicalSheetUrl || null);
+      setPdfPreview(initialData.technicalSheetUrl || null);
     } else {
       setFormData({
         name: '',

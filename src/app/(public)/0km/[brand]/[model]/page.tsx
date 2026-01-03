@@ -6,7 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import ArrowIcon from '@/components/icons/ArrowIcon';
 import WhatsappIcon from '@/components/icons/WhatsappIcon';
-import { company, API_BASE_URL, TENANT } from '@/app/constants/constants';
+import { company, API_BASE_URL } from '@/app/constants/constants';
 import ImageGalleryModal from '@/components/ImageGalleryModal';
 import useEmblaCarousel from 'embla-carousel-react';
 import DropDownIcon from '@/components/icons/DropDownIcon';
@@ -92,7 +92,7 @@ export default function ZeroKmModelDetailPage() {
   });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [showModal, setShowModal] = useState(false);
-  const [modalStartIndex, setModalStartIndex] = useState(0);
+  const [modalStartIndex] = useState(0);
   const [orderedImages, setOrderedImages] = useState<
     Array<{ id: string; imageUrl: string; thumbnailUrl: string; order: number }>
   >([]);

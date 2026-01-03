@@ -82,7 +82,6 @@ const Vehicle0kmModal = ({
 
   const [selectedFiles, setSelectedFiles] = useState<FileWithOrientation[]>([]);
   const [submitting, setSubmitting] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [imagesToDelete, setImagesToDelete] = useState<string[]>([]);
   const [imageOrder, setImageOrder] = useState<
     Array<{ id: string; order: number }>
@@ -123,7 +122,6 @@ const Vehicle0kmModal = ({
 
   // Generar años desde el actual hasta 10 años atrás
   const currentYear = new Date().getFullYear();
-  const years = Array.from({ length: 11 }, (_, i) => currentYear - i);
 
   // Cargar categorías
   useEffect(() => {
@@ -190,7 +188,7 @@ const Vehicle0kmModal = ({
     setImagesToDelete([]);
     setImageOrder([]);
     setFichaTecnicaFile(null);
-  }, [initialData, brandId, isOpen]);
+  }, [initialData, brandId, isOpen, currentYear]);
 
   // Cerrar dropdowns al hacer click fuera
   useEffect(() => {
