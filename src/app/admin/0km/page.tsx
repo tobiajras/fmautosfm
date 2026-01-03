@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useCallback, useRef, useMemo } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import {
   Plus,
@@ -1132,7 +1132,6 @@ const ModelsView = ({
 
 // Vista de versiones de un modelo
 const VersionsView = ({
-  brand,
   model,
   versions,
   loading,
@@ -1143,7 +1142,6 @@ const VersionsView = ({
   onEditModel,
   onVersionsUpdate,
 }: {
-  brand: Brand;
   model: Model;
   versions: Version[];
   loading: boolean;
@@ -1534,13 +1532,6 @@ const findModelBySlug = (models: Model[], slug: string): Model | undefined => {
   return models.find((model) => normalizeToSlug(model.name) === slug);
 };
 
-// Función para encontrar versión por slug
-const findVersionBySlug = (
-  versions: Version[],
-  slug: string
-): Version | undefined => {
-  return versions.find((version) => normalizeToSlug(version.name) === slug);
-};
 
 export default function ZeroKmPage() {
   const router = useRouter();
@@ -1712,7 +1703,7 @@ export default function ZeroKmPage() {
     }
     
     isInitialLoadRef.current = false;
-  }, [brandParam, brands, selectedBrand]);
+  }, [brandParam, brands, selectedBrand, modelParam]);
 
   // Efecto para cargar el modelo cuando cambia modelParam
   useEffect(() => {
