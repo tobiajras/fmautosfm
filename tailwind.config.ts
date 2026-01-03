@@ -15,7 +15,7 @@ const config: Config = {
       },
       colors: {
         'color-primary': '#ffff',
-        'color-primary-dark': '#ffff',
+        'color-primary-dark': '#E0E0E0',
         'color-primary-light': '#ffff',
         'color-primary-admin': '#002576',
         'color-primary-dark-admin': '#00184D',

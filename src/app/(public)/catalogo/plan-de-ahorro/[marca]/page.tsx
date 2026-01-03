@@ -33,47 +33,47 @@ const PlanDeAhorroMarcaPage = () => {
         {
           id: 'fiat-mobi-trekking',
           model: 'Mobi Trekking',
-          image: '/assets/planes/fiat/fiat-1.webp',
+          image: '/assets/planes/fiat/stock/fiat-1.webp',
         },
         {
           id: 'fiat-argo-drive',
           model: 'Argo Drive',
-          image: '/assets/planes/fiat/fiat-2.webp',
+          image: '/assets/planes/fiat/stock/fiat-2.webp',
         },
         {
           id: 'fiat-cronos-drive',
           model: 'Cronos Drive',
-          image: '/assets/planes/fiat/fiat-3.webp',
+          image: '/assets/planes/fiat/stock/fiat-3.webp',
         },
         {
           id: 'fiat-pulse-drive',
           model: 'Pulse Drive',
-          image: '/assets/planes/fiat/fiat-4.webp',
+          image: '/assets/planes/fiat/stock/fiat-4.webp',
         },
         {
           id: 'fiat-fastback',
           model: 'Fastback',
-          image: '/assets/planes/fiat/fiat-5.webp',
+          image: '/assets/planes/fiat/stock/fiat-5.webp',
         },
         {
           id: 'fiat-fiorino-endurance',
           model: 'Fiorino Endurance',
-          image: '/assets/planes/fiat/fiat-6.webp',
+          image: '/assets/planes/fiat/stock/fiat-6.webp',
         },
         {
           id: 'fiat-strada-freedom-cd',
           model: 'Strada Freedom CD',
-          image: '/assets/planes/fiat/fiat-7.webp',
+          image: '/assets/planes/fiat/stock/fiat-7.webp',
         },
         {
           id: 'fiat-toro-freedom',
           model: 'Toro Freedom',
-          image: '/assets/planes/fiat/fiat-8.webp',
+          image: '/assets/planes/fiat/stock/fiat-8.webp',
         },
         {
           id: 'fiat-titano-endurance',
           model: 'Titano Endurance',
-          image: '/assets/planes/fiat/fiat-9.webp',
+          image: '/assets/planes/fiat/stock/fiat-9.webp',
         },
       ];
     } else if (marcaLower === 'peugeot') {
@@ -81,42 +81,42 @@ const PlanDeAhorroMarcaPage = () => {
         {
           id: 'peugeot-208',
           model: '208',
-          image: '/assets/planes/peugeot/peugeot-1.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-1.webp',
         },
         {
           id: 'peugeot-2008',
           model: '2008',
-          image: '/assets/planes/peugeot/peugeot-2.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-2.webp',
         },
         {
           id: 'peugeot-3008',
           model: '3008',
-          image: '/assets/planes/peugeot/peugeot-3.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-3.webp',
         },
         {
           id: 'peugeot-408',
           model: '408',
-          image: '/assets/planes/peugeot/peugeot-4.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-4.webp',
         },
         {
           id: 'peugeot-5008',
           model: '5008',
-          image: '/assets/planes/peugeot/peugeot-5.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-5.webp',
         },
         {
           id: 'peugeot-partner-confort',
           model: 'Partner Confort',
-          image: '/assets/planes/peugeot/peugeot-6.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-6.webp',
         },
         {
           id: 'peugeot-expert',
           model: 'Expert',
-          image: '/assets/planes/peugeot/peugeot-7.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-7.webp',
         },
         {
           id: 'peugeot-boxer',
           model: 'Boxer',
-          image: '/assets/planes/peugeot/peugeot-8.webp',
+          image: '/assets/planes/peugeot/stock/peugeot-8.webp',
         },
       ];
     } else if (marcaLower === 'rombo') {
@@ -124,42 +124,42 @@ const PlanDeAhorroMarcaPage = () => {
         {
           id: 'renault-kwid',
           model: 'Kwid',
-          image: '/assets/planes/rombo/renault-1.webp',
+          image: '/assets/planes/rombo/stock/rombo-1.webp',
         },
         {
           id: 'renault-kardian-1',
           model: 'Kardian',
-          image: '/assets/planes/rombo/renault-2.webp',
+          image: '/assets/planes/rombo/stock/rombo-2.webp',
         },
         {
           id: 'renault-duster',
           model: 'Duster',
-          image: '/assets/planes/rombo/renault-4.webp',
+          image: '/assets/planes/rombo/stock/rombo-4.webp',
         },
         {
           id: 'renault-arkana',
           model: 'Arkana',
-          image: '/assets/planes/rombo/renault-5.webp',
+          image: '/assets/planes/rombo/stock/rombo-5.webp',
         },
         {
           id: 'renault-kangoo-stepway',
           model: 'Kangoo Stepway',
-          image: '/assets/planes/rombo/renault-6.webp',
+          image: '/assets/planes/rombo/stock/rombo-6.webp',
         },
         {
           id: 'renault-kangoo-express',
           model: 'Kangoo Express',
-          image: '/assets/planes/rombo/renault-7.webp',
+          image: '/assets/planes/rombo/stock/rombo-7.webp',
         },
         {
           id: 'renault-oroch',
           model: 'Oroch',
-          image: '/assets/planes/rombo/renault-8.webp',
+          image: '/assets/planes/rombo/stock/rombo-8.webp',
         },
         {
           id: 'renault-master',
           model: 'Master',
-          image: '/assets/planes/rombo/renault-9.webp',
+          image: '/assets/planes/rombo/stock/rombo-9.webp',
         },
       ];
     }
