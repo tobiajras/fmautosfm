@@ -28,19 +28,32 @@ export async function POST(request: NextRequest) {
     
     // Usar API gratuita de compresión
     // PDF24 ofrece compresión gratuita sin API key
-    const FormData = (await import('form-data')).default;
-    const formDataAPI = new FormData();
-    formDataAPI.append('files', Buffer.from(arrayBuffer), {
-      filename: file.name,
-      contentType: 'application/pdf',
-    });
-    formDataAPI.append('compressionLevel', 'recommended'); // balanced, high, recommended
-
     try {
+      // Usar form-data package y convertir el stream a buffer
+      const FormDataModule = await import('form-data');
+      const FormData = FormDataModule.default || FormDataModule;
+      const formDataAPI = new FormData();
+      formDataAPI.append('files', Buffer.from(arrayBuffer), {
+        filename: file.name,
+        contentType: 'application/pdf',
+      });
+      formDataAPI.append('compressionLevel', 'recommended');
+      
+      // Convertir form-data stream a buffer
+      const formDataBuffer = await new Promise<Buffer>((resolve, reject) => {
+        const chunks: Buffer[] = [];
+        formDataAPI.on('data', (chunk: Buffer) => chunks.push(chunk));
+        formDataAPI.on('end', () => resolve(Buffer.concat(chunks)));
+        formDataAPI.on('error', reject);
+        formDataAPI.resume();
+      });
+      
+      const headers = formDataAPI.getHeaders() as Record<string, string>;
+      
       const response = await fetch('https://api.pdf24.org/v1/compress', {
         method: 'POST',
-        body: formDataAPI,
-        headers: formDataAPI.getHeaders(),
+        body: formDataBuffer,
+        headers: headers,
       });
 
       if (!response.ok) {
