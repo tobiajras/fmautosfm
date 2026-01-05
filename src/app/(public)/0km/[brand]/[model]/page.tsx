@@ -661,7 +661,7 @@ export default function ZeroKmModelDetailPage() {
                   >
                     <span className='relative z-10 flex gap-2 items-center'>
                       <WhatsappIcon className='w-6 h-6' />
-                      <span>Ver más</span>
+                      <span>Consultar</span>
                     </span>
                   </Link>
                   {/* Link a ficha técnica si existe */}
