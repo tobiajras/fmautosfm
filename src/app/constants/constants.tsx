@@ -2,7 +2,7 @@ export const company = {
   dark: true,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: true,
   objectCover: '50%',
   id: 'rutasautomotores',
