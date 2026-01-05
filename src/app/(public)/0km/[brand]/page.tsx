@@ -242,7 +242,7 @@ const ZeroKmBrandPage = () => {
                             <div
                               className={`mb-4 text-center ${
                                 !model.listPrice || model.listPrice === 0
-                                  ? 'opacity-0'
+                                  ? 'hidden'
                                   : ''
                               }`}
                             >

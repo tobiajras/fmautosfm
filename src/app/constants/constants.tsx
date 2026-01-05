@@ -1,25 +1,25 @@
 export const company = {
-  dark: false,
+  dark: true,
   darkmode: true,
   shortAdress: true,
   favicon: false,
   price: true,
   objectCover: '50%',
-  id: 'picarsautomotores',
-  name: 'Picars Automotores',
-  adress: 'Hipólito Yrigoyen 20423',
-  city: 'Glew',
-  email: 'picars@live.com.ar',
-  instagram: 'picarsautomotores',
-  facebook: 'https://www.facebook.com/picarsautomotores',
-  tiktok: 'picarsautomotores',
-  whatsapp: ['1133535512'],
-  googlemapsLink: 'https://maps.app.goo.gl/hMfNyc4PEgy4nQ5A8',
+  id: 'rutasautomotores',
+  name: 'Rutas Automotores',
+  adress: 'Rioja esq. Maipú',
+  city: 'San Juan',
+  email: 'consultas@rutasautomotores.com.ar',
+  instagram: 'rutas_automotores',
+  facebook: 'https://www.facebook.com/rutasautomotoressanjuan/',
+  tiktok: null,
+  whatsapp: ['2644043350'],
+  googlemapsLink: 'https://maps.app.goo.gl/KU2WTHfJar6aoCpPA',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.919632459554!2d-58.38999429288253!3d-34.88336437722678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcd543eb231279%3A0x57cd3b667149dcab!2sPicars%20Automotores!5e0!3m2!1sen!2sar!4v1757720744592!5m2!1sen!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.817821270235!2d-68.5246759235056!3d-31.529163201713867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96816a805379ff31%3A0xf8b82260bbce8240!2sRutas%20Automotores!5e0!3m2!1ses-419!2sar!4v1767469335266!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 09:00 a 18:00hs',
-    'Viernes 09:00 a 15:00hs',
+    'Lunes a Viernes 9 a 13 y 16 a 20hs',
+    'Viernes 9 a 13hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -30,8 +30,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://picarsautomotores.com.ar/',
-  title: 'Picars Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://rutasautomotores.vercel.app/',
+  title: 'Rutas Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
@@ -41,33 +41,33 @@ export const metadataCompany = {
 export const preguntas = [
   {
     id: 'preg-1',
-    question: '¿Aceptan mi vehículo usado como parte de pago?',
+    question: '¿Trabajan con financiación?',
     answer:
-      'Sí, aceptamos tu vehículo usado como parte de pago. Realizamos una evaluación profesional para determinar su valor y te ofrecemos las mejores condiciones para el canje. Contactanos para coordinar una inspección.',
+      'Sí, trabajamos con opciones de financiación para que puedas acceder al vehículo que buscás. Te asesoramos sobre las mejores alternativas disponibles según tu situación. Contactanos para conocer los planes y requisitos.',
   },
   {
     id: 'preg-2',
-    question: '¿Qué documentación necesito para comprar un vehículo?',
+    question: '¿Los autos pasan por alguna revisión técnica?',
     answer:
-      'Para comprar un vehículo necesitás DNI, comprobante de ingresos y si optás por financiamiento, documentación adicional según el plan elegido. Nuestro equipo te asesora sobre todos los requisitos necesarios.',
+      'Todos los vehículos que ofrecemos son inspeccionados por nuestro equipo técnico. Revisamos el estado general, mecánica, documentación y funcionamiento para asegurarte un auto en las mejores condiciones posibles.',
   },
   {
     id: 'preg-3',
-    question: '¿Se encargan de los trámites de transferencia?',
+    question: '¿Qué documentación necesito para comprar?',
     answer:
-      'Sí, nos encargamos de gestionar todos los trámites de transferencia del vehículo. Te acompañamos en todo el proceso y te informamos sobre el estado de la documentación para que estés tranquilo durante la compra.',
+      'Necesitás tu DNI vigente y constancia de ingresos. Si vas a financiar, pueden pedirte documentación adicional. Te detallamos todos los requisitos cuando te contactes con nosotros y te ayudamos con el proceso.',
   },
   {
     id: 'preg-4',
-    question: '¿Ofrecen planes de financiamiento?',
+    question: '¿Puedo probar el auto antes de comprarlo?',
     answer:
-      'Sí, trabajamos con diferentes entidades financieras y ofrecemos planes de financiamiento adaptados a tus posibilidades. Podés consultar las opciones disponibles y elegir el plan que mejor se ajuste a tu situación económica.',
+      'Por supuesto, podés venir a conocer y probar el vehículo que te interese. Agendamos una cita para que lo veas personalmente, lo pruebes y resuelvas todas tus consultas. Te invitamos a visitarnos.',
   },
   {
     id: 'preg-5',
-    question: '¿Realizan inspección técnica de los vehículos usados?',
+    question: '¿Dan algún tipo de respaldo después de la compra?',
     answer:
-      'Todos nuestros vehículos usados pasan por una inspección técnica completa que incluye revisión mecánica, de carrocería y documentación. Te proporcionamos un informe detallado del estado del vehículo antes de la compra.',
+      'Sí, seguimos acompañándote después de la compra. Si tenés alguna consulta o necesitás asesoramiento sobre el mantenimiento o cualquier tema relacionado con tu vehículo, podés contactarnos cuando quieras.',
   },
 ];
 
@@ -80,37 +80,15 @@ export const navigation = [
   {
     id: '1',
     title: 'Catálogo',
-    url: '/catalogo',
-    subpages: [
-      {
-        id: '1-1',
-        title: 'Usados',
-        url: '/catalogo?condition=usado',
-      },
-      {
-        id: '1-2',
-        title: '0km',
-        url: '/catalogo?condition=nuevo',
-      },
-      {
-        id: '1-3',
-        title: 'Plan de Ahorro',
-        url: '/catalogo/plan-de-ahorro',
-      },
-    ],
+    url: '/0km',
   },
   {
     id: '2',
-    title: 'Financiación',
-    url: '/financiacion',
-  },
-  {
-    id: '3',
     title: 'Nosotros',
     url: '/nosotros',
   },
   {
-    id: '4',
+    id: '3',
     title: 'Contacto',
     url: '/contacto',
     button: true,

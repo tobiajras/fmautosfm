@@ -6,9 +6,11 @@ import { company } from '@/app/constants/constants';
 import Image from 'next/image';
 import InstagramIcon from './icons/InstagramIcon';
 import FacebookIcon from './icons/FacebookIcon';
-import WhatsappIcon from './icons/WhatsappIcon';
 
 import Link from 'next/link';
+import LocationIcon from './icons/LocationIcon';
+import WhatsappFillIcon from './icons/WhatsappFillIcon';
+import EmailFillIcon from './icons/EmailFillIcon';
 import OnlymotorsLogo from './icons/OnlymotorsLogo';
 
 const Footer = () => {
@@ -16,58 +18,50 @@ const Footer = () => {
     <div className='relative'>
       <footer
         id='contactoSection'
-        className={`flex justify-center pt-10 shadow-top-lg relative font-medium bg-color-bg-secondary-dark/80`}
-        style={{ boxShadow: '0 -4px 6px rgba(0, 0, 0, 0.1)' }}
+        className='bg-color-bg-secondary-dark text-white relative overflow-hidden border-t border-white/10'
       >
-        <div className='flex flex-col items-center w-full relative z-10'>
-          <section className='flex md:justify-center text-color-text-light w-full '>
-            <div className='flex flex-col md:flex-row gap-8 lg:gap-32 w-full justify-between max-w-7xl mx-6 sm:mx-8 md:mx-10 py-10'>
-              <article className='flex w-full flex-col'>
-                {company.favicon ? (
-                  <div className='w-48 sm:w-52 md:w-52 lg:w-56 h-12 sm:h-14'>
-                    <Image
-                      className='w-full h-full object-contain object-left'
-                      src='/assets/company/logo.webp'
-                      alt={`${company.name} logo`}
-                      width={288}
-                      height={72}
-                    />
-                  </div>
-                ) : (
-                  <div className='w-48 sm:w-48 md:w-52 lg:w-56 h-14 md:h-16'>
-                    <Image
-                      className='w-full h-full object-contain object-left'
-                      src='/assets/company/logo.webp'
-                      alt={`${company.name} logo`}
-                      width={288}
-                      height={72}
-                    />
-                  </div>
-                )}
+        {/* Borde superior con gradiente */}
+        <div className='absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent'></div>
 
-                <p
-                  className={`${
-                    company.darkmode
-                      ? 'text-color-text-light'
-                      : 'text-color-text'
-                  } text-sm lg:text-base mt-3 max-w-96`}
-                >
+        {/* Overlay decorativo */}
+        <div className='absolute inset-0 bg-gradient-to-br from-black/80 via-black/60 to-black/70'></div>
+        <div className='absolute inset-0 bg-gradient-to-t from-black/40 via-black/10 to-black/20'></div>
+
+        {/* Fondo sutil adicional para diferenciación */}
+        <div className='absolute inset-0 bg-white/[0.02]'></div>
+
+        <div className='relative z-10'>
+          {/* Sección principal */}
+          <div className='max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 py-16 md:py-24 lg:py-32'>
+            <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12'>
+              {/* Columna 1 - Logo y descripción */}
+              <div className='lg:col-span-2'>
+                <div className='mb-6'>
+                  <div className='w-48 sm:w-52 md:w-56 h-14 md:h-16'>
+                    <Image
+                      className='w-full h-full object-contain object-left'
+                      src='/assets/company/logo.webp'
+                      alt={`${company.name} logo`}
+                      width={288}
+                      height={72}
+                    />
+                  </div>
+                </div>
+
+                <p className='text-white/80 text-sm lg:text-base mb-8 max-w-md leading-relaxed'>
                   {company.footer}
                 </p>
-                <div className='flex gap-4 mt-4'>
+
+                {/* Redes sociales */}
+                <div className='flex gap-4'>
                   {company.instagram && (
                     <a
                       href={`https://www.instagram.com/${company.instagram}/`}
                       target='_blank'
                       rel='noopener noreferrer'
+                      className='bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-white/30 p-3 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-white/10'
                     >
-                      <InstagramIcon
-                        className={`w-8 h-8 ${
-                          company.darkmode
-                            ? 'text-color-text-light hover:text-color-primary-light'
-                            : 'text-color-text hover:text-color-primary'
-                        }  transition-colors`}
-                      />
+                      <InstagramIcon className='w-5 h-5 text-white' />
                     </a>
                   )}
                   {company.facebook && (
@@ -75,14 +69,9 @@ const Footer = () => {
                       href={`${company.facebook}`}
                       target='_blank'
                       rel='noopener noreferrer'
+                      className='bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-white/30 p-3 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-white/10'
                     >
-                      <FacebookIcon
-                        className={`w-8 h-8 ${
-                          company.darkmode
-                            ? 'text-color-text-light hover:text-color-primary-light'
-                            : 'text-color-text hover:text-color-primary'
-                        }  transition-colors`}
-                      />
+                      <FacebookIcon className='w-5 h-5 text-white' />
                     </a>
                   )}
                   {company.whatsapp && (
@@ -90,197 +79,148 @@ const Footer = () => {
                       href={`https://api.whatsapp.com/send?phone=549${company.whatsapp[0]}&text=Hola! Quería hacer una consulta`}
                       target='_blank'
                       rel='noopener noreferrer'
+                      className='bg-white/10 backdrop-blur-sm border border-white/20 hover:bg-white/20 hover:border-white/30 p-3 rounded-full transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-white/10'
                     >
-                      <WhatsappIcon
-                        className={`w-8 h-8 ${
-                          company.darkmode
-                            ? 'text-color-text-light hover:text-color-primary-light'
-                            : 'text-color-text hover:text-color-primary'
-                        }  transition-colors`}
-                      />
+                      <WhatsappFillIcon className='w-5 h-5 text-white' />
                     </a>
                   )}
                 </div>
-              </article>
-              <article className='flex md:justify-center'>
-                <div>
-                  <h4
-                    className={`${
-                      company.darkmode
-                        ? 'text-color-title-light'
-                        : 'text-color-title'
-                    }`}
-                  >
-                    Menú
-                  </h4>
-                  <ul className='flex flex-col'>
-                    {navigation.map((link) => (
-                      <li key={link.id}>
-                        <Link
-                          href={`${link.url}`}
-                          className={`${
-                            company.darkmode
-                              ? 'text-color-text-light hover:text-color-primary-light'
-                              : 'text-color-text hover:text-color-primary'
-                          } transition-colors cursor-pointer`}
-                        >
+              </div>
+
+              {/* Columna 2 - Navegación */}
+              <div>
+                <h4 className='text-white font-bold text-lg md:text-xl mb-6 relative'>
+                  <span className='bg-gradient-to-r from-white via-white to-neutral-200 bg-clip-text text-transparent'>
+                    Navegación
+                  </span>
+                  <div className='absolute -bottom-2 left-0 w-16 h-0.5 bg-gradient-to-r from-white via-white/80 to-transparent'></div>
+                </h4>
+                <ul className='space-y-3'>
+                  {navigation.map((link) => (
+                    <li key={link.id}>
+                      <Link
+                        href={`${link.url}`}
+                        className='text-white/80 hover:text-white transition-colors duration-300 text-sm lg:text-base relative group inline-block'
+                      >
+                        <span className='relative'>
                           {link.title}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-              <article className='w-full'>
-                {company.adress || company.city ? (
-                  <div>
-                    <h4
-                      className={`${
-                        company.darkmode
-                          ? 'text-color-title-light'
-                          : 'text-color-title'
-                      }`}
-                    >
-                      Dirección
-                    </h4>
-                    <div className='flex flex-col items-start text-center text-balance'>
-                      <div
-                        className={`flex items-center gap-0.5 ${
-                          company.darkmode
-                            ? 'text-color-text-light'
-                            : 'text-color-text'
-                        }`}
+                          <span className='absolute -bottom-1 left-0 w-0 h-0.5 bg-white transition-all duration-300 group-hover:w-full'></span>
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Columna 3 - Contacto */}
+              <div>
+                <h4 className='text-white font-bold text-lg md:text-xl mb-6 relative'>
+                  <span className='bg-gradient-to-r from-white via-white to-neutral-200 bg-clip-text text-transparent'>
+                    Contacto
+                  </span>
+                  <div className='absolute -bottom-2 left-0 w-16 h-0.5 bg-gradient-to-r from-white via-white/80 to-transparent'></div>
+                </h4>
+
+                <div className='flex flex-col gap-3'>
+                  {/* Dirección */}
+                  {(company.adress || company.city) && (
+                    <div className='flex items-start gap-3'>
+                      <LocationIcon className='w-6 h-6 text-white/60 mt-0.5 flex-shrink-0' />
+                      <Link
+                        href={company.googlemapsLink}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='text-white/70 hover:text-white transition-colors duration-300 text-sm lg:text-base leading-relaxed'
                       >
                         <span>{company.adress && `${company.adress}, `}</span>
                         <span>{company.city && `${company.city}`}</span>
-                      </div>
+                      </Link>
                     </div>
-                  </div>
-                ) : (
-                  ''
-                )}
+                  )}
 
-                <div>
-                  <h4
-                    className={`${
-                      company.darkmode
-                        ? 'text-color-title-light'
-                        : 'text-color-title'
-                    }`}
-                  >
-                    Contacto
-                  </h4>
-                  <div className='flex flex-col'>
-                    {company.whatsapp &&
-                      company.whatsapp.map((whatsappNumber, idx) => (
+                  {/* WhatsApp */}
+                  {company.whatsapp && (
+                    <div className='flex flex-col gap-3'>
+                      {company.whatsapp.map((whatsappNumber, idx) => (
                         <a
                           key={idx}
                           href={`https://api.whatsapp.com/send?phone=549${whatsappNumber}&text=Hola! Quería hacer una consulta`}
                           target='_blank'
                           rel='noopener noreferrer'
-                          className={`${
-                            company.darkmode
-                              ? 'text-color-text-light hover:text-color-primary-light'
-                              : 'text-color-text hover:text-color-primary'
-                          } transition-colors`}
+                          className='flex items-center gap-3 text-white/70 hover:text-white transition-colors duration-300'
                         >
-                          {whatsappNumber}
+                          <WhatsappFillIcon className='w-6 h-6 text-white/60 flex-shrink-0' />
+                          <span className='text-sm lg:text-base'>
+                            {whatsappNumber}
+                          </span>
                         </a>
                       ))}
-                  </div>
+                    </div>
+                  )}
+
+                  {/* Instagram */}
+                  {company.instagram && (
+                    <div className='flex items-center gap-3'>
+                      <InstagramIcon className='w-6 h-6 text-white/60 flex-shrink-0' />
+                      <a
+                        href={`https://www.instagram.com/${company.instagram}/`}
+                        target='_blank'
+                        rel='noopener noreferrer'
+                        className='text-white/70 hover:text-white transition-colors duration-300 text-sm lg:text-base'
+                      >
+                        @{company.instagram}
+                      </a>
+                    </div>
+                  )}
+
+                  {/* Email */}
+                  {company.email && (
+                    <div className='flex items-center gap-3'>
+                      <EmailFillIcon className='w-6 h-6 text-white/60 flex-shrink-0' />
+                      <a
+                        href={`mailto:${company.email}`}
+                        className='text-white/70 hover:text-white transition-colors duration-300 text-sm lg:text-base'
+                      >
+                        {company.email}
+                      </a>
+                    </div>
+                  )}
                 </div>
-                {company.instagram && (
-                  <div>
-                    <h4
-                      className={`${
-                        company.darkmode
-                          ? 'text-color-title-light'
-                          : 'text-color-title'
-                      }`}
-                    >
-                      Instagram
-                    </h4>
-                    <a
-                      href={`https://www.instagram.com/${company.instagram}/`}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      className={`${
-                        company.darkmode
-                          ? 'text-color-text-light hover:text-color-primary-light'
-                          : 'text-color-text hover:text-color-primary'
-                      } transition-colors`}
-                    >
-                      @{company.instagram}
-                    </a>
-                  </div>
-                )}
-                {company.email && (
-                  <div>
-                    <h4
-                      className={`${
-                        company.darkmode
-                          ? 'text-color-title-light'
-                          : 'text-color-title'
-                      }`}
-                    >
-                      Email
-                    </h4>
-                    <a
-                      href={`mailto:${company.email}`}
-                      className={`${
-                        company.darkmode
-                          ? 'text-color-text-light hover:text-color-primary-light'
-                          : 'text-color-text hover:text-color-primary'
-                      } transition-colors`}
-                    >
-                      {company.email}
-                    </a>
-                  </div>
-                )}
-              </article>
+              </div>
             </div>
-          </section>
-          <section
-            className={`${
-              company.dark
-                ? 'border-color-primary-light'
-                : 'border-color-primary'
-            } flex justify-center w-full pb-16 pt-8 border-t`}
-          >
-            <article className='flex flex-col md:flex-row justify-between items-center text-sm sm:text-base gap-3 sm:gap-5 w-full max-w-7xl mx-6 sm:mx-8 md:mx-10'>
-              <div
-                className={`flex items-center gap-1 sm:gap-2 ${
-                  company.darkmode ? 'text-color-text-light' : 'text-color-text'
-                }`}
-              >
-                <span>© Copyright {new Date().getFullYear()}</span>
-                <span>-</span>
-                <span>{company.name}</span>
+          </div>
+
+          {/* Sección inferior */}
+          <div className='border-t border-white/10 backdrop-blur-sm'>
+            <div className='max-w-7xl mx-auto px-4 sm:px-6 md:px-8 lg:px-10 pt-8 pb-12'>
+              <div className='flex flex-col md:flex-row justify-between items-center gap-6'>
+                <div className='text-white/70 text-sm lg:text-base'>
+                  <span>
+                    © {new Date().getFullYear()} {company.name}. Todos los
+                    derechos reservados.
+                  </span>
+                </div>
+
+                <div className='flex items-center gap-2'>
+                  <span className='text-white/70 text-sm lg:text-base'>
+                    Desarrollado por:
+                  </span>
+                  <a
+                    href='https://www.onlymotors.com.ar/'
+                    target='_blank'
+                    rel='noopener noreferrer'
+                    className='hover:opacity-80 transition-opacity duration-300'
+                  >
+                    <OnlymotorsLogo
+                      className='w-24 md:w-28'
+                      gradientStart='#ffffff'
+                      gradientEnd='#A1A1A1'
+                    />
+                  </a>
+                </div>
               </div>
-              <div className='flex items-center gap-1.5'>
-                <span
-                  className={`${
-                    company.darkmode
-                      ? 'text-color-text-light'
-                      : 'text-color-text'
-                  }`}
-                >
-                  Desarrollado por:
-                </span>
-                <a
-                  href='https://www.onlymotors.com.ar/'
-                  target='_blank'
-                  rel='noopener noreferrer'
-                >
-                  <OnlymotorsLogo
-                    className='w-24 md:w-28 hover:opacity-80 transition-opacity duration-300'
-                    gradientStart='#ffffff'
-                    gradientEnd='#A1A1A1'
-                  />
-                </a>
-              </div>
-            </article>
-          </section>
+            </div>
+          </div>
         </div>
       </footer>
     </div>

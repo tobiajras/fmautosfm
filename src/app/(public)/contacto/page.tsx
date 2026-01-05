@@ -5,8 +5,7 @@ import ClockIcon from '@/components/icons/ClockIcon';
 import LocationIcon from '@/components/icons/LocationIcon';
 import InstagramIcon from '@/components/icons/InstagramIcon';
 import WhatsappFillIcon from '@/components/icons/WhatsappFillIcon';
-import TikTokIcon from '@/components/icons/TikTokIcon';
-import FacebookIcon from '@/components/icons/FacebookIcon';
+
 import { motion } from 'framer-motion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -16,7 +15,7 @@ const ContactoPage = () => {
   return (
     <>
       <Header />
-      <div className='relative'>
+      <div className=''>
         {/* Hero Section con imagen de fondo */}
         <section className='relative h-44 md:h-60 lg:h-72 flex items-center justify-center overflow-hidden'>
           {/* Imagen de fondo con overlay */}
@@ -33,14 +32,16 @@ const ContactoPage = () => {
 
           {/* Contenido centrado */}
           <div className='relative z-10 text-center px-4 max-w-4xl mx-auto'>
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className='uppercase lg:text-nowrap text-2xl md:text-3xl lg:text-4xl font-semibold text-color-primary-light mb-3 md:mb-4 lg:mb-6'
+              className='inline-flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full mb-4 md:mb-6'
             >
-              Contacto
-            </motion.h1>
+              <span className='text-base md:text-lg text-white/90 font-medium'>
+                Contacto
+              </span>
+            </motion.div>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -55,215 +56,155 @@ const ContactoPage = () => {
         {/* Información de contacto principal */}
         <section className='mt-8 mb-16 md:mt-12 md:mb-24'>
           <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-            <div className='grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start'>
-              {/* Columna izquierda - Redes sociales */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
-                viewport={{ once: true }}
-                className='space-y-6'
-              >
-                <h2 className='text-2xl md:text-3xl font-bold text-color-title-light mb-6'>
-                  Redes Sociales
-                </h2>
-                <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
-                  {/* WhatsApp */}
-                  <motion.a
-                    href={`https://api.whatsapp.com/send?phone=549${company.whatsapp[0]}&text=Hola! Quería hacer una consulta sobre un vehículo`}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.3 }}
-                    viewport={{ once: true }}
-                    className='group relative overflow-hidden bg-white/5 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-2xl transition-colors hover:scale-105 border border-neutral-700/50 hover:border-white/30'
-                  >
-                    <div className='relative z-10'>
-                      <div className='mb-4'>
-                        <WhatsappFillIcon className='w-10 h-10 text-white' />
-                      </div>
-                      <h3 className='text-lg lg:text-xl font-bold text-white mb-1'>
-                        WhatsApp
-                      </h3>
-                      <p className='text-white/80 lg:text-lg'>
-                        {company.whatsapp[0]}
-                      </p>
-                    </div>
-                    <div className='absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-                  </motion.a>
-
-                  {/* Instagram */}
-                  <motion.a
-                    href={`https://www.instagram.com/${company.instagram}/`}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.4 }}
-                    viewport={{ once: true }}
-                    className='group relative overflow-hidden bg-white/5 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-2xl transition-colors hover:scale-105 border border-neutral-700/50 hover:border-white/30'
-                  >
-                    <div className='relative z-10'>
-                      <div className='mb-4'>
-                        <InstagramIcon className='w-10 h-10 text-white' />
-                      </div>
-                      <h3 className='text-lg lg:text-xl font-bold text-white mb-1'>
-                        Instagram
-                      </h3>
-                      <p className='text-white/80 lg:text-lg'>
-                        @{company.instagram}
-                      </p>
-                    </div>
-                    <div className='absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-                  </motion.a>
-
-                  {/* TikTok */}
-                  <motion.a
-                    href={`https://www.tiktok.com/@${company.tiktok}`}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.5 }}
-                    viewport={{ once: true }}
-                    className='group relative overflow-hidden bg-white/5 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-2xl transition-colors hover:scale-105 border border-neutral-700/50 hover:border-white/30'
-                  >
-                    <div className='relative z-10'>
-                      <div className='mb-4'>
-                        <TikTokIcon className='w-10 h-10 text-white' />
-                      </div>
-                      <h3 className='text-lg lg:text-xl font-bold text-white mb-1'>
-                        TikTok
-                      </h3>
-                      <p className='text-white/80 lg:text-lg'>
-                        @{company.tiktok}
-                      </p>
-                    </div>
-                    <div className='absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-                  </motion.a>
-
-                  {/* Facebook */}
-                  <motion.a
-                    href={company.facebook || ''}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4, delay: 0.6 }}
-                    viewport={{ once: true }}
-                    className='group relative overflow-hidden bg-white/5 backdrop-blur-sm rounded-xl p-6 shadow-lg hover:shadow-2xl transition-colors hover:scale-105 border border-neutral-700/50 hover:border-white/30'
-                  >
-                    <div className='relative z-10'>
-                      <div className='mb-4'>
-                        <FacebookIcon className='w-10 h-10 text-white' />
-                      </div>
-                      <h3 className='text-lg lg:text-xl font-bold text-white mb-1'>
-                        Facebook
-                      </h3>
-                      <p className='text-white/80 lg:text-lg'>Visítanos</p>
-                    </div>
-                    <div className='absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300'></div>
-                  </motion.a>
-                </div>
-              </motion.div>
-
-              {/* Columna derecha - Horarios */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.3 }}
-                viewport={{ once: true }}
-                className='space-y-6'
-              >
-                <div className='flex items-center gap-4 mb-6'>
-                  <div className='w-12 h-12 bg-color-primary/20 rounded-lg flex items-center justify-center'>
-                    <ClockIcon className='w-6 h-6 text-color-primary' />
+            <div className='space-y-8 lg:space-y-12'>
+              {/* Redes sociales - Grid horizontal en desktop, columna en mobile */}
+              <div className='grid grid-cols-1 md:grid-cols-3 gap-6'>
+                {/* WhatsApp */}
+                <motion.a
+                  href={`https://api.whatsapp.com/send?phone=549${company.whatsapp[0]}&text=Hola! Quería hacer una consulta sobre un vehículo`}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  viewport={{ once: true }}
+                  className='group flex flex-col items-center justify-center text-center p-6 md:p-8 bg-color-bg-secondary rounded-2xl shadow-lg hover:shadow-xl transition-colors duration-300 border border-neutral-500 hover:border-color-primary/30'
+                >
+                  <div className='w-16 h-16 bg-gradient-to-l from-neutral-700 to-neutral-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 ease-in-out relative overflow-hidden mb-4'>
+                    <span className='relative z-10'>
+                      <WhatsappFillIcon className='w-8 h-8 text-white' />
+                    </span>
+                    <div className='absolute inset-0 bg-gradient-to-l from-neutral-600 to-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out rounded-xl'></div>
                   </div>
-                  <h2 className='text-2xl md:text-3xl font-bold text-color-title-light'>
-                    Horarios de atención
-                  </h2>
-                </div>
+                  <h3 className='text-lg font-semibold text-color-title-light group-hover:text-color-primary transition-colors mb-2'>
+                    WhatsApp
+                  </h3>
+                  <p className='text-color-text-light mb-2'>
+                    {company.whatsapp[0]}
+                  </p>
+                  <p className='text-sm text-color-primary font-medium'>
+                    Mensaje directo →
+                  </p>
+                </motion.a>
 
-                <div className='bg-color-bg-secondary rounded-xl p-6 border border-neutral-700/50'>
-                  <div className='space-y-4'>
+                {/* Instagram */}
+                <motion.a
+                  href={`https://www.instagram.com/${company.instagram}/`}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.2 }}
+                  viewport={{ once: true }}
+                  className='group flex flex-col items-center justify-center text-center p-6 md:p-8 bg-color-bg-secondary rounded-2xl shadow-lg hover:shadow-xl transition-colors duration-300 border border-neutral-500 hover:border-color-primary/30'
+                >
+                  <div className='w-16 h-16 bg-gradient-to-l from-neutral-700 to-neutral-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 ease-in-out relative overflow-hidden mb-4'>
+                    <span className='relative z-10'>
+                      <InstagramIcon className='w-8 h-8 text-white' />
+                    </span>
+                    <div className='absolute inset-0 bg-gradient-to-l from-neutral-600 to-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out rounded-xl'></div>
+                  </div>
+                  <h3 className='text-lg font-semibold text-color-title-light group-hover:text-color-primary transition-colors mb-2'>
+                    Instagram
+                  </h3>
+                  <p className='text-color-text-light mb-2'>
+                    @{company.instagram}
+                  </p>
+                  <p className='text-sm text-color-primary font-medium'>
+                    Seguinos →
+                  </p>
+                </motion.a>
+
+                {/* Ubicación */}
+                <motion.a
+                  href={company.googlemapsLink || ''}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.3 }}
+                  viewport={{ once: true }}
+                  className='group flex flex-col items-center justify-center text-center p-6 md:p-8 bg-color-bg-secondary rounded-2xl shadow-lg hover:shadow-xl transition-colors duration-300 border border-neutral-500 hover:border-color-primary/30'
+                >
+                  <div className='w-16 h-16 bg-gradient-to-l from-neutral-700 to-neutral-500 rounded-xl flex items-center justify-center group-hover:scale-110 transition-all duration-300 ease-in-out relative overflow-hidden mb-4'>
+                    <span className='relative z-10'>
+                      <LocationIcon className='w-8 h-8 text-white' />
+                    </span>
+                    <div className='absolute inset-0 bg-gradient-to-l from-neutral-600 to-neutral-500 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out rounded-xl'></div>
+                  </div>
+                  <h3 className='text-lg font-semibold text-color-title-light group-hover:text-color-primary transition-colors mb-2'>
+                    Ubicación
+                  </h3>
+                  <p className='text-color-text-light mb-2 leading-tight'>
+                    {company.adress}, {company.city}
+                  </p>
+                  <p className='text-sm text-color-primary font-medium'>
+                    Ver en Google Maps →
+                  </p>
+                </motion.a>
+              </div>
+
+              {/* Horarios */}
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
+                viewport={{ once: true }}
+              >
+                <div className='bg-color-bg-secondary rounded-2xl shadow-lg p-8 border border-neutral-500'>
+                  <div className='flex items-center mb-6'>
+                    <div className='w-12 h-12 bg-gradient-to-l from-neutral-700 to-neutral-500 rounded-xl flex items-center justify-center'>
+                      <ClockIcon className='w-6 h-6 text-white' />
+                    </div>
+                    <h3 className='text-2xl font-bold text-color-title-light ml-4'>
+                      Horarios de atención
+                    </h3>
+                  </div>
+
+                  <div className='relative flex flex-col gap-2 sm:gap-3'>
                     {company.openDays.map((day, index) => (
-                      <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{
-                          duration: 0.4,
-                          delay: 0.4 + index * 0.1,
-                        }}
-                        viewport={{ once: true }}
-                        className='flex items-center gap-4 pb-4 last:pb-0 border-b border-neutral-700/30 last:border-0'
-                      >
-                        <div className='flex-shrink-0 w-2 h-2 bg-color-primary rounded-full'></div>
-                        <span className='text-color-text-light text-base lg:text-lg xl:text-xl font-medium'>
-                          {day}
-                        </span>
-                      </motion.div>
+                      <div key={index}>
+                        <motion.div
+                          initial={{ opacity: 0, y: 30 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          transition={{
+                            duration: 0.5,
+                            delay: 0.5 + index * 0.1,
+                          }}
+                          viewport={{ once: true }}
+                          className='flex items-center justify-between p-3 sm:p-4 bg-gradient-to-r from-color-bg-secondary-dark/80 to-color-bg-secondary/80 rounded-xl sm:rounded-2xl border border-neutral-800'
+                        >
+                          <div className='flex items-center space-x-2 sm:space-x-4'>
+                            <div className='w-2 h-2 sm:w-3 sm:h-3 bg-color-primary rounded-full shadow-sm'></div>
+                            <span className='font-bold text-color-title-light text-sm sm:text-base lg:text-lg'>
+                              {day}
+                            </span>
+                          </div>
+                        </motion.div>
+                      </div>
                     ))}
                   </div>
                 </div>
-
-                {/* Ubicación */}
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
-                  viewport={{ once: true }}
-                  className='space-y-4'
-                >
-                  <div className='flex items-center gap-4 mb-6'>
-                    <div className='w-12 h-12 bg-color-primary/20 rounded-lg flex items-center justify-center'>
-                      <LocationIcon className='w-6 h-6 text-color-primary' />
-                    </div>
-                    <h2 className='text-2xl md:text-3xl font-bold text-color-title-light'>
-                      Ubicación
-                    </h2>
-                  </div>
-
-                  <div className='bg-color-bg-secondary rounded-xl p-6 border border-neutral-700/50'>
-                    <motion.a
-                      href={company.googlemapsLink || ''}
-                      target='_blank'
-                      rel='noopener noreferrer'
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.4, delay: 0.5 }}
-                      viewport={{ once: true }}
-                      className='flex items-center gap-4 group hover:text-color-primary transition-colors duration-300'
-                    >
-                      <div className='flex-shrink-0'>
-                        <LocationIcon className='w-6 h-6 text-color-primary' />
-                      </div>
-                      <span className='text-color-text-light text-base lg:text-lg xl:text-xl font-medium group-hover:text-color-title-light transition-colors'>
-                        {company.adress}, {company.city}
-                      </span>
-                    </motion.a>
-                  </div>
-                </motion.div>
               </motion.div>
 
-              {/* Mapa de Google Maps - Ocupa todo el ancho */}
+              {/* Mapa */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.6 }}
                 viewport={{ once: true }}
-                className='bg-color-bg-secondary rounded-2xl shadow-lg overflow-hidden border border-neutral-500 lg:col-span-2'
               >
-                <div className='relative'>
-                  <iframe
-                    className='w-full h-64 md:h-80 lg:h-96'
-                    src={`${company.googlemaps}`}
-                    width='100%'
-                    height='256'
-                    loading='lazy'
-                    referrerPolicy='no-referrer-when-downgrade'
-                  ></iframe>
+                <div className='bg-color-bg-secondary rounded-2xl shadow-lg overflow-hidden border border-neutral-500'>
+                  <div className='relative'>
+                    <iframe
+                      className='w-full h-64 md:h-80 lg:h-96'
+                      src={`${company.googlemaps}`}
+                      width='100%'
+                      height='256'
+                      loading='lazy'
+                      referrerPolicy='no-referrer-when-downgrade'
+                    ></iframe>
+                  </div>
                 </div>
               </motion.div>
             </div>
