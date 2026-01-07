@@ -1,24 +1,24 @@
 export const company = {
-  dark: true,
+  dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
   objectCover: '50%',
-  id: 'emmertautomotores',
-  name: 'Emmert Automotores',
-  adress: 'Garibaldi 989',
-  city: 'Santa Fe',
-  email: 'emmert.automotores@hotmail.com',
-  instagram: 'emmert_automotores',
-  facebook: 'https://www.facebook.com/emmert.automotores.fb',
-  whatsapp: ['3401434815', '3401645658'],
-  googlemapsLink: 'https://maps.app.goo.gl/cTVtAUmD3wHKSenE9',
+  id: 'pigliacampoautomotores',
+  name: 'Pigliacampo Automotores',
+  adress: 'H. Yrigoyen 400',
+  city: 'Cordoba',
+  email: 'pigliacampoautomotores@gmail.com',
+  instagram: 'pigliacampo_automotores',
+  facebook: 'https://www.facebook.com/profile.php?id=100054362569300',
+  whatsapp: ['3584405645', '3584409599'],
+  googlemapsLink: 'https://maps.app.goo.gl/VXADoDvv3GcEoVKE6',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.5568451113595!2d-61.794260823486745!3d-32.05418452737504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ca43d4b414e539%3A0xafc2919097d8f014!2sEMMERT%20AUTOMOTORES!5e0!3m2!1ses-419!2sar!4v1767739409465!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.377009801003!2d-63.29817642343695!3d-33.413413995617965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cee5d8ddf364dd%3A0x6417b6481314a305!2sPigliacampo%20Automotores!5e0!3m2!1ses-419!2sar!4v1767746038706!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 8 a 12 y 16 a 20hs',
-    'Viernes 9 a 12hs',
+    'Lunes a Viernes 8 a 12:30 y 16 a 20:30hs',
+    'Viernes 8 a 12:30hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://emmertautomotores.vercel.app/',
-  title: 'Emmert Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://pigliacampoautomotores.vercel.app/',
+  title: 'Pigliacampo Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
