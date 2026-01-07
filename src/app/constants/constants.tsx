@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
+  favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'pigliacampoautomotores',
-  name: 'Pigliacampo Automotores',
-  adress: 'H. Yrigoyen 400',
-  city: 'Cordoba',
-  email: 'pigliacampoautomotores@gmail.com',
-  instagram: 'pigliacampo_automotores',
-  facebook: 'https://www.facebook.com/profile.php?id=100054362569300',
-  whatsapp: ['3584405645', '3584409599'],
-  googlemapsLink: 'https://maps.app.goo.gl/VXADoDvv3GcEoVKE6',
+  id: 'marcelocapridiautomotores',
+  name: 'Marcelo Capridi Automotores',
+  adress: 'San Martín 1900',
+  city: 'Ramallo',
+  email: 'marcelocapridiautomotores@gmail.com',
+  instagram: 'marcelocapridi',
+  facebook: 'https://www.facebook.com/profile.php?id=100086753888598',
+  whatsapp: ['3407468435', '3329469822'],
+  googlemapsLink: 'https://maps.app.goo.gl/rQbmm9u3tvXdzPCs6',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.377009801003!2d-63.29817642343695!3d-33.413413995617965!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cee5d8ddf364dd%3A0x6417b6481314a305!2sPigliacampo%20Automotores!5e0!3m2!1ses-419!2sar!4v1767746038706!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.3678234911417!2d-60.01663492343426!3d-33.49180609963279!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b9fca5fc26c64d%3A0x432b31f71e58f6c6!2sMarcelo%20Capridi%20Automotores!5e0!3m2!1ses-419!2sar!4v1767746942800!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 8 a 12:30 y 16 a 20:30hs',
-    'Viernes 8 a 12:30hs',
+    'Lunes a Viernes 8 a 12 y 16 a 20hs',
+    'Sábado y Domingo Cerrado',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://pigliacampoautomotores.vercel.app/',
-  title: 'Pigliacampo Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://marcelocapridiautomotores.vercel.app/',
+  title: 'Marcelo Capridi Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
