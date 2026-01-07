@@ -1,24 +1,24 @@
 export const company = {
-  dark: false,
+  dark: true,
   darkmode: true,
   shortAdress: true,
   favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'marcoautomotores',
-  name: 'Marco Automotores',
-  adress: 'Av. Mastri 254',
-  city: 'Cordoba',
-  email: 'marco-automotores@hotmail.com',
-  instagram: 'marcoautomotores',
-  facebook: 'https://www.facebook.com/Marcomautomotores',
-  whatsapp: ['3573469548'],
-  googlemapsLink: 'https://maps.app.goo.gl/JuKRsXy3XJDi21Eb8',
+  id: 'emmertautomotores',
+  name: 'Emmert Automotores',
+  adress: 'Garibaldi 989',
+  city: 'Santa Fe',
+  email: 'emmert.automotores@hotmail.com',
+  instagram: 'emmert_automotores',
+  facebook: 'https://www.facebook.com/emmert.automotores.fb',
+  whatsapp: ['3401434815', '3401645658'],
+  googlemapsLink: 'https://maps.app.goo.gl/cTVtAUmD3wHKSenE9',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.308402813821!2d-63.54276062350506!3d-31.543149802392453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94332a36b1bb621f%3A0x174b8aecba1b9fc!2sMarco%20Automotores!5e0!3m2!1ses-419!2sar!4v1767733006637!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.5568451113595!2d-61.794260823486745!3d-32.05418452737504!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ca43d4b414e539%3A0xafc2919097d8f014!2sEMMERT%20AUTOMOTORES!5e0!3m2!1ses-419!2sar!4v1767739409465!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 8:30 a 12:30 y 17 a 21hs',
-    'Viernes 8:30 a 12:30hs',
+    'Lunes a Viernes 8 a 12 y 16 a 20hs',
+    'Viernes 9 a 12hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://marcoautomotores.vercel.app/',
-  title: 'Marco Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://emmertautomotores.vercel.app/',
+  title: 'Emmert Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
