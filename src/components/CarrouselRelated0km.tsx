@@ -193,7 +193,7 @@ const CarrouselRelated0km = ({
               return (
                 <Link
                   href={`/0km/${brandSlug}/${modelSlug}`}
-                  className='w-full relative overflow-hidden flex-[0_0_75%] min-[500px]:flex-[0_0_55%] sm:flex-[0_0_40%] lg:flex-[0_0_30%] xl:flex-[0_0_26%] ml-6 sm:ml-7 md:ml-8'
+                  className='w-full relative overflow-hidden flex-[0_0_25%] min-[500px]:flex-[0_0_30%] sm:flex-[0_0_35%] lg:flex-[0_0_30%] xl:flex-[0_0_26%] ml-6 sm:ml-7 md:ml-8'
                   key={model.id}
                 >
                   {/* Card container con borde que se ilumina */}
@@ -340,4 +340,3 @@ const CarrouselRelated0km = ({
 };
 
 export default CarrouselRelated0km;
-

@@ -86,17 +86,18 @@ const NosotrosPage = () => {
               </h2>
               <div className='space-y-5 text-color-text-light text-lg leading-relaxed'>
                 <p>
-                  En {company.name} somos un negocio familiar especializado en la
-                  comercialización de vehículos 0km y usados. Tenemos una fuerte
-                  presencia en redes sociales donde se realizan la mayoría de las
-                  consultas y ventas, llegando a clientes de todo el país.
+                  En {company.name} somos un negocio familiar especializado en
+                  la comercialización de vehículos 0km y usados. Tenemos una
+                  fuerte presencia en redes sociales donde se realizan la
+                  mayoría de las consultas y ventas, llegando a clientes de todo
+                  el país.
                 </p>
                 <p>
-                  Nos especializamos en camionetas pick-up, doble cabina o cabina
-                  simple, ideales para quienes buscan un vehículo versátil. Nos
-                  destacamos por facilitar la gestión al cliente, ofreciendo
-                  financiación flexible y una modalidad que simplifica la compra
-                  de tu vehículo nuevo.
+                  Nos especializamos en camionetas pick-up, doble cabina o
+                  cabina simple, ideales para quienes buscan un vehículo
+                  versátil. Nos destacamos por facilitar la gestión al cliente,
+                  ofreciendo financiación flexible y una modalidad que
+                  simplifica la compra de tu vehículo nuevo.
                 </p>
                 <div className='flex flex-wrap justify-center lg:justify-start gap-3 pt-2'>
                   <span className='px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white/90 text-lg font-medium'>
