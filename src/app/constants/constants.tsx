@@ -1,24 +1,25 @@
 export const company = {
-  dark: true,
+  dark: false,
   darkmode: true,
   shortAdress: true,
   favicon: false,
   price: false,
-  objectCover: '50%',
-  id: 'dtmautomotores',
-  name: 'DTM Automotores',
-  adress: 'San Martín y Moreno',
-  city: 'Río Negro',
-  email: 'dtmautomotores@gmail.com',
-  instagram: 'dtmautomotores.ok',
-  facebook: null,
-  whatsapp: ['2920520195'],
-  googlemapsLink: 'https://maps.app.goo.gl/XwBCiYGtRzJ5SmuL8',
+  objectCover: '75%',
+  id: 'viacarsautomotores',
+  name: 'Viacars Automotores',
+  adress: 'Francisco Beiró 2165',
+  city: 'Devoto',
+  email: 'viacarsautomoviles@gmail.com',
+  instagram: 'viacars_automotores',
+  facebook:
+    'https://www.facebook.com/people/ViaCarS-Automotores/61578084095191/',
+  whatsapp: ['1130492975', '1144471748'],
+  googlemapsLink: 'https://maps.app.goo.gl/Y4gNrEZnVWLLHvmK7',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3051.50484635181!2d-64.45443032317007!3d-40.10875146865647!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95fa8559d63d9a95%3A0x7b488bda3b6daeff!2sDTM%20Automotores!5e0!3m2!1ses-419!2sar!4v1767753400057!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.574060386549!2d-58.48839112339293!3d-34.589642656756446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb70023974655%3A0xd1bd68f23f44ddfc!2zVmlhQ2Fy4oCZUw!5e0!3m2!1ses-419!2sar!4v1767750745234!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 08:30 a 21:00hs',
-    'Sábado 08:30 a 12:30hs',
+    'Lunes a Viernes 10:00 a 18:00hs',
+    'Sábado y Domingo Cerrado',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +30,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://dtmautomotores.vercel.app/',
-  title: 'DTM Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://viacarsautomotores.vercel.app/',
+  title: 'Viacars Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };

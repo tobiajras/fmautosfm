@@ -15,7 +15,7 @@ const HeroHome = () => {
       <div className='absolute inset-0 w-full min-h-full'>
         <HeroCarousel />
         {/* Overlay gradiente mejorado */}
-        <div className='absolute inset-0 bg-gradient-to-r from-black/80 md:from-black/90  via-black/70 lg:via-black/80 to-black/80 lg:to-black/90 z-10'></div>
+        <div className='absolute inset-0 bg-gradient-to-r from-black/60 md:from-black/70  via-black/50 lg:via-black/60 to-black/60 lg:to-black/70 z-10'></div>
       </div>
 
       {/* Contenido principal */}
