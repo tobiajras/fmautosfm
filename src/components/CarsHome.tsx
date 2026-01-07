@@ -5,40 +5,28 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { company, API_BASE_URL, TENANT } from '@/app/constants/constants';
+import { company } from '@/app/constants/constants';
+import catalogo from '@/data/catalogo.json';
 import AutoScroll from 'embla-carousel-auto-scroll';
 
-interface ApiCar {
+interface Auto {
   id: string;
-  brand: string;
-  model: string;
-  year: number;
-  color: string;
-  price: string;
-  currency: 'USD' | 'ARS';
-  description: string;
-  categoryId: string;
-  mileage: number;
-  transmission: string;
-  fuel: string;
-  doors: number;
-  position: number;
-  featured: boolean;
-  favorite: boolean;
-  active: boolean;
-  createdAt: string;
-  updatedAt: string;
-  Category: {
-    id: string;
-    name: string;
-    createdAt: string;
-    updatedAt: string;
+  name: string;
+  marca: string;
+  marcaId: string;
+  ano: number;
+  kilometraje: number;
+  precio: {
+    valor: number;
+    moneda: string;
   };
-  images: {
-    thumbnailUrl: string;
-    imageUrl: string;
-    order: number;
-  }[];
+  categoria: string;
+  transmision: string;
+  motor: string;
+  combustible: string;
+  puertas: number;
+  images: string[];
+  descripcion: string;
 }
 
 interface CarsHomeProps {
@@ -55,31 +43,44 @@ const CarsHome = ({ title }: CarsHomeProps) => {
     }),
   ]);
   const [clicked, setClicked] = useState(false);
-  const [vehiculos, setVehiculos] = useState<ApiCar[]>([]);
+  const [vehiculos, setVehiculos] = useState<Auto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const fetchVehiculos = async () => {
+    const loadVehiculos = () => {
       setLoading(true);
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/cars?tenant=${TENANT}&limit=10`
-        );
-        if (!response.ok) {
-          throw new Error('Error al cargar los vehículos');
-        }
-        const data = await response.json();
-        setVehiculos(data.cars || []);
+        // Obtener los primeros 6 vehículos del catálogo
+        const vehiculosProcesados = catalogo
+          .slice(0, 6) // Máximo 6 vehículos
+          .map((auto) => ({
+            id: auto.id,
+            name: auto.name,
+            marca: auto.marca,
+            marcaId: auto.marcaId,
+            ano: auto.ano,
+            kilometraje: auto.kilometraje,
+            precio: auto.precio,
+            categoria: auto.categoria,
+            transmision: auto.transmision,
+            motor: auto.motor,
+            combustible: auto.combustible,
+            puertas: auto.puertas,
+            images: auto.images,
+            descripcion: auto.descripcion,
+          }));
+
+        setVehiculos(vehiculosProcesados as Auto[]);
       } catch (err) {
-        console.error('Error al obtener vehículos:', err);
+        console.error('Error al cargar vehículos:', err);
         setError('No se pudieron cargar los vehículos');
       } finally {
         setLoading(false);
       }
     };
 
-    fetchVehiculos();
+    loadVehiculos();
   }, []);
 
   if (loading) {
@@ -88,7 +89,7 @@ const CarsHome = ({ title }: CarsHomeProps) => {
         <div className='max-w-7xl w-full mx-4 sm:mx-6 md:mx-8 lg:mx-10 overflow-hidden'>
           <div className='flex items-center mb-4 md:mb-6 lg:mb-8'>
             <div className='h-10 w-1 bg-color-primary mr-4'></div>
-            <h3 className='uppercase text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
+            <h3 className='text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
               {title}
             </h3>
           </div>
@@ -106,7 +107,7 @@ const CarsHome = ({ title }: CarsHomeProps) => {
         <div className='max-w-7xl w-full mx-4 sm:mx-6 md:mx-8 lg:mx-10 overflow-hidden'>
           <div className='flex items-center mb-4 md:mb-6 lg:mb-8'>
             <div className='h-10 w-1 bg-color-primary mr-4'></div>
-            <h3 className='uppercase text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
+            <h3 className='text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
               {title}
             </h3>
           </div>
@@ -122,7 +123,7 @@ const CarsHome = ({ title }: CarsHomeProps) => {
         <div className='max-w-7xl w-full mx-4 sm:mx-6 md:mx-8 lg:mx-10 overflow-hidden'>
           <div className='flex items-center mb-4 md:mb-6 lg:mb-8'>
             <div className='h-10 w-1 bg-color-primary mr-4'></div>
-            <h3 className='uppercase text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
+            <h3 className='text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
               {title}
             </h3>
           </div>
@@ -139,7 +140,7 @@ const CarsHome = ({ title }: CarsHomeProps) => {
       <div className='max-w-7xl w-full mx-4 sm:mx-6 md:mx-8 lg:mx-10 overflow-hidden'>
         <div className='flex items-center mb-4 md:mb-6 lg:mb-8'>
           <div className='h-10 w-1 bg-color-primary mr-4'></div>
-          <h3 className='uppercase text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
+          <h3 className='text-2xl sm:text-3xl text-color-title-light tracking-wide font-semibold'>
             {title}
           </h3>
         </div>
@@ -161,17 +162,11 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                 key={auto.id}
               >
                 {/* Card container con borde que se ilumina */}
-                <div className='relative overflow-hidden group-hover:border-color-primary transition-all duration-500 h-full shadow-[0_8px_30px_-15px_rgba(0,0,0,0.7)] group-hover:shadow-[0_8px_30px_-10px_rgba(233,0,2,0.2)] select-none'>
-                  {!auto.active && (
-                    <div className='absolute top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center z-20'>
-                      <span className='bg-red-500 text-white text-sm font-medium px-3 py-1.5 rounded'>
-                        Pausado
-                      </span>
-                    </div>
-                  )}
-
-                  {/* Contenedor de la imagen */}
-                  <div className='relative overflow-hidden aspect-[4/3] rounded-lg group border border-neutral-600'>
+                <div className='relative overflow-hidden h-full shadow-[0_8px_30px_-15px_rgba(0,0,0,0.7)] group-hover:shadow-[0_8px_30px_-10px_rgba(233,0,2,0.2)] select-none'>
+                  {/* Contenedor padre para detectar hover de imagen o info */}
+                  <div className='group/image-info'>
+                    {/* Contenedor de la imagen */}
+                    <div className='relative overflow-hidden aspect-[4/3] rounded-lg group border border-neutral-600'>
                     <motion.div
                       initial={{ opacity: 0 }}
                       animate={{ opacity: 1 }}
@@ -187,13 +182,11 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                           objectPosition: `center ${company.objectCover}`,
                         }}
                         src={
-                          auto.images &&
-                          auto.images.length > 0 &&
-                          auto.images[0]?.thumbnailUrl
-                            ? auto.images[0].thumbnailUrl
-                            : '/assets/placeholder.webp'
+                          auto.images[0]
+                            ? `/assets/catalogo/${auto.images[0]}`
+                            : '/assets/placeholder.jpg'
                         }
-                        alt={`${auto.model}`}
+                        alt={`${auto.name}`}
                       />
                     </motion.div>
 
@@ -230,22 +223,22 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                     </div>
                   </div>
 
-                  {/* Información del vehículo */}
-                  <div className='relative group'>
-                    {/* Gradiente base */}
-                    <div className='absolute inset-0 bg-gradient-to-b from-transparent to-color-primary/20 rounded-lg'></div>
-                    {/* Gradiente hover */}
-                    <div className='absolute inset-0 bg-gradient-to-b from-transparent to-color-primary/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out'></div>
-                    {/* Contenido */}
-                    <div className='relative z-10 p-4'>
-                      <h3
-                        className={`${
-                          company.dark
-                            ? 'group-hover:text-color-title-light'
-                            : 'group-hover:text-color-title-light'
-                        } text-color-title-light text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
-                      >
-                        {auto.model}
+                    {/* Información del vehículo */}
+                    <div className='relative group'>
+                      {/* Gradiente base */}
+                      <div className='absolute inset-0 bg-gradient-to-b from-transparent to-color-primary/20 rounded-lg'></div>
+                      {/* Gradiente hover */}
+                      <div className='absolute inset-0 bg-gradient-to-b from-transparent to-color-primary/20 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out'></div>
+                      {/* Contenido */}
+                      <div className='relative z-10 p-4'>
+                        <h3
+                          className={`${
+                            company.dark
+                              ? 'group-hover:text-color-primary group/image-info:hover:text-color-primary'
+                              : 'group-hover:text-color-primary group/image-info:hover:text-color-primary'
+                          } text-color-title-light text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
+                        >
+                        {auto.name}
                       </h3>
 
                       <div
@@ -253,19 +246,13 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                           company.price ? '' : 'hidden'
                         } text-color-title-light text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
                       >
-                        {auto.price && parseFloat(auto.price) > 0 ? (
-                          <>
-                            {auto.currency === 'ARS' ? '$' : 'US$'}
-                            {parseFloat(auto.price).toLocaleString('es-ES')}
-                          </>
-                        ) : (
-                          'Consultar precio'
-                        )}
+                        {auto.precio.moneda === 'ARS' ? '$' : 'US$'}
+                        {auto.precio.valor.toLocaleString('es-ES')}
                       </div>
 
                       {/* Diseño minimalista con separadores tipo | */}
                       <div className='flex flex-wrap items-center text-color-text-light font-medium'>
-                        <span className=''>{auto.brand}</span>
+                        <span className=''>{auto.marca}</span>
                         <span
                           className={`${
                             company.dark
@@ -275,24 +262,20 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                         >
                           |
                         </span>
-                        <span>{auto.year}</span>
+                        <span>{auto.ano}</span>
                       </div>
 
                       {/* Precio o etiqueta destacada */}
                       <div className='flex justify-between items-center text-color-text-light mt-0.5'>
-                        {auto.mileage === 0 ? (
+                        {auto.kilometraje === 0 ? (
                           <span className='text-sm font-semibold uppercase tracking-wider text-color-primary'>
                             Nuevo <span className='text-color-primary'>•</span>{' '}
-                            {auto.mileage.toLocaleString('es-ES')} km
-                          </span>
-                        ) : auto.mileage && auto.mileage > 0 ? (
-                          <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
-                            Usado <span className='text-color-primary'>•</span>{' '}
-                            {auto.mileage.toLocaleString('es-ES')} km
+                            {auto.kilometraje.toLocaleString('es-ES')} km
                           </span>
                         ) : (
                           <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
-                            {auto.mileage === 0 ? 'Nuevo' : 'Usado'}
+                            Usado <span className='text-color-primary'>•</span>{' '}
+                            {auto.kilometraje.toLocaleString('es-ES')} km
                           </span>
                         )}
                       </div>
@@ -312,6 +295,7 @@ const CarsHome = ({ title }: CarsHomeProps) => {
                         </span>
                       </div>
                     </div>
+                  </div>
                   </div>
                 </div>
               </Link>

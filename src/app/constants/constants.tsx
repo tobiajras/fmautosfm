@@ -1,25 +1,24 @@
 export const company = {
-  dark: true,
+  dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
-  price: true,
+  favicon: false,
+  price: false,
   objectCover: '50%',
-  id: 'rutasautomotores',
-  name: 'Rutas Automotores',
-  adress: 'Rioja esq. Maipú',
-  city: 'San Juan',
-  email: 'consultas@rutasautomotores.com.ar',
-  instagram: 'rutas_automotores',
-  facebook: 'https://www.facebook.com/rutasautomotoressanjuan/',
-  tiktok: null,
-  whatsapp: ['2644043350'],
-  googlemapsLink: 'https://maps.app.goo.gl/KU2WTHfJar6aoCpPA',
+  id: 'marcoautomotores',
+  name: 'Marco Automotores',
+  adress: 'Av. Mastri 254',
+  city: 'Cordoba',
+  email: 'marco-automotores@hotmail.com',
+  instagram: 'marcoautomotores',
+  facebook: 'https://www.facebook.com/Marcomautomotores',
+  whatsapp: ['3573469548'],
+  googlemapsLink: 'https://maps.app.goo.gl/JuKRsXy3XJDi21Eb8',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.817821270235!2d-68.5246759235056!3d-31.529163201713867!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x96816a805379ff31%3A0xf8b82260bbce8240!2sRutas%20Automotores!5e0!3m2!1ses-419!2sar!4v1767469335266!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3400.308402813821!2d-63.54276062350506!3d-31.543149802392453!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94332a36b1bb621f%3A0x174b8aecba1b9fc!2sMarco%20Automotores!5e0!3m2!1ses-419!2sar!4v1767733006637!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 9 a 13 y 16 a 20hs',
-    'Viernes 9 a 13hs',
+    'Lunes a Viernes 8:30 a 12:30 y 17 a 21hs',
+    'Viernes 8:30 a 12:30hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -30,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://rutasautomotores.vercel.app/',
-  title: 'Rutas Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://marcoautomotores.vercel.app/',
+  title: 'Marco Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
@@ -79,16 +78,21 @@ export const navigation = [
   },
   {
     id: '1',
-    title: 'Catálogo',
-    url: '/0km',
+    title: 'Usados',
+    url: '/catalogo',
   },
   {
     id: '2',
+    title: '0km',
+    url: '/0km',
+  },
+  {
+    id: '3',
     title: 'Nosotros',
     url: '/nosotros',
   },
   {
-    id: '3',
+    id: '4',
     title: 'Contacto',
     url: '/contacto',
     button: true,

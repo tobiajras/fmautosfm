@@ -14,6 +14,7 @@ import { motion } from 'framer-motion';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { get0kmHeaders } from '@/app/admin/0km/utils/api';
+import CarrouselRelated0km from '@/components/CarrouselRelated0km';
 
 interface Brand {
   id: string;
@@ -659,9 +660,23 @@ export default function ZeroKmModelDetailPage() {
                         : 'text-color-title font-semibold'
                     }`}
                   >
-                    <span className='relative z-10 flex gap-2 items-center'>
-                      <WhatsappIcon className='w-6 h-6' />
-                      <span>Consultar</span>
+                    <span className='relative z-10 flex gap-1 items-center'>
+                      <WhatsappIcon
+                        className={`w-6 h-6 ${
+                          company.dark
+                            ? 'text-color-title'
+                            : 'text-color-title-light'
+                        }`}
+                      />
+                      <span
+                        className={`text-lg ${
+                          company.dark
+                            ? 'text-color-title font-semibold'
+                            : 'text-color-title-light'
+                        }`}
+                      >
+                        Consultar
+                      </span>
                     </span>
                   </Link>
                   {/* Link a ficha técnica si existe */}
@@ -694,6 +709,18 @@ export default function ZeroKmModelDetailPage() {
             marcaId={brandSlug}
             onClose={() => setShowModal(false)}
           />
+        )}
+
+        {/* Carrusel de modelos relacionados de la misma marca */}
+        {brand && model && (
+          <div className='mt-12 md:mt-16 pb-8'>
+            <CarrouselRelated0km
+              title={`Más modelos ${brand.name}`}
+              currentModelId={model.id}
+              brandId={brand.id}
+              brandSlug={brandSlug}
+            />
+          </div>
         )}
       </section>
     );

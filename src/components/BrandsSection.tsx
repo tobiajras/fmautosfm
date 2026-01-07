@@ -64,8 +64,8 @@ const BrandsSection = () => {
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='flex items-center mb-4 md:mb-6'>
             <div className='h-10 w-1 bg-color-primary mr-4'></div>
-            <h2 className='uppercase text-2xl sm:text-3xl lg:text-4xl text-color-title-light tracking-wide font-semibold'>
-              Modelos Disponibles
+            <h2 className='text-2xl sm:text-3xl lg:text-4xl text-color-title-light tracking-wide font-semibold'>
+              Modelos 0km
             </h2>
           </div>
           <div className='flex justify-center py-8'>
@@ -87,8 +87,8 @@ const BrandsSection = () => {
         <div className='mb-8 md:mb-12'>
           <div className='flex items-center mb-4 md:mb-6'>
             <div className='h-10 w-1 bg-color-primary mr-4'></div>
-            <h2 className='uppercase text-2xl sm:text-3xl lg:text-4xl text-color-title-light tracking-wide font-semibold'>
-              Modelos Disponibles
+            <h2 className='text-2xl sm:text-3xl lg:text-4xl text-color-title-light tracking-wide font-semibold'>
+              Modelos 0km
             </h2>
           </div>
           <motion.p

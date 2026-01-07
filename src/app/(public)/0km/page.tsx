@@ -172,7 +172,13 @@ const ZeroKmPage = () => {
 
                             {/* Botón */}
                             <div className='flex justify-center'>
-                              <span className='inline-flex items-center gap-2 px-6 py-3 bg-color-primary hover:bg-color-primary/80 text-black font-semibold rounded-lg transition-colors'>
+                              <span
+                                className={`${
+                                  company.dark
+                                    ? 'text-color-title font-semibold'
+                                    : 'text-color-title-light font-medium'
+                                } inline-flex items-center gap-2 px-6 py-3 bg-color-primary hover:bg-color-primary/80 rounded-lg transition-colors`}
+                              >
                                 Ver modelos
                                 <svg
                                   className='w-5 h-5'

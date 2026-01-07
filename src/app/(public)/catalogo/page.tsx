@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
-import { company, API_BASE_URL, TENANT } from '@/app/constants/constants';
+import { company } from '@/app/constants/constants';
 import ArrowIcon from '@/components/icons/ArrowIcon';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -18,6 +18,7 @@ import {
 import CloseIcon from '@/components/icons/CloseIcon';
 import Footer from '@/components/Footer';
 import Header from '@/components/Header';
+import catalogo from '@/data/catalogo.json';
 
 interface ApiCar {
   id: string;
@@ -25,8 +26,10 @@ interface ApiCar {
   model: string;
   year: number;
   color: string;
-  price: string;
-  currency: 'USD' | 'ARS';
+  price: {
+    valor: number;
+    moneda: string;
+  };
   description: string;
   categoryId: string;
   mileage: number;
@@ -45,25 +48,16 @@ interface ApiCar {
     createdAt: string;
     updatedAt: string;
   };
-  images: {
+  Images: {
     thumbnailUrl: string;
     imageUrl: string;
     order: number;
   }[];
 }
 
-interface ApiResponse {
-  total: number;
-  totalPages: number;
-  currentPage: number;
-  cars: ApiCar[];
-}
-
 interface Category {
   id: string;
   name: string;
-  createdAt: string;
-  updatedAt: string;
 }
 
 const ITEMS_PER_PAGE = 12;
@@ -76,7 +70,6 @@ const CatalogoPage = () => {
   );
   const marcaFilter = searchParams.get('marca') || '';
   const categoriaFilter = searchParams.get('categoria') || '';
-  const conditionFilter = searchParams.get('condition') || '';
   const currentPage = Number(searchParams.get('page')) || 1;
   const searchFilter = searchParams.get('search') || '';
 
@@ -87,75 +80,112 @@ const CatalogoPage = () => {
   const [categorias, setCategorias] = useState<Category[]>([]);
 
   // Función para obtener todas las marcas disponibles
-  const fetchMarcas = async () => {
+  const fetchMarcas = () => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/cars/brands?tenant=${TENANT}`
-      );
-      if (!response.ok) {
-        throw new Error('Error al cargar las marcas');
-      }
-      const data: string[] = await response.json();
-      setTodasLasMarcas(data.sort());
+      // Obtener marcas únicas del catálogo
+      const marcas = Array.from(
+        new Set(catalogo.map((car) => car.marca))
+      ).sort();
+      setTodasLasMarcas(marcas);
     } catch (error) {
       console.error('Error al cargar las marcas:', error);
     }
   };
 
-  // Función para obtener las categorías del API
-  const fetchCategories = async () => {
+  // Función para obtener las categorías del catálogo
+  const fetchCategories = () => {
     try {
-      const response = await fetch(
-        `${API_BASE_URL}/api/categories?tenant=${TENANT}`
+      // Obtener categorías únicas del catálogo
+      const categoriasUnicas = Array.from(
+        new Set(catalogo.map((car) => car.categoria))
       );
-      if (!response.ok) {
-        throw new Error('Error al cargar las categorías');
-      }
-      const data: Category[] = await response.json();
-      setCategorias(data);
+      const categoriasProcesadas = categoriasUnicas.map((cat) => ({
+        id: cat.toLowerCase(),
+        name: cat,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      }));
+      setCategorias(categoriasProcesadas);
     } catch (error) {
       console.error('Error al cargar las categorías:', error);
     }
   };
 
   // Función para obtener los autos con filtros
-  const fetchCars = async (
+  const fetchCars = (
     page: number,
-    filters?: {
-      search?: string;
-      marca?: string;
-      categoria?: string;
-      condition?: string;
-    }
+    filters?: { search?: string; marca?: string; categoria?: string }
   ) => {
     setLoading(true);
     try {
-      let url = `${API_BASE_URL}/api/cars?page=${page}&limit=${ITEMS_PER_PAGE}&tenant=${TENANT}`;
+      let filteredCars = [...catalogo];
 
+      // Aplicar filtros
       if (filters?.search) {
-        url += `&model=${encodeURIComponent(filters.search)}`;
+        const searchTerm = filters.search.toLowerCase();
+        filteredCars = filteredCars.filter(
+          (car) =>
+            car.name.toLowerCase().includes(searchTerm) ||
+            car.marca.toLowerCase().includes(searchTerm)
+        );
       }
-
       if (filters?.marca) {
-        url += `&brand=${encodeURIComponent(filters.marca)}`;
+        filteredCars = filteredCars.filter(
+          (car) => car.marca.toLowerCase() === filters.marca?.toLowerCase()
+        );
       }
-
       if (filters?.categoria) {
-        url += `&category=${encodeURIComponent(filters.categoria)}`;
+        filteredCars = filteredCars.filter(
+          (car) => car.categoria === filters.categoria
+        );
       }
 
-      if (filters?.condition) {
-        url += `&condition=${encodeURIComponent(filters.condition)}`;
-      }
+      // Calcular paginación
+      const total = filteredCars.length;
+      const totalPages = Math.ceil(total / ITEMS_PER_PAGE);
+      const start = (page - 1) * ITEMS_PER_PAGE;
+      const end = start + ITEMS_PER_PAGE;
 
-      const response = await fetch(url);
-      if (!response.ok) {
-        throw new Error('Error al cargar los vehículos');
-      }
+      // Obtener autos de la página actual
+      const paginatedCars: ApiCar[] = filteredCars
+        .slice(start, end)
+        .map((car) => ({
+          id: car.id,
+          brand: car.marca,
+          model: car.name,
+          year: car.ano,
+          color: '',
+          price: {
+            valor: car.precio.valor,
+            moneda: car.precio.moneda,
+          },
+          description: car.descripcion,
+          categoryId: car.categoria,
+          mileage: car.kilometraje,
+          transmission: car.transmision,
+          fuel: car.combustible,
+          doors: car.puertas,
+          position: 0,
+          featured: false,
+          favorite: false,
+          active: true,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          Category: {
+            id: car.categoria.toLowerCase(),
+            name: car.categoria,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString(),
+          },
+          Images: car.images.map((img, index) => ({
+            thumbnailUrl: `/assets/catalogo/${img}`,
+            imageUrl: `/assets/catalogo/${img}`,
+            order: index,
+          })),
+        }));
 
-      const data: ApiResponse = await response.json();
-      setCars(data.cars);
-      setTotalPages(data.totalPages);
+      setCars(paginatedCars);
+      setTotalPages(totalPages);
     } catch (error) {
       console.error('Error al cargar los vehículos:', error);
     } finally {
@@ -175,15 +205,8 @@ const CatalogoPage = () => {
       search: searchFilter,
       marca: marcaFilter,
       categoria: categoriaFilter,
-      condition: conditionFilter,
     });
-  }, [
-    currentPage,
-    searchFilter,
-    marcaFilter,
-    categoriaFilter,
-    conditionFilter,
-  ]);
+  }, [currentPage, searchFilter, marcaFilter, categoriaFilter]);
 
   // Restaurar la página guardada al recargar
   useEffect(() => {
@@ -297,7 +320,7 @@ const CatalogoPage = () => {
               </div>
 
               {/* Vista móvil - Buscador y filtros en acordeón */}
-              <div className='lg:hidden space-y-4'>
+              <div className='sm:hidden space-y-4'>
                 {/* Buscador móvil */}
                 <form onSubmit={handleSubmit} className='relative'>
                   <input
@@ -358,15 +381,15 @@ const CatalogoPage = () => {
                       updateFilters('categoria', value === 'all' ? '' : value);
                     }}
                   >
-                    <SelectTrigger className='h-10 flex-1 px-3 py-2 border border-neutral-700 rounded-md bg-neutral-800/80 text-white text-base outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
-                      <SelectValue placeholder='Categoría' />
+                    <SelectTrigger className='h-10 flex-1 px-3 py-2 border border-neutral-700 rounded-md bg-neutral-800/80 text-white text-sm outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
+                      <SelectValue placeholder='Categorías' />
                     </SelectTrigger>
                     <SelectContent className='bg-neutral-800 border border-neutral-700 text-white rounded-lg shadow-lg max-h-60 overflow-y-auto'>
                       <SelectItem
                         value='all'
                         className='text-neutral-400 hover:text-white hover:bg-neutral-700'
                       >
-                        Categoría
+                        Categorías
                       </SelectItem>
                       {categorias.map((categoria) => (
                         <SelectItem
@@ -374,48 +397,16 @@ const CatalogoPage = () => {
                           value={categoria.name}
                           className='hover:text-color-primary hover:bg-neutral-700'
                         >
-                          {categoria.name.charAt(0).toUpperCase() +
-                            categoria.name.slice(1)}
+                          {categoria.name}
                         </SelectItem>
                       ))}
-                    </SelectContent>
-                  </Select>
-
-                  <Select
-                    value={conditionFilter || 'all'}
-                    onValueChange={(value) => {
-                      updateFilters('condition', value === 'all' ? '' : value);
-                    }}
-                  >
-                    <SelectTrigger className='h-10 flex-1 px-3 py-2 border border-neutral-700 rounded-md bg-neutral-800/80 text-white text-sm outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
-                      <SelectValue placeholder='Condición' />
-                    </SelectTrigger>
-                    <SelectContent className='bg-neutral-800 border border-neutral-700 text-white rounded-lg shadow-lg max-h-60 overflow-y-auto'>
-                      <SelectItem
-                        value='all'
-                        className='text-neutral-400 hover:text-white hover:bg-neutral-700'
-                      >
-                        Todos
-                      </SelectItem>
-                      <SelectItem
-                        value='nuevo'
-                        className='hover:text-color-primary hover:bg-neutral-700'
-                      >
-                        Nuevos
-                      </SelectItem>
-                      <SelectItem
-                        value='usado'
-                        className='hover:text-color-primary hover:bg-neutral-700'
-                      >
-                        Usados
-                      </SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
 
               {/* Vista desktop - Filtros completos */}
-              <div className='hidden lg:flex lg:flex-row gap-4 sm:gap-6'>
+              <div className='hidden sm:flex sm:flex-row gap-4 sm:gap-6'>
                 {/* Buscador mejorado */}
                 <div className='relative flex-grow'>
                   <label className='block text-xs text-white/70 uppercase tracking-wider mb-1.5'>
@@ -519,60 +510,9 @@ const CatalogoPage = () => {
                                   : 'hover:text-color-primary'
                               } hover:bg-neutral-700`}
                             >
-                              {categoria.name.charAt(0).toUpperCase() +
-                                categoria.name.slice(1)}
+                              {categoria.name}
                             </SelectItem>
                           ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                  </div>
-
-                  {/* Filtro de Condición */}
-                  <div>
-                    <label className='block text-xs text-white/70 uppercase tracking-wider mb-1.5'>
-                      Condición
-                    </label>
-                    <div className='relative'>
-                      <Select
-                        value={conditionFilter || 'all'}
-                        onValueChange={(value) => {
-                          updateFilters(
-                            'condition',
-                            value === 'all' ? '' : value
-                          );
-                        }}
-                      >
-                        <SelectTrigger className='h-full w-full sm:w-44 px-4 py-3 pr-10 border border-neutral-700 rounded-md bg-neutral-800/80 text-white outline-none focus:border-color-primary focus:ring-1 focus:ring-color-primary/40 transition-all appearance-none'>
-                          <SelectValue placeholder='Todos' />
-                        </SelectTrigger>
-                        <SelectContent className='bg-neutral-800 border border-neutral-700 text-white rounded-lg shadow-lg'>
-                          <SelectItem
-                            value='all'
-                            className='text-neutral-400 hover:text-white hover:bg-neutral-700'
-                          >
-                            Todos
-                          </SelectItem>
-                          <SelectItem
-                            value='nuevo'
-                            className={`${
-                              company.dark
-                                ? 'hover:text-color-primary-light'
-                                : 'hover:text-color-primary'
-                            } hover:bg-neutral-700`}
-                          >
-                            Nuevos
-                          </SelectItem>
-                          <SelectItem
-                            value='usado'
-                            className={`${
-                              company.dark
-                                ? 'hover:text-color-primary-light'
-                                : 'hover:text-color-primary'
-                            } hover:bg-neutral-700`}
-                          >
-                            Usados
-                          </SelectItem>
                         </SelectContent>
                       </Select>
                     </div>
@@ -581,30 +521,13 @@ const CatalogoPage = () => {
               </div>
 
               {/* Filtros activos */}
-              {(searchFilter ||
-                marcaFilter ||
-                categoriaFilter ||
-                conditionFilter) && (
+              {(searchFilter || marcaFilter || categoriaFilter) && (
                 <div className='mt-4 flex flex-wrap gap-2'>
                   {searchFilter && (
                     <div className='flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-800/80 border border-neutral-700 text-white'>
                       <span>Búsqueda: {searchFilter}</span>
                       <button
                         onClick={() => updateFilters('search', '')}
-                        className='text-neutral-400 hover:text-white transition-colors'
-                      >
-                        <CloseIcon className='w-4 h-4 stroke-[2]' />
-                      </button>
-                    </div>
-                  )}
-                  {conditionFilter && (
-                    <div className='flex items-center gap-2 px-3 py-2 rounded-full bg-neutral-800/80 border border-neutral-700 text-white'>
-                      <span>
-                        Condición:{' '}
-                        {conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'}
-                      </span>
-                      <button
-                        onClick={() => updateFilters('condition', '')}
                         className='text-neutral-400 hover:text-white transition-colors'
                       >
                         <CloseIcon className='w-4 h-4 stroke-[2]' />
@@ -633,10 +556,7 @@ const CatalogoPage = () => {
                       </button>
                     </div>
                   )}
-                  {(searchFilter ||
-                    marcaFilter ||
-                    categoriaFilter ||
-                    conditionFilter) && (
+                  {(searchFilter || marcaFilter || categoriaFilter) && (
                     <button
                       onClick={() => {
                         setSearchValue('');
@@ -663,7 +583,7 @@ const CatalogoPage = () => {
             <>
               <AnimatePresence mode='wait'>
                 <motion.div
-                  key={`${currentPage}-${marcaFilter}-${categoriaFilter}-${searchFilter}-${conditionFilter}`}
+                  key={`${currentPage}-${marcaFilter}-${categoriaFilter}-${searchFilter}`}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
@@ -710,13 +630,12 @@ const CatalogoPage = () => {
                                   objectPosition: `center ${company.objectCover}`,
                                 }}
                                 src={
-                                  car.images &&
-                                  car.images.length > 0 &&
-                                  car.images[0]?.thumbnailUrl
-                                    ? car.images[0].thumbnailUrl
-                                    : '/assets/placeholder.webp'
+                                  car.Images.sort(
+                                    (a, b) => a.order - b.order
+                                  )[0]?.thumbnailUrl ||
+                                  '/assets/placeholder.webp'
                                 }
-                                alt={`${car.model || 'Vehículo'}`}
+                                alt={`${car.model}`}
                               />
                             </motion.div>
 
@@ -774,14 +693,12 @@ const CatalogoPage = () => {
                               <div
                                 className={`${
                                   company.price ? '' : 'hidden'
-                                } text-color-primary text-lg md:text-xl font-semibold tracking-tight truncate md:mb-1 transition-colors duration-300`}
+                                } text-color-primary text-lg md:text-xl font-medium tracking-tight truncate md:mb-1 transition-colors duration-300`}
                               >
-                                {car.price && parseFloat(car.price) > 0 ? (
+                                {car.price && car.price.valor > 0 ? (
                                   <>
-                                    {car.currency === 'ARS' ? '$' : 'US$'}
-                                    {parseFloat(car.price).toLocaleString(
-                                      'es-ES'
-                                    )}
+                                    {car.price.moneda === 'ARS' ? '$' : 'US$'}
+                                    {car.price.valor.toLocaleString('es-ES')}
                                   </>
                                 ) : (
                                   'Consultar precio'
@@ -808,24 +725,21 @@ const CatalogoPage = () => {
                               {/* Precio o etiqueta destacada */}
                               <div className='flex justify-between items-center text-color-text-light mt-0.5'>
                                 {car.mileage === 0 ? (
-                                  <span className='text-base font-semibold uppercase tracking-wider text-color-primary'>
+                                  <span className='text-sm font-semibold uppercase tracking-wider text-color-primary'>
                                     Nuevo{' '}
                                     <span className='text-color-primary'>
                                       •
                                     </span>{' '}
                                     {car.mileage.toLocaleString('es-ES')} km
                                   </span>
-                                ) : car.mileage && car.mileage > 0 ? (
-                                  <span className='text-base text-color-text-light font-medium uppercase tracking-wider'>
+                                ) : (
+                                  <span className='text-sm text-color-text-light font-medium uppercase tracking-wider'>
                                     Usado{' '}
                                     <span className='text-color-primary'>
                                       •
                                     </span>{' '}
-                                    {car.mileage.toLocaleString('es-ES')} km
-                                  </span>
-                                ) : (
-                                  <span className='text-base text-color-text-light font-medium uppercase tracking-wider'>
-                                    {car.mileage === 0 ? 'Nuevo' : 'Usado'}
+                                    {(car.mileage || 0).toLocaleString('es-ES')}{' '}
+                                    km
                                   </span>
                                 )}
                               </div>
@@ -834,8 +748,8 @@ const CatalogoPage = () => {
                                 <span
                                   className={`${
                                     company.dark
-                                      ? 'text-color-primary-light'
-                                      : 'text-color-primary-light'
+                                      ? 'text-color-title-light'
+                                      : 'text-color-title-light'
                                   } inline-flex items-center  transition-colors font-medium`}
                                 >
                                   Ver más
@@ -929,12 +843,6 @@ const CatalogoPage = () => {
                     <span className='text-color-title-light font-semibold'>
                       {categoriaFilter}
                     </span>
-                    {conditionFilter && (
-                      <>
-                        {' '}
-                        ({conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'})
-                      </>
-                    )}
                     .
                   </>
                 ) : marcaFilter ? (
@@ -943,12 +851,6 @@ const CatalogoPage = () => {
                     <span className='text-color-title-light font-semibold'>
                       {marcaFilter}
                     </span>
-                    {conditionFilter && (
-                      <>
-                        {' '}
-                        ({conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'})
-                      </>
-                    )}
                     .
                   </>
                 ) : categoriaFilter ? (
@@ -957,21 +859,7 @@ const CatalogoPage = () => {
                     <span className='text-color-title-light font-semibold'>
                       {categoriaFilter}
                     </span>
-                    {conditionFilter && (
-                      <>
-                        {' '}
-                        ({conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'})
-                      </>
-                    )}
                     .
-                  </>
-                ) : conditionFilter ? (
-                  <>
-                    No hay vehículos{' '}
-                    <span className='text-color-title-light font-semibold'>
-                      {conditionFilter === 'nuevo' ? 'Nuevos' : 'Usados'}
-                    </span>{' '}
-                    disponibles.
                   </>
                 ) : (
                   'No hay vehículos disponibles.'
@@ -986,7 +874,6 @@ const CatalogoPage = () => {
                   updateFilters('search', '');
                   updateFilters('marca', '');
                   updateFilters('categoria', '');
-                  updateFilters('condition', '');
                   router.push('/catalogo');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
