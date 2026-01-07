@@ -165,6 +165,14 @@ const CarrouselRelated0km = ({
     return null; // No mostrar nada si no hay modelos relacionados
   }
 
+  // Duplicar los modelos para crear un loop infinito suave
+  // Si hay pocos elementos, los duplicamos más veces
+  const duplicateCount = relatedModels.length < 6 ? 3 : 2;
+  const duplicatedModels = Array.from(
+    { length: duplicateCount },
+    () => relatedModels
+  ).flat();
+
   return (
     <section className='flex justify-center w-full'>
       <div className='max-w-7xl w-full mx-4 sm:mx-6 md:mx-8 lg:mx-10 overflow-hidden'>
@@ -184,7 +192,7 @@ const CarrouselRelated0km = ({
           } select-none`}
         >
           <div className='flex'>
-            {relatedModels.map((model) => {
+            {duplicatedModels.map((model, index) => {
               const sortedImages = [...model.images].sort(
                 (a, b) => a.order - b.order
               );
@@ -193,11 +201,11 @@ const CarrouselRelated0km = ({
               return (
                 <Link
                   href={`/0km/${brandSlug}/${modelSlug}`}
-                  className='w-full relative overflow-hidden flex-[0_0_25%] min-[500px]:flex-[0_0_30%] sm:flex-[0_0_35%] lg:flex-[0_0_30%] xl:flex-[0_0_26%] ml-6 sm:ml-7 md:ml-8'
-                  key={model.id}
+                  className='relative overflow-hidden flex-[0_0_280px] min-[500px]:flex-[0_0_320px] sm:flex-[0_0_280px] md:flex-[0_0_320px] lg:flex-[0_0_300px] xl:flex-[0_0_280px] ml-6 sm:ml-7 md:ml-8 max-w-full'
+                  key={`${model.id}-${index}`}
                 >
                   {/* Card container con borde que se ilumina */}
-                  <div className='relative overflow-hidden h-full shadow-[0_8px_30px_-15px_rgba(0,0,0,0.7)] group-hover:shadow-[0_8px_30px_-10px_rgba(233,0,2,0.2)] select-none'>
+                  <div className='relative overflow-hidden h-full w-full shadow-[0_8px_30px_-15px_rgba(0,0,0,0.7)] group-hover:shadow-[0_8px_30px_-10px_rgba(233,0,2,0.2)] select-none'>
                     {!model.active && (
                       <div className='absolute top-0 left-0 w-full h-full bg-black/70 flex items-center justify-center z-20'>
                         <span className='bg-red-500 text-white text-sm font-medium px-3 py-1.5 rounded'>
