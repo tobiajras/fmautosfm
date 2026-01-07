@@ -5,20 +5,20 @@ export const company = {
   favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'marcelocapridiautomotores',
-  name: 'Marcelo Capridi Automotores',
-  adress: 'San Martín 1900',
-  city: 'Ramallo',
-  email: 'marcelocapridiautomotores@gmail.com',
-  instagram: 'marcelocapridi',
-  facebook: 'https://www.facebook.com/profile.php?id=100086753888598',
-  whatsapp: ['3407468435', '3329469822'],
-  googlemapsLink: 'https://maps.app.goo.gl/rQbmm9u3tvXdzPCs6',
+  id: 'madridauto',
+  name: 'Madrid Auto',
+  adress: 'Felice 382',
+  city: 'Santa Rosa',
+  email: 'madridautos@hotmail.com',
+  instagram: 'madrid_auto',
+  facebook: 'https://www.facebook.com/madridautos',
+  whatsapp: ['2954746060', '2954235748'],
+  googlemapsLink: 'https://maps.app.goo.gl/iRqmXBWVrvVkoTbx7',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.3678234911417!2d-60.01663492343426!3d-33.49180609963279!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b9fca5fc26c64d%3A0x432b31f71e58f6c6!2sMarcelo%20Capridi%20Automotores!5e0!3m2!1ses-419!2sar!4v1767746942800!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d800.4433938011026!2d-64.3171979038258!3d-36.63183650831778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95c2cd005fc21cc7%3A0x67afe60a556dc319!2sMadrid%20Auto!5e0!3m2!1ses-419!2sar!4v1767749136872!5m2!1ses-419!2sar',
   openDays: [
     'Lunes a Viernes 8 a 12 y 16 a 20hs',
-    'Sábado y Domingo Cerrado',
+    'Sábado 9 a 13hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://marcelocapridiautomotores.vercel.app/',
-  title: 'Marcelo Capridi Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://madridauto.vercel.app/',
+  title: 'Madrid Auto - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
