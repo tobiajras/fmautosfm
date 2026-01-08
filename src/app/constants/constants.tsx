@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
+  favicon: false,
   price: false,
-  objectCover: '75%',
-  id: 'qualitycars',
-  name: 'Quality Cars',
-  adress: 'Carranza 165',
-  city: 'Villa Nueva',
-  email: 'matiilopez_vm@hotmail.com',
-  instagram: 'qualitycars_vm',
-  facebook: 'https://www.facebook.com/qualitycars.vn/',
-  whatsapp: ['3535637415', '3535626745', '3536576713'],
-  googlemapsLink: 'https://maps.app.goo.gl/Lya3kxr75FbBjzf66',
+  objectCover: '50%',
+  id: 'vacautos',
+  name: 'VACAUTOS',
+  adress: 'Calle 2 451',
+  city: 'Mendiolaza',
+  email: 'vacautos@gmail.com',
+  instagram: 'vacautos',
+  facebook: 'https://www.facebook.com/p/Vacautos-100063502209272/',
+  whatsapp: ['3515106394', '3512047659'],
+  googlemapsLink: 'https://maps.app.goo.gl/P1oJpqQ5Wc4HUvQS8',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3367.2806437322806!2d-63.245275523472664!3d-32.43842204640274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cc439238554a7d%3A0x60f4225cc954451f!2sQuality%20Cars!5e0!3m2!1ses-419!2sar!4v1767892109757!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3410.8532017911375!2d-64.30620752351524!3d-31.25248688834878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943283006ea9bd0f%3A0xf4762efef240fddf!2sVACAUTOS!5e0!3m2!1sen!2sar!4v1767897922257!5m2!1sen!2sar',
   openDays: [
-    'Lunes a Viernes 9 a 12:30 y 15:30 a 19:30hs',
-    'Sábado 9 a 12:30hs',
+    'Lunes a Viernes 09:00 a 18:00hs',
+    'Con Cita Previa',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://qualitycars.vercel.app/',
-  title: 'Quality Cars - Compra y Venta de Autos',
+  metadataBase: 'https://vacautos.vercel.app/',
+  title: 'VACAUTOS - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
