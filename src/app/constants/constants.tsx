@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
   objectCover: '50%',
-  id: 'vacautos',
-  name: 'VACAUTOS',
-  adress: 'Calle 2 451',
-  city: 'Mendiolaza',
-  email: 'vacautos@gmail.com',
-  instagram: 'vacautos',
-  facebook: 'https://www.facebook.com/p/Vacautos-100063502209272/',
-  whatsapp: ['3515106394', '3512047659'],
-  googlemapsLink: 'https://maps.app.goo.gl/P1oJpqQ5Wc4HUvQS8',
+  id: 'walterautomotores',
+  name: 'Walter Automotores',
+  adress: 'Calle 12 y Ruta 16',
+  city: 'Chaco',
+  email: 'walterautomotores@gmail.com',
+  instagram: 'walter_automotores',
+  facebook: null,
+  whatsapp: ['3644644010'],
+  googlemapsLink: 'https://maps.app.goo.gl/oGmYnpwiMi5FQL8W9',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3410.8532017911375!2d-64.30620752351524!3d-31.25248688834878!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943283006ea9bd0f%3A0xf4762efef240fddf!2sVACAUTOS!5e0!3m2!1sen!2sar!4v1767897922257!5m2!1sen!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3561.103826319738!2d-60.45098032366344!3d-26.80482248870618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94412cd753afde2f%3A0x4f422c3fee2262e0!2sWalter%20Automotores!5e0!3m2!1ses-419!2sar!4v1767897202215!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 09:00 a 18:00hs',
-    'Con Cita Previa',
+    'Lunes a Sábado 08:00 a 20:00hs',
+    'Domingo Cerrado',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://vacautos.vercel.app/',
-  title: 'VACAUTOS - Compra y Venta de Autos',
+  metadataBase: 'https://walterautomotores.vercel.app/',
+  title: 'Walter Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
