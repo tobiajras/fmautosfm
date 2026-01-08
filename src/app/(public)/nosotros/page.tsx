@@ -86,18 +86,17 @@ const NosotrosPage = () => {
               </h2>
               <div className='space-y-5 text-color-text-light text-lg leading-relaxed'>
                 <p>
-                  En {company.name} somos un negocio familiar especializado en
-                  la comercialización de vehículos 0km y usados. Tenemos una
-                  fuerte presencia en redes sociales donde se realizan la
-                  mayoría de las consultas y ventas, llegando a clientes de todo
-                  el país.
+                  En {company.name}, nos especializamos en hacer realidad el
+                  sueño de cada cliente de encontrar su vehículo ideal. Con un
+                  catálogo cuidadosamente seleccionado de vehículos usados y
+                  0km, ofrecemos opciones para todos los gustos y presupuestos.
                 </p>
                 <p>
-                  Nos especializamos en camionetas pick-up, doble cabina o
-                  cabina simple, ideales para quienes buscan un vehículo
-                  versátil. Nos destacamos por facilitar la gestión al cliente,
-                  ofreciendo financiación flexible y una modalidad que
-                  simplifica la compra de tu vehículo nuevo.
+                  Nuestro compromiso va más allá de la venta: brindamos
+                  asesoramiento personalizado, facilitamos procesos de
+                  financiamiento accesibles y garantizamos la calidad de cada
+                  unidad. Trabajamos con transparencia y dedicación para que tu
+                  experiencia sea excepcional desde el primer contacto.
                 </p>
                 <div className='flex flex-wrap justify-center lg:justify-start gap-3 pt-2'>
                   <span className='px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white/90 text-lg font-medium'>
@@ -170,14 +169,14 @@ const NosotrosPage = () => {
 
                   {/* Contenido */}
                   <h3 className='text-2xl font-bold text-color-title-light mb-4'>
-                    Tradición Familiar
+                    Excelencia
                   </h3>
                   <p className='text-color-text-light leading-relaxed text-base lg:text-lg'>
-                    Somos un negocio familiar que ha crecido y evolucionado
-                    adaptándonos a los tiempos. Combinamos la experiencia
-                    tradicional con la innovación en redes sociales para llegar
-                    a más clientes, siempre manteniendo los valores que nos
-                    caracterizan.
+                    Cada vehículo en nuestro catálogo pasa por un riguroso
+                    proceso de selección y revisión. Nos aseguramos de que solo
+                    ofrezcamos unidades en óptimas condiciones, con historial
+                    verificado y garantía de calidad. La excelencia no es un
+                    objetivo, es nuestro estándar.
                   </p>
                 </div>
               </div>
@@ -220,13 +219,11 @@ const NosotrosPage = () => {
                     Confianza
                   </h3>
                   <p className='text-color-text-light leading-relaxed text-base lg:text-lg'>
-                    Generamos confianza a través del trato personalizado y el
-                    cuidado del cliente. Muchos de nuestros compradores son
-                    clientes fieles que nos llaman constantemente y confían en
-                    nosotros al punto de comprar el vehículo por teléfono sin
-                    verlo personalmente. Incluso vienen desde muy lejos,
-                    recorriendo más de 1.800 kilómetros, porque confían en
-                    nuestro servicio y garantía.
+                    La confianza se construye con acciones, no con palabras. Por
+                    eso, cada transacción se realiza con total transparencia:
+                    información clara sobre el estado del vehículo, procesos
+                    documentales simples y un equipo siempre disponible para
+                    resolver tus dudas. Tu tranquilidad es nuestra prioridad.
                   </p>
                 </div>
               </div>
@@ -265,16 +262,14 @@ const NosotrosPage = () => {
 
                   {/* Contenido */}
                   <h3 className='text-2xl font-bold text-color-title-light mb-4'>
-                    Cuidado del Cliente
+                    Innovación
                   </h3>
                   <p className='text-color-text-light leading-relaxed text-base lg:text-lg'>
-                    Creemos que nuestro crecimiento se debe fundamentalmente a
-                    cuidar al cliente y hacer las cosas bien. Valoramos cuando
-                    la gente confía en nosotros y por eso ofrecemos garantía y
-                    un servicio de calidad. Facilitamos la gestión ofreciendo
-                    financiación flexible con Banco Río y complementando con
-                    créditos propios cuando es necesario. La satisfacción y
-                    fidelidad de nuestros clientes es nuestro mayor logro.
+                    Estamos en constante evolución para ofrecerte las mejores
+                    soluciones. Desde plataformas digitales que facilitan la
+                    búsqueda hasta opciones de financiamiento adaptadas a tus
+                    necesidades. Innovamos para que encuentres tu vehículo ideal
+                    de la forma más simple y eficiente posible.
                   </p>
                 </div>
               </div>

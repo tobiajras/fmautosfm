@@ -2,24 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
   objectCover: '75%',
-  id: 'viacarsautomotores',
-  name: 'Viacars Automotores',
-  adress: 'Francisco Beiró 2165',
-  city: 'Devoto',
-  email: 'viacarsautomoviles@gmail.com',
-  instagram: 'viacars_automotores',
-  facebook:
-    'https://www.facebook.com/people/ViaCarS-Automotores/61578084095191/',
-  whatsapp: ['1130492975', '1144471748'],
-  googlemapsLink: 'https://maps.app.goo.gl/Y4gNrEZnVWLLHvmK7',
+  id: 'qualitycars',
+  name: 'Quality Cars',
+  adress: 'Carranza 165',
+  city: 'Villa Nueva',
+  email: 'matiilopez_vm@hotmail.com',
+  instagram: 'qualitycars_vm',
+  facebook: 'https://www.facebook.com/qualitycars.vn/',
+  whatsapp: ['3535637415', '3535626745', '3536576713'],
+  googlemapsLink: 'https://maps.app.goo.gl/Lya3kxr75FbBjzf66',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.574060386549!2d-58.48839112339293!3d-34.589642656756446!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bcb70023974655%3A0xd1bd68f23f44ddfc!2zVmlhQ2Fy4oCZUw!5e0!3m2!1ses-419!2sar!4v1767750745234!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3367.2806437322806!2d-63.245275523472664!3d-32.43842204640274!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cc439238554a7d%3A0x60f4225cc954451f!2sQuality%20Cars!5e0!3m2!1ses-419!2sar!4v1767892109757!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 10:00 a 18:00hs',
-    'Sábado y Domingo Cerrado',
+    'Lunes a Viernes 9 a 12:30 y 15:30 a 19:30hs',
+    'Sábado 9 a 12:30hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -30,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://viacarsautomotores.vercel.app/',
-  title: 'Viacars Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://qualitycars.vercel.app/',
+  title: 'Quality Cars - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
