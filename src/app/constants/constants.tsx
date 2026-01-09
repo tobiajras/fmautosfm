@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
-  objectCover: '80%',
-  id: 'incaautomotores',
-  name: 'Inca Automotores',
-  adress: 'San Martin 806',
-  city: 'Carlos Pellegrini',
-  email: 'incaautomotores@gmail.com',
-  instagram: 'inca_automotores',
-  facebook: null,
-  whatsapp: ['3401641210', '3401433016'],
-  googlemapsLink: 'https://maps.app.goo.gl/XcA1nGzv57SFU6WY9',
+  objectCover: '50%',
+  id: 'gerosaautos',
+  name: 'Gerosa Autos',
+  adress: 'Belgrano 513',
+  city: 'Gálvez',
+  email: 'administracion@gerosaautos.com.ar',
+  instagram: 'gerosaautos',
+  facebook: 'https://www.facebook.com/GerosaAutos/',
+  whatsapp: ['3404410841', '3404439545'],
+  googlemapsLink: 'https://maps.app.goo.gl/R3V6u8uAg6wtUFuV8',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.7651886584413!2d-61.78677408741008!3d-32.048546626989506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ca43572b92f849%3A0x6fc5f74a9b69269d!2sINCA%20Automotores!5e0!3m2!1ses-419!2sar!4v1767928903815!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3382.331980111448!2d-61.224338923487494!3d-32.033204426342124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b58c62b4f1d853%3A0xf87fa2800ba474d!2sGerosa%20Autos!5e0!3m2!1ses-419!2sar!4v1767930120393!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 8 a 12 y 16 a 20hs',
-    'Sábado 9 a 12hs',
+    'Lunes a Viernes 09:00 a 20:00hs',
+    'Sábado y Domingo Cerrado',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://incaautomotores.vercel.app/',
-  title: 'Inca Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://gerosaautos.vercel.app/',
+  title: 'Gerosa Autos - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
