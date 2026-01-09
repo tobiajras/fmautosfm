@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://garage1automotores.vercel.app/',
-  title: 'Garage1 Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://garage13.vercel.app/',
+  title: 'Garage 13 - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
