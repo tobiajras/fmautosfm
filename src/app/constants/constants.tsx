@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
   objectCover: '50%',
-  id: 'redautomotoresvm',
-  name: 'Red Automotores',
-  adress: 'Av. Carranza 1020',
-  city: 'Villa Nueva',
-  email: 'redautomotores@hotmail.com',
-  instagram: 'redautomotoresvm',
-  facebook: 'https://www.facebook.com/redautomotoresvm',
-  whatsapp: ['3534250929', '3535100079'],
-  googlemapsLink: 'https://maps.app.goo.gl/PgFpLzYSs7WJV2NK7',
+  id: 'garage1automotores',
+  name: 'Garage1 Automotores',
+  adress: 'Av. Bodereau 1333',
+  city: 'Villa Allende',
+  email: 'garage1.automotores@gmail.com',
+  instagram: 'garage1.automotores',
+  facebook: null,
+  whatsapp: ['3518745205'],
+  googlemapsLink: 'https://maps.app.goo.gl/kepngebbwH7tt7Dj9',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3367.8208177270526!2d-63.246515487398526!3d-32.423957445574345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cc428949f61d4b%3A0x177577f826dc3d78!2sRed%20Automotores!5e0!3m2!1ses-419!2sar!4v1767972160040!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3409.0918790871624!2d-64.2904548235134!3d-31.301205590694448!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94329cfdd91e02f5%3A0x33bb07ba044917f4!2sAv.%20Agrim%20Enrique%20Bodereau%201333%2C%20X5105%20Villa%20Allende%2C%20C%C3%B3rdoba!5e0!3m2!1ses-419!2sar!4v1767980016892!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 08:30 a 20:00hs',
-    'Sábado 10:00 a 13:00hs',
+    'Lunes a Viernes 09:00 a 19:00hs',
+    'Sábado 09:00 a 13:00hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://redautomotoresvm.vercel.app/',
-  title: 'Red Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://garage1automotores.vercel.app/',
+  title: 'Garage1 Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
