@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
+  favicon: false,
   price: false,
-  objectCover: '50%',
-  id: 'garage13',
-  name: 'Garage 13',
-  adress: 'Av. 13 676',
-  city: 'La Plata',
-  email: 'carlosasta1207@gmail.com',
-  instagram: 'garage13lp',
-  facebook: 'https://www.facebook.com/garage.trece.la.plata/',
-  whatsapp: ['2215635815'],
-  googlemapsLink: 'https://maps.app.goo.gl/vLSGo6WM8qcembF4A',
+  objectCover: '80%',
+  id: 'lariberaautomotores',
+  name: 'La Ribera Automotores',
+  adress: 'Av Sabattini 870',
+  city: 'La Carlota',
+  email: 'lariberaautomotores@gmail.com',
+  instagram: 'lariberaautomotores',
+  facebook: 'https://www.facebook.com/lariberaautomotores',
+  whatsapp: ['3584431198'],
+  googlemapsLink: 'https://maps.app.goo.gl/zxYQijemhXgMtQh39',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3271.5699747391805!2d-57.96195812338033!3d-34.91723967412513!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95a2e70054a81185%3A0x9b4aeb871abdb40d!2sGarage%2013!5e0!3m2!1ses-419!2sar!4v1767982280634!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.4762972412086!2d-63.29717788736782!3d-33.41082469537557!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cee607274fb7fb%3A0xbeab2119ca8023ad!2sLa%20Ribera%20Automotores%2C%20La%20Carlota%2C%20Cordoba!5e0!3m2!1ses-419!2sar!4v1767963429227!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 09:00 a 17:00hs',
-    'Sábado y Domingo Cerrado',
+    'Lunes a Viernes 8:30 a 12:30 y 16:30 a 20hs',
+    'Sábado 9:30 a 12:30hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://garage13.vercel.app/',
-  title: 'Garage 13 - Compra y Venta de Autos',
+  metadataBase: 'https://lariberaautomotores.vercel.app/',
+  title: 'La Ribera Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
