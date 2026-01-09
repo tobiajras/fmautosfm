@@ -5,20 +5,20 @@ export const company = {
   favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'autoflex',
-  name: 'Autoflex',
-  adress: 'Av. Carranza 436',
-  city: 'Córdoba',
-  email: 'autoflexventas@gmail.com',
-  instagram: 'autoflex.vn',
-  facebook: 'https://www.facebook.com/profile.php?id=61565739878322',
-  whatsapp: ['3534209422'],
-  googlemapsLink: 'https://maps.app.goo.gl/FdncoTGuqxXUHU7U7',
+  id: 'redautomotoresvm',
+  name: 'Red Automotores',
+  adress: 'Av. Carranza 1020',
+  city: 'Villa Nueva',
+  email: 'redautomotores@hotmail.com',
+  instagram: 'redautomotoresvm',
+  facebook: 'https://www.facebook.com/redautomotoresvm',
+  whatsapp: ['3534250929', '3535100079'],
+  googlemapsLink: 'https://maps.app.goo.gl/PgFpLzYSs7WJV2NK7',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3367.4256313949118!2d-63.24755894337242!3d-32.43454017887327!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cc4367ad080b2f%3A0x22d5c293841c7710!2sAuto%20Flex!5e0!3m2!1ses-419!2sar!4v1767970080759!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3367.8208177270526!2d-63.246515487398526!3d-32.423957445574345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cc428949f61d4b%3A0x177577f826dc3d78!2sRed%20Automotores!5e0!3m2!1ses-419!2sar!4v1767972160040!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 09:00 a 19:30hs',
-    'Sábado 9 a 12:30hs',
+    'Lunes a Viernes 08:30 a 20:00hs',
+    'Sábado 10:00 a 13:00hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://autoflex.vercel.app/',
-  title: 'Autoflex - Compra y Venta de Autos',
+  metadataBase: 'https://redautomotoresvm.vercel.app/',
+  title: 'Red Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
