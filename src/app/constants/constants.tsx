@@ -1,24 +1,24 @@
 export const company = {
-  dark: false,
+  dark: true,
   darkmode: true,
   shortAdress: true,
   favicon: true,
   price: false,
   objectCover: '50%',
-  id: 'gerosaautos',
-  name: 'Gerosa Autos',
-  adress: 'Belgrano 513',
-  city: 'Gálvez',
-  email: 'administracion@gerosaautos.com.ar',
-  instagram: 'gerosaautos',
-  facebook: 'https://www.facebook.com/GerosaAutos/',
-  whatsapp: ['3404410841', '3404439545'],
-  googlemapsLink: 'https://maps.app.goo.gl/R3V6u8uAg6wtUFuV8',
+  id: 'campbellautomotores',
+  name: 'Campbell Automotores',
+  adress: 'H. Yrigoyen 567',
+  city: 'La Carlota',
+  email: 'campbellautomotores@hotmail.com',
+  instagram: 'campbell.automotores',
+  facebook: 'https://www.facebook.com/CampbellAtomotoresLaCarlota',
+  whatsapp: ['3584601179', '3584443938', '3584400624'],
+  googlemapsLink: 'https://maps.app.goo.gl/QQtLw3ZRYod9W63b8',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3382.331980111448!2d-61.224338923487494!3d-32.033204426342124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b58c62b4f1d853%3A0xf87fa2800ba474d!2sGerosa%20Autos!5e0!3m2!1ses-419!2sar!4v1767930120393!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3330.1432301122213!2d-63.30013412343692!3d-33.41950999592984!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cee5d8e721bd23%3A0xe9aa02bc7e191e30!2sCampbell%20Automotores%20La%20Carlota!5e0!3m2!1ses-419!2sar!4v1767960573980!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 09:00 a 20:00hs',
-    'Sábado y Domingo Cerrado',
+    'Lunes a Viernes 8 a 12:30 y 16 a 20:30hs',
+    'Sábado 8 a 12:30hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://gerosaautos.vercel.app/',
-  title: 'Gerosa Autos - Compra y Venta de Autos',
+  metadataBase: 'https://campbellautomotores.vercel.app/',
+  title: 'Campbell Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };

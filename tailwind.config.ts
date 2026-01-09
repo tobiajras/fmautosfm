@@ -14,9 +14,9 @@ const config: Config = {
         anton: ['var(--font-anton)', 'sans-serif'],
       },
       colors: {
-        'color-primary': '#2555B7',
-        'color-primary-dark': '#1E499E',
-        'color-primary-light': '#6597FA',
+        'color-primary': '#E5C74C',
+        'color-primary-dark': '#C9B151',
+        'color-primary-light': '#F8DA65',
         'color-primary-admin': '#002576',
         'color-primary-dark-admin': '#00184D',
         'color-secondary': '#1E1E1E',
