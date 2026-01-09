@@ -45,7 +45,7 @@ const HeroHome = () => {
                   transition={{ duration: 0.6, delay: 0.1 }}
                   className='text-4xl sm:text-5xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold leading-tight lg:text-nowrap'
                 >
-                  <span className='bg-gradient-to-r from-white via-white to-neutral-200 bg-clip-text text-transparent'>
+                  <span className='uppercase bg-gradient-to-r from-white via-white to-neutral-200 bg-clip-text text-transparent'>
                     {company.name}
                   </span>
                 </motion.h1>
