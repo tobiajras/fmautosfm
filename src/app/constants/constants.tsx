@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
+  favicon: false,
   price: false,
-  objectCover: '50%',
-  id: 'walterautomotores',
-  name: 'Walter Automotores',
-  adress: 'Calle 12 y Ruta 16',
-  city: 'Chaco',
-  email: 'walterautomotores@gmail.com',
-  instagram: 'walter_automotores',
+  objectCover: '80%',
+  id: 'incaautomotores',
+  name: 'Inca Automotores',
+  adress: 'San Martin 806',
+  city: 'Carlos Pellegrini',
+  email: 'incaautomotores@gmail.com',
+  instagram: 'inca_automotores',
   facebook: null,
-  whatsapp: ['3644644010'],
-  googlemapsLink: 'https://maps.app.goo.gl/oGmYnpwiMi5FQL8W9',
+  whatsapp: ['3401641210', '3401433016'],
+  googlemapsLink: 'https://maps.app.goo.gl/XcA1nGzv57SFU6WY9',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3561.103826319738!2d-60.45098032366344!3d-26.80482248870618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94412cd753afde2f%3A0x4f422c3fee2262e0!2sWalter%20Automotores!5e0!3m2!1ses-419!2sar!4v1767897202215!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.7651886584413!2d-61.78677408741008!3d-32.048546626989506!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ca43572b92f849%3A0x6fc5f74a9b69269d!2sINCA%20Automotores!5e0!3m2!1ses-419!2sar!4v1767928903815!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Sábado 08:00 a 20:00hs',
-    'Domingo Cerrado',
+    'Lunes a Viernes 8 a 12 y 16 a 20hs',
+    'Sábado 9 a 12hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://walterautomotores.vercel.app/',
-  title: 'Walter Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://incaautomotores.vercel.app/',
+  title: 'Inca Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
