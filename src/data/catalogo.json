@@ -1,17 +1,17 @@
 [
   {
     "id": "1",
-    "name": "Audi Tt",
-    "marca": "Audi",
-    "marcaId": "audi",
-    "ano": 2010,
-    "kilometraje": 111000,
+    "name": "Toyota Hilux",
+    "marca": "Toyota",
+    "marcaId": "toyota",
+    "ano": 2013,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Deportivo",
+    "categoria": "Pickup",
     "transmision": "Manual",
-    "motor": "3.2L",
-    "combustible": "Nafta",
-    "puertas": 2,
+    "motor": "2.5L TDI",
+    "combustible": "Diesel",
+    "puertas": 4,
     "images": [
       "1-1.webp",
       "1-2.webp",
@@ -20,23 +20,24 @@
       "1-5.webp",
       "1-6.webp",
       "1-7.webp",
-      "1-8.webp"
+      "1-8.webp",
+      "1-9.webp"
     ],
-    "descripcion": "NUEVO INGRESO\n\nAUDI TT QUATRO 3.2 INTEGRAL 2010 111.000 KM\n\nLista para transferir.. (precio en dólares)\n\nTRAYECTORIA ✅ más de 10 años en el mismo Lugar\nPROYECTO DE EXPANSIÓN ✅\nFINANCIERA PROPIA ✅\nMERCADERÍA PROPIA ✅\nGESTORIA PROPIA ✅\n\nLos pasos lentos son seguros ✅"
+    "descripcion": "TOYOTA HILUX 4X4 C/D DX PACK ELÉCTRICO 2.5 TDI\n\nAÑO 2013\n\nGRABADO DE AUTOPARTES\nVTV 2025\nPAPELES AL DÍA\nCOBERTOR DE CAJA DURABOX\nINTERIOR EXCELENTE ESTADO\nFULL FULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "2",
-    "name": "Ram 1500",
-    "marca": "RAM",
-    "marcaId": "ram",
-    "ano": 2022,
-    "kilometraje": 32000,
+    "name": "Renault Kwid",
+    "marca": "Renault",
+    "marcaId": "renault",
+    "ano": 2019,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Pickup",
-    "transmision": "Automatica",
-    "motor": "5.7L V8",
+    "categoria": "Hatchback",
+    "transmision": "Manual",
+    "motor": "1.0L",
     "combustible": "Nafta",
-    "puertas": 4,
+    "puertas": 5,
     "images": [
       "2-1.webp",
       "2-2.webp",
@@ -46,19 +47,21 @@
       "2-6.webp",
       "2-7.webp",
       "2-8.webp",
-      "2-9.webp"
+      "2-9.webp",
+      "2-10.webp",
+      "2-1.webp"
     ],
-    "descripcion": "RAM 1500 5.7 V8 LARAMIE 4X4\n\nAño: 2022\n32.000 km\n\nCaja de 6ta lista para transferir... (precio en dólares)\n\nTRAYECTORIA ✅ más de 10 años en el mismo Lugar\nPROYECTO DE EXPANSIÓN ✅\nFINANCIERA PROPIA ✅\nMERCADERÍA PROPIA ✅\nGESTORIA PROPIA ✅\n\nLos pasos lentos son seguros ✅"
+    "descripcion": "RENAULT KWID ZEN 1.0 NAFTA\n\nAÑO 2019\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nINTERIOR EXCELENTE ESTADO\nFULL FULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "3",
-    "name": "Renault Duster",
-    "marca": "Renault",
-    "marcaId": "renault",
-    "ano": 2020,
-    "kilometraje": 124000,
+    "name": "Peugeot 208",
+    "marca": "Peugeot",
+    "marcaId": "peugeot",
+    "ano": 2018,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "SUV",
+    "categoria": "Hatchback",
     "transmision": "Manual",
     "motor": "1.6L",
     "combustible": "Nafta",
@@ -71,21 +74,23 @@
       "3-5.webp",
       "3-6.webp",
       "3-7.webp",
-      "3-8.webp"
+      "3-8.webp",
+      "3-9.webp",
+      "3-10.webp"
     ],
-    "descripcion": "Renault duster ph2 1.6 sl 2020\n\n124.000 km\nNafta.\n\nLista para transferir.. (precio en dólares)\n\n14.500 us$ efectivo\n15.500 us$ permuta.\n\nTRAYECTORIA ✅ más de 10 años en el mismo Lugar\nPROYECTO DE EXPANSIÓN ✅\nFINANCIERA PROPIA ✅\nMERCADERÍA PROPIA ✅\nGESTORIA PROPIA ✅\n\nLos pasos lentos son seguros ✅"
+    "descripcion": "PEUGEOT 208 FELINE 1.6 NAFTA AÑO 2018\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nTECHO PANORÁMICO\nINTERIOR CUERO\nPANTALLA PEUGEOT\nLLANTAS ALEACIÓN PEUGEOT\nFULL FULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 70% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "4",
-    "name": "Ford Ecosport",
-    "marca": "Ford",
-    "marcaId": "ford",
-    "ano": 2016,
-    "kilometraje": 87000,
+    "name": "Volkswagen Suran",
+    "marca": "Volkswagen",
+    "marcaId": "volkswagen",
+    "ano": 2014,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "SUV",
-    "transmision": "Automatica",
-    "motor": "2.0L",
+    "categoria": "Utilitario",
+    "transmision": "Manual",
+    "motor": "1.6L",
     "combustible": "Nafta",
     "puertas": 5,
     "images": [
@@ -95,45 +100,52 @@
       "4-4.webp",
       "4-5.webp",
       "4-6.webp",
-      "4-7.webp"
+      "4-7.webp",
+      "4-8.webp",
+      "4-9.webp",
+      "4-10.webp"
     ],
-    "descripcion": "Nuevo ingreso\n\nFord Ecosport Titanium 2.0 Powershift 2016\n\nCaja automática\n87.000 km\n\nLista para transferir\n\nMS MOTORS 🚘\n\nMás de 10 años de trayectoria nos respaldan.\n\nEn MS MOTORS vas a encontrar usados seleccionados desde 2016 en adelante y vehículos 0 km, todos cuidadosamente revisados y listos para que te lleves el auto que buscás con total tranquilidad.\n\n📍 Estamos en Loma Verde, Colectora Oeste 994, Km 54.500 de Panamericana mano a Capital.\n\n✅ Financiación\n✅ Toma de usados\n✅ Gestión rápida y segura\n\nMS MOTORS — Tu próximo auto está acá."
+    "descripcion": "VOLKSWAGEN SURAN 1.6L 5P NAFTA AÑO 2014\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nLLANTAS ALEACIÓN VOLKSWAGEN\nINTERIOR EXCELENTE ESTADO\nFULL FULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 60% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "5",
-    "name": "Toyota Hilux",
-    "marca": "Toyota",
-    "marcaId": "toyota",
-    "ano": 2012,
-    "kilometraje": 300000,
+    "name": "Chevrolet Corsa",
+    "marca": "Chevrolet",
+    "marcaId": "chevrolet",
+    "ano": 2004,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Pickup",
+    "categoria": "Hatchback",
     "transmision": "Manual",
-    "motor": "2.5L TDI",
-    "combustible": "Diesel",
-    "puertas": 4,
+    "motor": "1.6L",
+    "combustible": "Nafta",
+    "puertas": 3,
     "images": [
       "5-1.webp",
       "5-2.webp",
       "5-3.webp",
       "5-4.webp",
-      "5-5.webp"
+      "5-5.webp",
+      "5-6.webp",
+      "5-7.webp",
+      "5-8.webp",
+      "5-9.webp"
     ],
-    "descripcion": "TOYOTA HILUX DX 2.5 2012 TDI\n\nManual 4x2\n300.000 km\n\nLista para transferir..\n\nMS MOTORS 🚘\n\nMás de 10 años de trayectoria nos respaldan.\n\nEn MS MOTORS vas a encontrar usados seleccionados desde 2016 en adelante y vehículos 0 km, todos cuidadosamente revisados y listos para que te lleves el auto que buscás con total tranquilidad.\n\n📍 Estamos en Loma Verde, Colectora Oeste 994, Km 54.500 de Panamericana mano a Capital.\n\n✅ Financiación\n✅ Toma de usados\n✅ Gestión rápida y segura\n\nMS MOTORS — Tu próximo auto está acá."
+    "descripcion": "CHEVROLET CORSA CLASSIC 3P AA+DIR 1.6\n\nAÑO 2004\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nCUATRO CUBIERTAS NUEVAS FATE PRESTIVA\nINTERIOR EXCELENTE ESTADO\nESTÉREO SONY\nFULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "6",
-    "name": "Renault Duster",
-    "marca": "Renault",
-    "marcaId": "renault",
-    "ano": 2012,
-    "kilometraje": 230000,
+    "name": "Toyota Corolla",
+    "marca": "Toyota",
+    "marcaId": "toyota",
+    "ano": 2013,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "SUV",
-    "transmision": "Manual",
-    "motor": "2.0L",
+    "categoria": "Sedan",
+    "transmision": "Automatica",
+    "motor": "1.8L",
     "combustible": "Nafta",
-    "puertas": 5,
+    "puertas": 4,
     "images": [
       "6-1.webp",
       "6-2.webp",
@@ -141,21 +153,24 @@
       "6-4.webp",
       "6-5.webp",
       "6-6.webp",
-      "6-7.webp"
+      "6-7.webp",
+      "6-8.webp",
+      "6-9.webp",
+      "6-10.webp"
     ],
-    "descripcion": "RENAULT DUSTER PRIVILEGE 2.0 2012\n\nManual 4x4\n230.000 km\n\nÚnico dueño..\n\nLista para transferir…\n\nMS MOTORS 🚘\n\nMás de 10 años de trayectoria nos respaldan.\n\nEn MS MOTORS vas a encontrar usados seleccionados desde 2016 en adelante y vehículos 0 km, todos cuidadosamente revisados y listos para que te lleves el auto que buscás con total tranquilidad.\n\n📍 Estamos en Loma Verde, Colectora Oeste 994, Km 54.500 de Panamericana mano a Capital.\n\n✅ Financiación\n✅ Toma de usados\n✅ Gestión rápida y segura\n\nMS MOTORS — Tu próximo auto está acá."
+    "descripcion": "TOYOTA COROLLA SE-G 1.8 A/T\n\nAÑO 2013\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nLLANTAS ALEACIÓN TOYOTA\nINTERIOR CUERO\nEXCELENTE ESTADO\nFULL FULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "7",
-    "name": "Fiat Strada",
-    "marca": "Fiat",
-    "marcaId": "fiat",
-    "ano": 2020,
-    "kilometraje": 112000,
+    "name": "Ford Ranger",
+    "marca": "Ford",
+    "marcaId": "ford",
+    "ano": 2011,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Utilitario",
+    "categoria": "Pickup",
     "transmision": "Manual",
-    "motor": "1.4L",
+    "motor": "2.3L",
     "combustible": "Nafta",
     "puertas": 4,
     "images": [
@@ -165,23 +180,25 @@
       "7-4.webp",
       "7-5.webp",
       "7-6.webp",
-      "7-7.webp"
+      "7-7.webp",
+      "7-8.webp",
+      "7-9.webp"
     ],
-    "descripcion": "NUEVO INGRESO\n\nFiat Strada working 1.4 2020\n\n112.000 km\nNafta GNC ..\n\nLista para transferir..\n\nMS MOTORS 🚘\n\nMás de 10 años de trayectoria nos respaldan.\n\nEn MS MOTORS vas a encontrar usados seleccionados desde 2016 en adelante y vehículos 0 km, todos cuidadosamente revisados y listos para que te lleves el auto que buscás con total tranquilidad.\n\n📍 Estamos en Loma Verde, Colectora Oeste 994, Km 54.500 de Panamericana mano a Capital.\n\n✅ Financiación\n✅ Toma de usados\n✅ Gestión rápida y segura\n\nMS MOTORS — Tu próximo auto está acá."
+    "descripcion": "FORD RANGER CS 4X2 F-TRUCKS 2.3L NAFTA\n\nAÑO 2011\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nINTERIOR EXCELENTE ESTADO\nFULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "8",
-    "name": "Honda City",
-    "marca": "Honda",
-    "marcaId": "honda",
-    "ano": 2011,
-    "kilometraje": 253000,
+    "name": "Volkswagen Gol",
+    "marca": "Volkswagen",
+    "marcaId": "volkswagen",
+    "ano": 2016,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Sedan",
+    "categoria": "Hatchback",
     "transmision": "Manual",
-    "motor": "1.5L",
+    "motor": "1.6L",
     "combustible": "Nafta",
-    "puertas": 4,
+    "puertas": 5,
     "images": [
       "8-1.webp",
       "8-2.webp",
@@ -189,21 +206,23 @@
       "8-4.webp",
       "8-5.webp",
       "8-6.webp",
-      "8-7.webp"
+      "8-7.webp",
+      "8-8.webp",
+      "8-9.webp"
     ],
-    "descripcion": "NUEVO INGRESO\n\nHonda City EXL M/T 2011\n\n253.000 km ..\n\nListo para transferir ..\n\nMS MOTORS 🚘\n\nMás de 10 años de trayectoria nos respaldan.\n\nEn MS MOTORS vas a encontrar usados seleccionados desde 2016 en adelante y vehículos 0 km, todos cuidadosamente revisados y listos para que te lleves el auto que buscás con total tranquilidad.\n\n📍 Estamos en Loma Verde, Colectora Oeste 994, Km 54.500 de Panamericana mano a Capital.\n\n✅ Financiación\n✅ Toma de usados\n✅ Gestión rápida y segura\n\nMS MOTORS — Tu próximo auto está acá."
+    "descripcion": "VOLKSWAGEN GOL TREND 1.6 MSI ÚNICO DUEÑO\n\nAÑO 2016\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nFULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "9",
-    "name": "Volkswagen Suran",
-    "marca": "Volkswagen",
-    "marcaId": "volkswagen",
-    "ano": 2009,
-    "kilometraje": 269000,
+    "name": "Citroen Berlingo",
+    "marca": "Citroen",
+    "marcaId": "citroen",
+    "ano": 2016,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
     "categoria": "Utilitario",
     "transmision": "Manual",
-    "motor": "1.9L SDI",
+    "motor": "1.6L HDI",
     "combustible": "Diesel",
     "puertas": 5,
     "images": [
@@ -214,21 +233,23 @@
       "9-5.webp",
       "9-6.webp",
       "9-7.webp",
-      "9-8.webp"
+      "9-8.webp",
+      "9-9.webp",
+      "9-10.webp"
     ],
-    "descripcion": "NUEVO INGRESO\n\nVolkswagen Suran 1.9 SDI 2009\n\n269.000 km\n\nLista para transferir..\n\nMS MOTORS 🚘\n\nMás de 10 años de trayectoria nos respaldan.\n\nEn MS MOTORS vas a encontrar usados seleccionados desde 2016 en adelante y vehículos 0 km, todos cuidadosamente revisados y listos para que te lleves el auto que buscás con total tranquilidad.\n\n📍 Estamos en Loma Verde, Colectora Oeste 994, Km 54.500 de Panamericana mano a Capital.\n\n✅ Financiación\n✅ Toma de usados\n✅ Gestión rápida y segura\n\nMS MOTORS — Tu próximo auto está acá."
+    "descripcion": "CITROEN BERLINGO MULTISPACE HDI XTR\n\nAÑO 2016\n\nGRABADO DE AUTOPARTES\nPAPELES AL DÍA\nVTV 2026\nÚNICO DUEÑO\nLLANTAS ALEACIÓN\nDOBLE PORTÓN LATERAL\nINTERIOR EXCELENTE ESTADO\nFULL FULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 60% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "10",
     "name": "Toyota Hilux",
     "marca": "Toyota",
     "marcaId": "toyota",
-    "ano": 2021,
-    "kilometraje": 180000,
+    "ano": 2012,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
     "categoria": "Pickup",
     "transmision": "Manual",
-    "motor": "2.8L TDI",
+    "motor": "2.5L TDI",
     "combustible": "Diesel",
     "puertas": 4,
     "images": [
@@ -238,23 +259,25 @@
       "10-4.webp",
       "10-5.webp",
       "10-6.webp",
-      "10-7.webp"
+      "10-7.webp",
+      "10-8.webp",
+      "10-9.webp"
     ],
-    "descripcion": "NUEVO INGRESO\n\nTOYOTA HILUX 4x4 dc SRX 2.8 TDI 2021\n\n180.000 km\n\nLista para transferir..\n\n🚗 MS Motors – 10 años de confianza sobre ruedas 🚗\n\nCelebramos una década brindándote las mejores opciones para llegar a tu próximo auto.\n\nEn MS Motors nos dedicamos a la compra, venta, permuta, consignación y financiación de vehículos usados, seleccionados y cero kilómetro.\n\n✔️ Más de 10 años de trayectoria nos respaldan.\n✔️ Atención personalizada y transparente.\n✔️ Encontrá el auto que buscás… ¡o vendé el tuyo con total seguridad!\n\n📍 MS Motors – Experiencia, confianza y pasión por los autos."
+    "descripcion": "TOYOTA HILUX 4X2 CABINA DOBLE DX PACK 2.5 TDI\n\nAÑO 2012\n\nPAPELES AL DÍA\nVTV 2026\nPANTALLA MULTIMEDIA TOYOTA\nCÁMARA DE RETROCESO\nFULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "11",
-    "name": "Toyota Sw4",
+    "name": "Toyota Hilux",
     "marca": "Toyota",
     "marcaId": "toyota",
-    "ano": 2021,
-    "kilometraje": 81000,
+    "ano": 2007,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "SUV",
-    "transmision": "Automatica",
-    "motor": "2.8L TDI",
+    "categoria": "Pickup",
+    "transmision": "Manual",
+    "motor": "2.5L TD",
     "combustible": "Diesel",
-    "puertas": 5,
+    "puertas": 4,
     "images": [
       "11-1.webp",
       "11-2.webp",
@@ -262,31 +285,36 @@
       "11-4.webp",
       "11-5.webp",
       "11-6.webp",
-      "11-7.webp"
+      "11-7.webp",
+      "11-8.webp",
+      "11-9.webp",
+      "11-10.webp"
     ],
-    "descripcion": "Toyota sw4 srx 4x4 2.8 tdi A/T 7A\n\n81.000 KM\n\nPrimera mano..\n\nLista para transferir..\n\n🚗 MS Motors – 10 años de confianza sobre ruedas 🚗\n\nCelebramos una década brindándote las mejores opciones para llegar a tu próximo auto.\n\nEn MS Motors nos dedicamos a la compra, venta, permuta, consignación y financiación de vehículos usados, seleccionados y cero kilómetro.\n\n✔️ Más de 10 años de trayectoria nos respaldan.\n✔️ Atención personalizada y transparente.\n✔️ Encontrá el auto que buscás… ¡o vendé el tuyo con total seguridad!\n\n📍 MS Motors – Experiencia, confianza y pasión por los autos."
+    "descripcion": "TOYOTA HILUX 4X2 CABINA DOBLE DX 2.5 TD\n\nAÑO 2007\n\nGRABADO DE AUTOPARTES\nVTV 2026\nPAPELES AL DÍA\nCOBERTOR DE CAJA BRACCO\nBARRA ANTIVUELCO TOYOTA BEPO\nCUBIERTAS PIRELLI SCORPION HT\nESTÉREO DOBLE DIN PIONNER\nFULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   },
   {
     "id": "12",
-    "name": "Peugeot 3008",
-    "marca": "Peugeot",
-    "marcaId": "peugeot",
-    "ano": 2018,
-    "kilometraje": 165000,
+    "name": "Fiat Cronos",
+    "marca": "Fiat",
+    "marcaId": "fiat",
+    "ano": 2022,
+    "kilometraje": 999999,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "SUV",
-    "transmision": "Automatica",
-    "motor": "1.6L",
+    "categoria": "Sedan",
+    "transmision": "Manual",
+    "motor": "1.3L",
     "combustible": "Nafta",
-    "puertas": 5,
+    "puertas": 4,
     "images": [
       "12-1.webp",
       "12-2.webp",
       "12-3.webp",
       "12-4.webp",
       "12-5.webp",
-      "12-6.webp"
+      "12-6.webp",
+      "12-7.webp",
+      "12-8.webp"
     ],
-    "descripcion": "Peugeot 3008 GT - 2018\n\n165.000 km\n\nÚnica mano\n\nLista para transferir…\n\n🚗 MS Motors – 10 años de confianza sobre ruedas 🚗\n\nCelebramos una década brindándote las mejores opciones para llegar a tu próximo auto.\n\nEn MS Motors nos dedicamos a la compra, venta, permuta, consignación y financiación de vehículos usados, seleccionados y cero kilómetro.\n\n✔️ Más de 10 años de trayectoria nos respaldan.\n✔️ Atención personalizada y transparente.\n✔️ Encontrá el auto que buscás… ¡o vendé el tuyo con total seguridad!\n\n📍 MS Motors – Experiencia, confianza y pasión por los autos."
+    "descripcion": "FIAT CRONOS 1.3 MT\n\nAÑO 2022\n\nPAPELES AL DÍA\nGRABADO DE AUTOPARTES\nVTV 2026\nFULL FULL\n\nACEPTO PERMUTAS DE MENOR VALOR\nFINANCIÓ HASTA EL 50% DEL VEHÍCULO CUOTAS FIJAS Y EN PESOS\n\nLLAMADAS O WHATSAPP\n011-15-34892708\n011-15-40587143\n011-15-24658072\n\nAV. CONSTITUCION 2857 (RUTA 26) SOLARES DEL NORTE, PILAR"
   }
 ]

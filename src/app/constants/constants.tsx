@@ -1,24 +1,24 @@
 export const company = {
-  dark: true,
+  dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
+  favicon: false,
   price: false,
-  objectCover: '30%',
-  id: 'msmotors',
-  name: 'MS Motors',
-  adress: 'Colectora Oeste 994',
-  city: 'Loma Verde',
-  email: 'ms.motorsoficial@gmail.com',
-  instagram: 'ms.motorsok',
-  facebook: 'https://www.facebook.com/MsMotors',
-  whatsapp: ['3484332303'],
-  googlemapsLink: 'https://maps.app.goo.gl/ZMWSYK923nnn2Wa87',
+  objectCover: '50%',
+  id: 'balcarceautomotores',
+  name: 'Balcarce Automotores',
+  adress: 'Av. Constitución 2857',
+  city: 'Pilar',
+  email: 'automotoresbalcarce@gmail.com',
+  instagram: 'automotoresbalcarce',
+  facebook: 'https://www.facebook.com/BalcarceAutomotores/',
+  whatsapp: ['1134892708', '1140587143', '1124658072'],
+  googlemapsLink: 'https://maps.app.goo.gl/nKV7T7YvBF7xQ86X7',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3294.883308814683!2d-58.84550442340285!3d-34.32799104299057!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bb63e9caab2e53%3A0x8c8e253b551c297f!2sMs%20Motors!5e0!3m2!1ses-419!2sar!4v1768254159807!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3291.319713316881!2d-58.77823702339935!3d-34.418633247748666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bc9f0071737c29%3A0x2177aa91b840dfa9!2sBalcarce%20Automotores!5e0!3m2!1sen!2sar!4v1768255823660!5m2!1sen!2sar',
   openDays: [
-    'Lunes a Viernes 08:30 a 18:30hs',
-    'Sábado 08:30 a 13:00hs',
+    'Lunes a Sábado 09:00 a 19:00hs',
+    'Domingo Cerrado',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://msmotors.vercel.app/',
-  title: 'MS Motors - Compra y Venta de Autos',
+  metadataBase: 'https://balcarceautomotores.vercel.app/',
+  title: 'Balcarce Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
