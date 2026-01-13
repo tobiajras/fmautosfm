@@ -1,23 +1,23 @@
 export const company = {
-  dark: false,
+  dark: true,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
-  objectCover: '50%',
-  id: 'balcarceautomotores',
-  name: 'Balcarce Automotores',
-  adress: 'Av. Constitución 2857',
-  city: 'Pilar',
-  email: 'automotoresbalcarce@gmail.com',
-  instagram: 'automotoresbalcarce',
-  facebook: 'https://www.facebook.com/BalcarceAutomotores/',
-  whatsapp: ['1134892708', '1140587143', '1124658072'],
-  googlemapsLink: 'https://maps.app.goo.gl/nKV7T7YvBF7xQ86X7',
+  objectCover: '60%',
+  id: 'automovilesragos',
+  name: "Automoviles Rago's",
+  adress: 'Directorio 1202',
+  city: 'Tortuguitas',
+  email: 'automovilesragos@gmail.com',
+  instagram: 'automoviles.ragos',
+  facebook: null,
+  whatsapp: ['1138665597'],
+  googlemapsLink: 'https://maps.app.goo.gl/VVjkpsk2jXn7VF5c8',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3291.319713316881!2d-58.77823702339935!3d-34.418633247748666!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bc9f0071737c29%3A0x2177aa91b840dfa9!2sBalcarce%20Automotores!5e0!3m2!1sen!2sar!4v1768255823660!5m2!1sen!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3289.4829709875457!2d-58.74975212339758!3d-34.46527025020124!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bc990019311b6d%3A0x2bdf3685bc337b6f!2sAutom%C3%B3viles%20Ragos!5e0!3m2!1ses-419!2sar!4v1768322264412!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Sábado 09:00 a 19:00hs',
+    'Lunes a Sábado 09:00 a 18:00hs',
     'Domingo Cerrado',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://balcarceautomotores.vercel.app/',
-  title: 'Balcarce Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://automovilesragos.vercel.app/',
+  title: "Automoviles Rago's - Compra y Venta de Autos",
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };

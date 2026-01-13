@@ -34,7 +34,7 @@ const Header = () => {
               <>
                 <Image
                   priority
-                  className='w-[45px] h-[45px] sm:w-[40px] sm:h-[40px] lg:w-[50px] lg:h-[50px] object-contain object-right'
+                  className='w-[80px] h-[65px] sm:w-[90px] sm:h-[70px] lg:w-[100px] lg:h-[80px] object-contain object-right'
                   // className={`w-[65px] h-[65px] sm:w-[70px] sm:h-[70px] lg:w-[75px] lg:h-[75px] ring-[1.5px] ${
                   //   company.darkmode
                   //     ? 'ring-color-bg-primary'
