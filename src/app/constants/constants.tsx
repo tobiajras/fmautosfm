@@ -5,20 +5,20 @@ export const company = {
   favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'automotorescasbas',
-  name: 'Automotores Casbas',
-  adress: 'Acceso Ruta 33',
-  city: 'Casbas',
-  email: 'automotorescasbas@gmail.com',
-  instagram: 'automotorescasbas',
-  facebook: 'https://www.facebook.com/profile.php?id=61560101093637',
-  whatsapp: ['2923416916'],
-  googlemapsLink: 'https://maps.app.goo.gl/xN31bCtgQana3q7Z9',
+  id: 'dlmultimarcas',
+  name: 'DL Multimarcas',
+  adress: 'Sarmiento 264',
+  city: 'Juan Bautista Alberdi',
+  email: 'dlmultimarcas@gmail.com',
+  instagram: 'dlmultimarcas20',
+  facebook: 'https://www.facebook.com/dl.multimarcas.3',
+  whatsapp: ['2364598120', '2364352595'],
+  googlemapsLink: 'https://maps.app.goo.gl/DH95xFtvoRxzML6u7',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3196.2517984350425!2d-62.51880252330804!3d-36.7645264748065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ea0c4b41a3e643%3A0xa0a997c530df4ce9!2sCasbas%20automotores!5e0!3m2!1ses-419!2sar!4v1768471258880!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3290.55200621248!2d-61.813915723398594!3d-34.43813294877377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95c7a410cbda8b9f%3A0x83c08a80f2f5f35a!2sDL%20MULTIMARCAS!5e0!3m2!1ses-419!2sar!4v1768468741940!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 8 a 12 y 16 a 20hs',
-    'Sábado 9 a 13hs',
+    'Lunes a Viernes 9 a 12 y 17 a 20hs',
+    'Sábado 9 a 12hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://automotorescasbas.vercel.app/',
-  title: 'Automotores Casbas - Compra y Venta de Autos',
+  metadataBase: 'https://dlmultimarcas.vercel.app/',
+  title: 'DL Multimarcas - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
