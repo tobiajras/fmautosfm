@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
+  favicon: false,
   price: false,
-  objectCover: '75%',
-  id: 'simoneautomotores',
-  name: 'Simone Automotores',
-  adress: 'Dean Funes 430',
-  city: 'Chivilcoy',
-  email: 'simoneautomotores@gmail.com',
-  instagram: 'simone_automotores',
-  facebook: 'https://www.facebook.com/profile.php?id=61556104153903',
-  whatsapp: ['2346684248'],
-  googlemapsLink: 'https://maps.app.goo.gl/aApta6joaM8G3pEp8',
+  objectCover: '50%',
+  id: 'fmautos',
+  name: 'FM Autos',
+  adress: 'Bartolome Mitre 994',
+  city: 'Paso del Rey',
+  email: 'fmautos@gmail.com',
+  instagram: 'fmautos_fmautos_',
+  facebook: null,
+  whatsapp: ['1132188718'],
+  googlemapsLink: 'https://maps.app.goo.gl/KJj3sYiviDRrYT6e6',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.2734035345497!2d-60.01127812338096!3d-34.899587773185395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bea50007f8e3c1%3A0xcdb281ab816134c7!2sSimone%20automotores!5e0!3m2!1ses-419!2sar!4v1768476344944!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3281.9498511430643!2d-58.76534410000001!3d-34.6559694!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bc95f983cef893%3A0x3dc87e6b3d01c6f2!2sFMAutos!5e0!3m2!1ses-419!2sar!4v1765580911656!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 9 a 12 y 16:30 a 19:30hs',
-    'Sábado 9 a 12hs',
+    'Lunes a Viernes 10:00 a 18:00hs',
+    'Sábado 10:00 a 15:00hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://simoneautomotores.vercel.app/',
-  title: 'Simone Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://fmautos.vercel.app/',
+  title: 'FM Autos - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
