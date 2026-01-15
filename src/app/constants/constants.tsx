@@ -2,23 +2,23 @@ export const company = {
   dark: true,
   darkmode: true,
   shortAdress: true,
-  favicon: true,
+  favicon: false,
   price: false,
   objectCover: '50%',
-  id: '226cars',
-  name: '226 Cars',
-  adress: 'Ruta 226 km398',
-  city: 'Bolívar',
-  email: 'ventas226cars@gmail.com',
-  instagram: '226cars.bolivar',
-  facebook: 'https://www.facebook.com/profile.php?id=100081416547667',
-  whatsapp: ['2314625491'],
-  googlemapsLink: 'https://maps.app.goo.gl/froydxqeW9HuJBqB6',
+  id: 'abatangeloautomotores',
+  name: 'Abatangelo Automotores',
+  adress: 'Av. Saavedra 250',
+  city: 'Chacabuco',
+  email: 'abatangeloautomotores@gmail.com',
+  instagram: 'abatangeloautomotores',
+  facebook: 'https://www.facebook.com/profile.php?id=100086425778159',
+  whatsapp: ['2352557382'],
+  googlemapsLink: 'https://maps.app.goo.gl/qyiNexVxG2nmqdL5A',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3217.547232828517!2d-61.10723512332827!3d-36.25049114632578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bfe3632d2f5dbb%3A0xbbe333ea4e7d96a1!2s226%20cars!5e0!3m2!1ses-419!2sar!4v1768459814729!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.659601737705!2d-60.47888392339092!3d-34.638041459313186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b9256355f92ffb%3A0x81cb1fbb97af0d2a!2sAbatangelo%20Automotores!5e0!3m2!1ses-419!2sar!4v1768466559897!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 09:00 a 19:00hs',
-    'Sábado 09:00 a 13:00hs',
+    'Lunes a Viernes 8 a 12:30 y 16 a 19:30hs',
+    'Sábado 8:30 a 12:30hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://226cars.vercel.app/',
-  title: '226 Cars - Compra y Venta de Autos',
+  metadataBase: 'https://abatangeloautomotores.vercel.app/',
+  title: 'Abatangelo Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
