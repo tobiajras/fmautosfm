@@ -2,23 +2,23 @@ export const company = {
   dark: false,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
   objectCover: '75%',
-  id: 'ramiroautomotores',
-  name: 'Ramiro Automotores',
-  adress: 'Brentana 656',
-  city: 'Cipolletti',
-  email: 'ramiroautomotores@gmail.com',
-  instagram: 'ramiroautomotores',
-  facebook: null,
-  whatsapp: ['2996556459'],
-  googlemapsLink: 'https://maps.app.goo.gl/eUcFXP64jh4C4vg56',
+  id: 'simoneautomotores',
+  name: 'Simone Automotores',
+  adress: 'Dean Funes 430',
+  city: 'Chivilcoy',
+  email: 'simoneautomotores@gmail.com',
+  instagram: 'simone_automotores',
+  facebook: 'https://www.facebook.com/profile.php?id=61556104153903',
+  whatsapp: ['2346684248'],
+  googlemapsLink: 'https://maps.app.goo.gl/aApta6joaM8G3pEp8',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.7538195482707!2d-62.2941797!3d-38.7004988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95edbb6e9d50a4bd%3A0x62d278e496c20f6b!2sRAMIRO%20AUTOMOTORES!5e0!3m2!1ses-419!2sar!4v1768463639468!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3272.2734035345497!2d-60.01127812338096!3d-34.899587773185395!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bea50007f8e3c1%3A0xcdb281ab816134c7!2sSimone%20automotores!5e0!3m2!1ses-419!2sar!4v1768476344944!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 9 a 13 y 16 a 20hs',
-    'Sábado 9 a 13hs',
+    'Lunes a Viernes 9 a 12 y 16:30 a 19:30hs',
+    'Sábado 9 a 12hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://ramiroautomotores.vercel.app/',
-  title: 'Ramiro Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://simoneautomotores.vercel.app/',
+  title: 'Simone Automotores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
