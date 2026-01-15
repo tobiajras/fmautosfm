@@ -5,19 +5,19 @@ export const company = {
   favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'dlmultimarcas',
-  name: 'DL Multimarcas',
-  adress: 'Sarmiento 264',
-  city: 'Juan Bautista Alberdi',
-  email: 'dlmultimarcas@gmail.com',
-  instagram: 'dlmultimarcas20',
-  facebook: 'https://www.facebook.com/dl.multimarcas.3',
-  whatsapp: ['2364598120', '2364352595'],
-  googlemapsLink: 'https://maps.app.goo.gl/DH95xFtvoRxzML6u7',
+  id: 'niballoautomores',
+  name: 'Niballo Automores',
+  adress: 'Av. Smith General Paz',
+  city: 'San Antonio de Areco',
+  email: 'niballoautomores@gmail.com',
+  instagram: 'niballo_automores',
+  facebook: null,
+  whatsapp: ['2326422171'],
+  googlemapsLink: 'https://maps.app.goo.gl/RXDmbcVnNg6Kfh9j9',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3290.55200621248!2d-61.813915723398594!3d-34.43813294877377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95c7a410cbda8b9f%3A0x83c08a80f2f5f35a!2sDL%20MULTIMARCAS!5e0!3m2!1ses-419!2sar!4v1768468741940!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3298.197495532732!2d-59.468234423405924!3d-34.2435038385656!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bb9516db3c3743%3A0xfaba774799ee6e71!2sNiballo%20Automotores!5e0!3m2!1ses-419!2sar!4v1768446941681!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 9 a 12 y 17 a 20hs',
+    'Lunes a Viernes 8 a 12 y 15 a 18:30hs',
     'Sábado 9 a 12hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://dlmultimarcas.vercel.app/',
-  title: 'DL Multimarcas - Compra y Venta de Autos',
+  metadataBase: 'https://niballoautomores.vercel.app/',
+  title: 'Niballo Automores - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
