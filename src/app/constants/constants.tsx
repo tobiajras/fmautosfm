@@ -1,24 +1,24 @@
 export const company = {
-  dark: false,
+  dark: true,
   darkmode: true,
   shortAdress: true,
-  favicon: false,
+  favicon: true,
   price: false,
-  objectCover: '65%',
-  id: 'rozaautomotores',
-  name: 'Roza Automotores',
-  adress: '15 n°625',
-  city: 'Balcarce',
-  email: 'rozaautomotores@gmail.com',
-  instagram: 'concesionaria.roza',
-  facebook: 'https://www.facebook.com/profile.php?id=100063660864588',
-  whatsapp: ['2266444166', '2266632244'],
-  googlemapsLink: 'https://maps.app.goo.gl/XtnsAydccoDtQGcy8',
+  objectCover: '50%',
+  id: '226cars',
+  name: '226 Cars',
+  adress: 'Ruta 226 km398',
+  city: 'Bolívar',
+  email: 'ventas226cars@gmail.com',
+  instagram: '226cars.bolivar',
+  facebook: 'https://www.facebook.com/profile.php?id=100081416547667',
+  whatsapp: ['2314625491'],
+  googlemapsLink: 'https://maps.app.goo.gl/froydxqeW9HuJBqB6',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3150.644878407751!2d-58.25736692326445!3d-37.84519873583671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959aaf14fdf90e75%3A0x31f356c249c98395!2sRoza%20Automotores!5e0!3m2!1ses-419!2sar!4v1768401552548!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3217.547232828517!2d-61.10723512332827!3d-36.25049114632578!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95bfe3632d2f5dbb%3A0xbbe333ea4e7d96a1!2s226%20cars!5e0!3m2!1ses-419!2sar!4v1768459814729!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 9 a 12:30 y 16:30 a 20:30hs',
-    'Sábado 9 a 12hs',
+    'Lunes a Viernes 09:00 a 19:00hs',
+    'Sábado 09:00 a 13:00hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://rozaautomotores.vercel.app/',
-  title: 'Roza Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://226cars.vercel.app/',
+  title: '226 Cars - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
