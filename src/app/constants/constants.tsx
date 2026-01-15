@@ -5,20 +5,20 @@ export const company = {
   favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'automotoresbergamo',
-  name: 'Automotores Bergamo',
-  adress: 'Av. Moreno 624',
-  city: 'Tres Arroyos',
-  email: 'automotoresbergamo@gmail.com',
-  instagram: 'automotoresbergamo',
-  facebook: 'https://www.facebook.com/bergamo.automotores',
-  whatsapp: ['2983579182'],
-  googlemapsLink: 'https://maps.app.goo.gl/ha53APUJVtyQdSzC7',
+  id: 'automotorescasbas',
+  name: 'Automotores Casbas',
+  adress: 'Acceso Ruta 33',
+  city: 'Casbas',
+  email: 'automotorescasbas@gmail.com',
+  instagram: 'automotorescasbas',
+  facebook: 'https://www.facebook.com/profile.php?id=61560101093637',
+  whatsapp: ['2923416916'],
+  googlemapsLink: 'https://maps.app.goo.gl/xN31bCtgQana3q7Z9',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3127.59960959004!2d-60.26955719833712!3d-38.38138293171866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95926dbb5a3b0f77%3A0x5e4b3cc9a78f57aa!2sBergamo%20Automotores!5e0!3m2!1ses-419!2sar!4v1768473274945!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3196.2517984350425!2d-62.51880252330804!3d-36.7645264748065!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95ea0c4b41a3e643%3A0xa0a997c530df4ce9!2sCasbas%20automotores!5e0!3m2!1ses-419!2sar!4v1768471258880!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 8:30 a 12:30 y 15:30 a 19:30hs',
-    'Sábado 8:30 a 13hs',
+    'Lunes a Viernes 8 a 12 y 16 a 20hs',
+    'Sábado 9 a 13hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://automotoresbergamo.vercel.app/',
-  title: 'Automotores Bergamo - Compra y Venta de Autos',
+  metadataBase: 'https://automotorescasbas.vercel.app/',
+  title: 'Automotores Casbas - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
