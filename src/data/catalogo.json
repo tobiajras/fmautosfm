@@ -1,16 +1,16 @@
 [
   {
     "id": "1",
-    "name": "Chevrolet Cruze Ltz",
-    "marca": "Chevrolet",
-    "marcaId": "chevrolet",
+    "name": "Bmw 530i Executive",
+    "marca": "BMW",
+    "marcaId": "bmw",
     "ano": 2013,
-    "kilometraje": 129000,
+    "kilometraje": 98000,
     "precio": { "valor": 999999, "moneda": "ARS" },
     "categoria": "Sedan",
     "transmision": "Automatica",
-    "motor": "2.0L Diesel",
-    "combustible": "Diesel",
+    "motor": "3.0L 272cv",
+    "combustible": "Nafta",
     "puertas": 4,
     "images": [
       "1-1.webp",
@@ -20,23 +20,28 @@
       "1-5.webp",
       "1-6.webp",
       "1-7.webp",
-      "1-8.webp"
+      "1-8.webp",
+      "1-9.webp",
+      "1-10.webp",
+      "1-11.webp",
+      "1-12.webp",
+      "1-13.webp"
     ],
-    "descripcion": "‼️ Chevrolet Cruze 2.0D LTZ AT\n\n👉🏻 Año 2013\n\n👌🏻 129mil km\n\n❤️ Muy bien cuidado\n\nLos esperamos Abatangelo Automotores"
+    "descripcion": "BMW 530i\n\n🛣️ Kilometros: 98.000\n\n🚘 Versión: 530i Executive\n\n🕰️ Año: 2013\n\n🔩 Motor: 3.0 272cv\n\n⛽️ Combustible: Nafta\n\n⚙️ Transmision: Automática ZF de 8 velocidades\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "2",
-    "name": "Ford Ka",
-    "marca": "Ford",
-    "marcaId": "ford",
-    "ano": 2013,
+    "name": "Volkswagen Amarok V6",
+    "marca": "Volkswagen",
+    "marcaId": "volkswagen",
+    "ano": 2023,
     "kilometraje": 109000,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Hatchback",
-    "transmision": "Manual",
-    "motor": "1.0L",
-    "combustible": "Nafta",
-    "puertas": 3,
+    "categoria": "Pickup",
+    "transmision": "Automatica",
+    "motor": "3.0L V6 258hp",
+    "combustible": "Diesel",
+    "puertas": 4,
     "images": [
       "2-1.webp",
       "2-2.webp",
@@ -46,23 +51,26 @@
       "2-6.webp",
       "2-7.webp",
       "2-8.webp",
-      "2-9.webp"
+      "2-9.webp",
+      "2-10.webp",
+      "2-11.webp",
+      "2-12.webp"
     ],
-    "descripcion": "‼️ Ford Ka 1.0\n\n💣 109mil km\n\n👉🏻 Año 2013\n\n💟 Aire y dirección\n\n🚀 Vtv y muy buenas cubiertas"
+    "descripcion": "VOLKSWAGEN AMAROK V6\n\n🛣️ Kilometros: 109.000\n\n🚘 Versión: comfort V6 258hp\n\n🕰️ Año: 2023\n\n🔩 Motor: 3.0 V6 258hp\n\n⛽️ Combustible: Diesel\n\n⚙️ Transmision: Automática DSG\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "3",
-    "name": "Volkswagen Amarok",
-    "marca": "Volkswagen",
-    "marcaId": "volkswagen",
-    "ano": 2018,
-    "kilometraje": 90000,
+    "name": "Ford Ka Fly Viral",
+    "marca": "Ford",
+    "marcaId": "ford",
+    "ano": 2013,
+    "kilometraje": 96000,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Pickup",
+    "categoria": "Hatchback",
     "transmision": "Manual",
-    "motor": "2.0L TDI",
-    "combustible": "Diesel",
-    "puertas": 4,
+    "motor": "1.6L",
+    "combustible": "Nafta",
+    "puertas": 3,
     "images": [
       "3-1.webp",
       "3-2.webp",
@@ -73,19 +81,19 @@
       "3-7.webp",
       "3-8.webp"
     ],
-    "descripcion": "💪🏻 Amarok 2.0 TDI 180CV 4x4 con 90mil km año 2018\n\n👉🏻 Permuta y financiación"
+    "descripcion": "VENDIDO\n\nFORD KA\n\n🛣️ Kilometros: 96.000\n\n🚘 Versión: fly viral\n\n🕰️ Año: 2013\n\n🔩 Motor: 1.6\n\n⛽️ Combustible: Nafta\n\n⚙️ Transmision: Manual\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "4",
-    "name": "Volkswagen Gol Trend",
-    "marca": "Volkswagen",
-    "marcaId": "volkswagen",
-    "ano": 2012,
-    "kilometraje": 999999,
+    "name": "Fiat Mobi Easy",
+    "marca": "Fiat",
+    "marcaId": "fiat",
+    "ano": 2020,
+    "kilometraje": 73000,
     "precio": { "valor": 999999, "moneda": "ARS" },
     "categoria": "Hatchback",
     "transmision": "Manual",
-    "motor": "1.6L",
+    "motor": "1.0L 8v",
     "combustible": "Nafta",
     "puertas": 5,
     "images": [
@@ -98,20 +106,20 @@
       "4-7.webp",
       "4-8.webp"
     ],
-    "descripcion": "👉🏻 Gol Trend 2012\n\n‼️ Mantenimiento todo al dia\n\n🚗 Al día para transferir\n\n💣 Posible financiación\n\n💪🏻 Mándanos un msj!!"
+    "descripcion": "FIAT MOBI\n\n🛣️ Kilometros: 73.000\n\n🚘 Versión: Easy\n\n🕰️ Año: 2020\n\n🔩 Motor: 1.0 8v\n\n⛽️ Combustible: Nafta\n\n⚙️ Transmision: Manual\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "5",
-    "name": "Peugeot 206",
+    "name": "Peugeot 308 Hdi Allure",
     "marca": "Peugeot",
     "marcaId": "peugeot",
-    "ano": 2011,
-    "kilometraje": 92000,
+    "ano": 2013,
+    "kilometraje": 160000,
     "precio": { "valor": 999999, "moneda": "ARS" },
     "categoria": "Hatchback",
     "transmision": "Manual",
-    "motor": "1.4L",
-    "combustible": "Nafta",
+    "motor": "1.6L HDI",
+    "combustible": "Diesel",
     "puertas": 5,
     "images": [
       "5-1.webp",
@@ -120,22 +128,25 @@
       "5-4.webp",
       "5-5.webp",
       "5-6.webp",
-      "5-7.webp"
+      "5-7.webp",
+      "5-8.webp",
+      "5-9.webp",
+      "5-10.webp"
     ],
-    "descripcion": "Peugeot 206 1.4 nafta con 92mil km, año 2011\n\n#abatangeloautomotores #autobarato #206 #peugeot #oportunidad"
+    "descripcion": "VENDIDO\n\nPEUGEOT 308 HDI\n\n🛣️ Kilometros: 160.000\n\n🚘 Versión: allure\n\n🕰️ Año: 2013\n\n🔩 Motor: 1.6 HDI\n\n⛽️ Combustible: Diésel\n\n⚙️ Transmision: Manual\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "6",
-    "name": "Peugeot 408 Allure",
-    "marca": "Peugeot",
-    "marcaId": "peugeot",
+    "name": "Fiat Toro Volcano",
+    "marca": "Fiat",
+    "marcaId": "fiat",
     "ano": 2016,
-    "kilometraje": 126000,
+    "kilometraje": 97000,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Sedan",
-    "transmision": "Manual",
-    "motor": "2.0L",
-    "combustible": "Nafta",
+    "categoria": "Pickup",
+    "transmision": "Automatica",
+    "motor": "2.0L 16v",
+    "combustible": "Diesel",
     "puertas": 4,
     "images": [
       "6-1.webp",
@@ -149,21 +160,21 @@
       "6-9.webp",
       "6-10.webp"
     ],
-    "descripcion": "👉🏻 Peugeot 408 Allure 2.0, Año 2016, con 126.000 km reales. Una auto confiable y con el mejor precio para que te lo lleves.\n\n‼️ ¿Necesitas financiación? Te damos la solución:\n\n* Financiamos hasta el 50% del valor total.\n* Cuotas fijas para que no te preocupes por la inflación.\n* O si preferís, elegí la opción de cuotas UVA.\n\n👌🏻 Además, aceptamos tu auto usado como parte de pago para que la compra sea mucho más fácil.\n\n📲 2352-557382\n\n📍 Contactanos o visítanos en Av. Saavedra esq. Av Urquiza, Chacabuco."
+    "descripcion": "VENDIDA\n\nFIAT TORO\n\n🛣️ Kilometros: 97.000\n\n🚘 Versión: Volcano AT9\n\n🕰️ Año: 2016\n\n🔩 Motor: 2.0 16v\n\n⛽️ Combustible: Diésel\n\n⚙️ Transmision: Automática de 9 velocidades\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "7",
-    "name": "Peugeot 207 Allure",
-    "marca": "Peugeot",
-    "marcaId": "peugeot",
-    "ano": 2017,
-    "kilometraje": 105000,
+    "name": "Toyota Corolla Xei",
+    "marca": "Toyota",
+    "marcaId": "toyota",
+    "ano": 2018,
+    "kilometraje": 37000,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "Hatchback",
+    "categoria": "Sedan",
     "transmision": "Manual",
-    "motor": "1.4L",
+    "motor": "1.8L",
     "combustible": "Nafta",
-    "puertas": 5,
+    "puertas": 4,
     "images": [
       "7-1.webp",
       "7-2.webp",
@@ -173,21 +184,22 @@
       "7-6.webp",
       "7-7.webp",
       "7-8.webp",
-      "7-9.webp"
+      "7-9.webp",
+      "7-10.webp"
     ],
-    "descripcion": "👉🏻 207 Allure 1.4, Año 2017, con 105.000 km. Un auto confiable y con el mejor precio para que te lo lleves.\n\n‼️ ¿Necesitas financiación? Te damos la solución:\n\n* Financiamos hasta el 50% del valor total.\n* Cuotas fijas para que no te preocupes por la inflación.\n* O si preferís, elegí la opción de cuotas UVA.\n\n👌🏻 Además, aceptamos tu auto usado como parte de pago para que la compra sea mucho más fácil.\n\n📲 2352-557382\n\n📍 Contactanos o visítanos en Av. Saavedra esq. Av Urquiza, Chacabuco.\n\n#207 #peugeot #usados"
+    "descripcion": "VENDIDO\n\nTOYOTA COROLLA\n\n🛣️ Kilometros: 37.000\n\n🚘 Versión: XEI\n\n🕰️ Año: 2018\n\n🔩 Motor: 1.8 cadenero\n\n⛽️ Combustible: Nafta\n\n⚙️ Transmision: Manual de 6ta\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "8",
-    "name": "Chevrolet Prisma Lt",
-    "marca": "Chevrolet",
-    "marcaId": "chevrolet",
-    "ano": 2017,
-    "kilometraje": 87000,
+    "name": "Toyota Corolla Xli",
+    "marca": "Toyota",
+    "marcaId": "toyota",
+    "ano": 2015,
+    "kilometraje": 142000,
     "precio": { "valor": 999999, "moneda": "ARS" },
     "categoria": "Sedan",
     "transmision": "Manual",
-    "motor": "1.4L",
+    "motor": "1.8L",
     "combustible": "Nafta",
     "puertas": 4,
     "images": [
@@ -199,21 +211,23 @@
       "8-6.webp",
       "8-7.webp",
       "8-8.webp",
-      "8-9.webp"
+      "8-9.webp",
+      "8-10.webp",
+      "8-11.webp"
     ],
-    "descripcion": "👉🏻 Chevrolet Prisma 1.4 LT, año 2017, con 87.000 km reales. Un auto confiable y con el mejor precio para que te lo lleves.\n\n‼️ ¿Necesitas financiación? Te damos la solución:\n\n* Financiamos hasta el 50% del valor total.\n* Cuotas fijas para que no te preocupes por la inflación.\n* O si preferís, elegí la opción de cuotas UVA.\n\n👌🏻 Además, aceptamos tu auto usado como parte de pago para que la compra sea mucho más fácil.\n\n📍 Contactanos o visítanos en Av. Saavedra y Av Urquiza, Chacabuco."
+    "descripcion": "VENDIDO\n\nTOYOTA COROLLA\n\n🛣️ Kilometros: 142.000\n\n🚘 Versión: XLI\n\n🕰️ Año: 2015\n\n🔩 Motor: 1.8 cadenero\n\n⛽️ Combustible: Nafta\n\n⚙️ Transmision: Manual de 6ta\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   },
   {
     "id": "9",
-    "name": "Peugeot 2008 Active",
-    "marca": "Peugeot",
-    "marcaId": "peugeot",
-    "ano": 2018,
-    "kilometraje": 68000,
+    "name": "Toyota Etios Xls",
+    "marca": "Toyota",
+    "marcaId": "toyota",
+    "ano": 2016,
+    "kilometraje": 110000,
     "precio": { "valor": 999999, "moneda": "ARS" },
-    "categoria": "SUV",
+    "categoria": "Hatchback",
     "transmision": "Manual",
-    "motor": "1.6L",
+    "motor": "1.5L",
     "combustible": "Nafta",
     "puertas": 5,
     "images": [
@@ -228,6 +242,83 @@
       "9-9.webp",
       "9-10.webp"
     ],
-    "descripcion": "🔥 USADOS DISPONIBLE 🔥\n\n✨️ Peugeot 2008 Active 1.6\n\n🔹️ 68mil km\n\n🔹️ Año 2018\n\n✨️ Tomamos tu usado al mejor precio\n\n⚡️ Todas las unidades se entregan con manual, duplicados de llave, VTV al dia y grabado de autopartes\n\n👌🏻 Tenemos una amplia gama de usados y 0km de todas las marcas\n\n📍 Estamos en Alfonsín (ex Av Colon) y Pringles. Chacabuco, Prov. de Buenos Aires\n\nEn el catalogo de WhatsApp podes encontrar todas nuestras unidades disponibles\n\n✨ Consultanos\n\n📲 2352-557382 - Llamadas y WhatsApp.\n\nhttps://wa.me/c/5492352557382\n\n#Peugeot #2008 #0km #autosusados #Chacabuco #usadoscomonuevos #abatangeloautomotores"
+    "descripcion": "VENDIDO\n\nTOYOTA ETIOS\n\n🛣️ Kilometros: 110.000\n\n🚘 Versión: XLS\n\n🕰️ Año: 2016\n\n🔩 Motor: 1.5\n\n⛽️ Combustible: Nafta\n\n⚙️ Transmision: Manual de 6ta\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
+  },
+  {
+    "id": "10",
+    "name": "Peugeot 208 Allure",
+    "marca": "Peugeot",
+    "marcaId": "peugeot",
+    "ano": 2014,
+    "kilometraje": 110000,
+    "precio": { "valor": 999999, "moneda": "ARS" },
+    "categoria": "Hatchback",
+    "transmision": "Manual",
+    "motor": "1.4L",
+    "combustible": "Nafta",
+    "puertas": 5,
+    "images": [
+      "10-1.webp",
+      "10-2.webp",
+      "10-3.webp",
+      "10-4.webp",
+      "10-5.webp",
+      "10-6.webp",
+      "10-7.webp",
+      "10-8.webp",
+      "10-9.webp"
+    ],
+    "descripcion": "PEUGEOT 208\n\n🛣️ Kilometros: 110.000\n\n🚘 Versión: Allure\n\n🕰️ Año: 2014\n\n🔩 Motor: 1.4\n\n⛽️ Combustible: Nafta\n\n⚙️ Transmision: Manual\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n☎️ 426497\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
+  },
+  {
+    "id": "11",
+    "name": "Fiat Toro Freedom",
+    "marca": "Fiat",
+    "marcaId": "fiat",
+    "ano": 2018,
+    "kilometraje": 88000,
+    "precio": { "valor": 999999, "moneda": "ARS" },
+    "categoria": "Pickup",
+    "transmision": "Manual",
+    "motor": "2.0L 16v",
+    "combustible": "Diesel",
+    "puertas": 4,
+    "images": [
+      "11-1.webp",
+      "11-2.webp",
+      "11-3.webp",
+      "11-4.webp",
+      "11-5.webp",
+      "11-6.webp",
+      "11-7.webp",
+      "11-8.webp",
+      "11-9.webp",
+      "11-10.webp"
+    ],
+    "descripcion": "VENDIDA\n\nFIAT TORO 4x4\n\n🛣️ Kilometros: 88.000\n\n🚘 Versión: Toro freedom mt 4x4\n\n🕰️ Año: 2018\n\n🔩 Motor: 2.0 16v\n\n⛽️ Combustible: Diésel\n\n⚙️ Transmision: Manual de 6 velocidades\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n☎️ 426497\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
+  },
+  {
+    "id": "12",
+    "name": "Citroen C-Elysee Feel",
+    "marca": "Citroen",
+    "marcaId": "citroen",
+    "ano": 2018,
+    "kilometraje": 157000,
+    "precio": { "valor": 999999, "moneda": "ARS" },
+    "categoria": "Sedan",
+    "transmision": "Manual",
+    "motor": "1.6L HDI",
+    "combustible": "Diesel",
+    "puertas": 4,
+    "images": [
+      "12-1.webp",
+      "12-2.webp",
+      "12-3.webp",
+      "12-4.webp",
+      "12-5.webp",
+      "12-6.webp",
+      "12-7.webp"
+    ],
+    "descripcion": "VENDIDO\n\nCITROEN C-ELYSEE\n\n🛣️ Kilometros: 157.000\n\n🚘 Versión: 92 FEEL\n\n🕰️ Año: 2018\n\n🔩 Motor: 1.6 HDI\n\n⛽️ Combustible: diésel\n\n⚙️ Transmision: Manual\n\n📄 Descripción:\n\n• El vehiculo se encuentra en perfecto estado\n• Manuales y duplicado\n\nBergamo automotores\n\n🚘 📍 Av.moreno 624\n\n☎️ 426497\n\n📲 (2983) 15-579182\n\n#cars #multimarcas #tresarroyosciudad #concesionaria #agenciadeautosusados"
   }
 ]

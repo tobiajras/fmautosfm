@@ -1,24 +1,24 @@
 export const company = {
-  dark: true,
+  dark: false,
   darkmode: true,
   shortAdress: true,
   favicon: false,
   price: false,
   objectCover: '50%',
-  id: 'abatangeloautomotores',
-  name: 'Abatangelo Automotores',
-  adress: 'Av. Saavedra 250',
-  city: 'Chacabuco',
-  email: 'abatangeloautomotores@gmail.com',
-  instagram: 'abatangeloautomotores',
-  facebook: 'https://www.facebook.com/profile.php?id=100086425778159',
-  whatsapp: ['2352557382'],
-  googlemapsLink: 'https://maps.app.goo.gl/qyiNexVxG2nmqdL5A',
+  id: 'automotoresbergamo',
+  name: 'Automotores Bergamo',
+  adress: 'Av. Moreno 624',
+  city: 'Tres Arroyos',
+  email: 'automotoresbergamo@gmail.com',
+  instagram: 'automotoresbergamo',
+  facebook: 'https://www.facebook.com/bergamo.automotores',
+  whatsapp: ['2983579182'],
+  googlemapsLink: 'https://maps.app.goo.gl/ha53APUJVtyQdSzC7',
   googlemaps:
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282.659601737705!2d-60.47888392339092!3d-34.638041459313186!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95b9256355f92ffb%3A0x81cb1fbb97af0d2a!2sAbatangelo%20Automotores!5e0!3m2!1ses-419!2sar!4v1768466559897!5m2!1ses-419!2sar',
+    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3127.59960959004!2d-60.26955719833712!3d-38.38138293171866!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95926dbb5a3b0f77%3A0x5e4b3cc9a78f57aa!2sBergamo%20Automotores!5e0!3m2!1ses-419!2sar!4v1768473274945!5m2!1ses-419!2sar',
   openDays: [
-    'Lunes a Viernes 8 a 12:30 y 16 a 19:30hs',
-    'Sábado 8:30 a 12:30hs',
+    'Lunes a Viernes 8:30 a 12:30 y 15:30 a 19:30hs',
+    'Sábado 8:30 a 13hs',
     // { day: 'Domingo', hours: ['09:00 a 13:00hs'] },
   ],
   footer:
@@ -29,8 +29,8 @@ export const API_BASE_URL = 'https://dealership.agenciagrvity.com';
 export const TENANT = 'picars';
 
 export const metadataCompany = {
-  metadataBase: 'https://abatangeloautomotores.vercel.app/',
-  title: 'Abatangelo Automotores - Compra y Venta de Autos',
+  metadataBase: 'https://automotoresbergamo.vercel.app/',
+  title: 'Automotores Bergamo - Compra y Venta de Autos',
   description:
     'Compra y Venta de Autos: Vehículos seleccionados, atención personalizada.',
 };
